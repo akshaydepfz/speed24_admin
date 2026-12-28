@@ -1,43 +1,94 @@
 "use client";
 
-import {
-  appointmentAlerts,
-  appointmentIdToDetailSlug,
-  appointmentStatusTabs,
-  appointments,
-  todayScheduleItems,
-  type AppointmentRecord,
-} from "@/lib/appointments-data";
+import type { ApiAdminAppointmentCounts } from "@/lib/api/admin-appointments";
+import type {
+  AppointmentAlertItem,
+  AppointmentStatusTab,
+  TodayScheduleItem,
+} from "@/lib/appointments/present";
+import type { AppointmentRow } from "@/lib/appointments/types";
 import {
   Building2,
   CalendarCheck,
   CalendarClock,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   Clock,
   Download,
   MoreVertical,
   RefreshCw,
   Search,
-  TrendingUp,
   Video,
   XCircle,
 } from "lucide-react";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 
-export function AppointmentsContent() {
-  const [activeTab, setActiveTab] = useState("all");
+export type AppointmentsContentProps = {
+  appointments: AppointmentRow[];
+  statusTabs: AppointmentStatusTab[];
+  activeStatus: string;
+  pagination: { page: number; limit: number; total: number };
+  search?: string;
+  error?: string;
+  stats: ApiAdminAppointmentCounts;
+  todaySchedule: TodayScheduleItem[];
+  scheduleDateLabel: string;
+  todaySummary: {
+    total: number;
+    upcoming: number;
+    inProgress: number;
+    completed: number;
+  };
+  alerts: AppointmentAlertItem[];
+};
+
+export function AppointmentsContent({
+  appointments,
+  statusTabs,
+  activeStatus,
+  pagination,
+  search = "",
+  error,
+  stats,
+  todaySchedule,
+  scheduleDateLabel,
+  todaySummary,
+  alerts,
+}: AppointmentsContentProps) {
   const [openMenuId, setOpenMenuId] = useState<string | null>(null);
-  const [cancelOpen, setCancelOpen] = useState(false);
-  const [cancelId, setCancelId] = useState("");
+  const visible = appointments;
 
-  const visible = useMemo(() => {
-    if (activeTab === "all") return appointments;
-    return appointments.filter((a) => a.filterStatus === activeTab);
-  }, [activeTab]);
+  const totalPages = Math.max(
+    1,
+    Math.ceil(pagination.total / pagination.limit),
+  );
+  const rangeStart =
+    pagination.total === 0
+      ? 0
+      : (pagination.page - 1) * pagination.limit + 1;
+  const rangeEnd = Math.min(
+    pagination.page * pagination.limit,
+    pagination.total,
+  );
+
+  const completionPct =
+    stats.all > 0
+      ? ((stats.completed / stats.all) * 100).toFixed(1)
+      : "0";
 
   return (
     <div className="flex flex-col gap-gutter-lg">
+      {error ? (
+        <p
+          role="alert"
+          className="rounded border border-danger/30 bg-danger-container px-gutter-md py-3 font-body text-body-sm text-on-danger-container"
+        >
+          {error}
+        </p>
+      ) : null}
+
       <section
         aria-label="Page actions"
         className="flex flex-wrap items-center justify-between gap-gutter-md"
@@ -70,19 +121,18 @@ export function AppointmentsContent() {
       >
         <KpiCard
           label="Total Appointments"
-          value="1,248"
+          value={stats.all.toLocaleString("en-IN")}
           icon={<CalendarCheck className="w-4 h-4" aria-hidden />}
           iconClass="bg-primary-tint text-primary"
           footer={
-            <span className="inline-flex items-center gap-1 font-label text-label-md text-success">
-              <TrendingUp className="w-3.5 h-3.5 shrink-0" aria-hidden />
-              +11.2% this month
+            <span className="font-label text-label-md text-text-muted">
+              On platform
             </span>
           }
         />
         <KpiCard
           label="Pending"
-          value="86"
+          value={stats.pending.toLocaleString("en-IN")}
           icon={<Clock className="w-4 h-4" aria-hidden />}
           iconClass="bg-warning-container text-warning"
           footer={
@@ -94,7 +144,7 @@ export function AppointmentsContent() {
         />
         <KpiCard
           label="Confirmed"
-          value="124"
+          value={stats.confirmed.toLocaleString("en-IN")}
           icon={<CalendarClock className="w-4 h-4" aria-hidden />}
           iconClass="bg-info-container text-info"
           footer={
@@ -106,25 +156,24 @@ export function AppointmentsContent() {
         />
         <KpiCard
           label="Completed"
-          value="942"
+          value={stats.completed.toLocaleString("en-IN")}
           icon={<CheckCircle2 className="w-4 h-4" aria-hidden />}
           iconClass="bg-success-container text-success"
           footer={
             <span className="inline-flex items-center gap-1.5 font-label text-label-md text-success">
               <span className="w-1.5 h-1.5 rounded-full bg-success shrink-0" />
-              75.5% completion
+              {completionPct}% completion
             </span>
           }
         />
         <KpiCard
           label="Cancelled"
-          value="96"
+          value={stats.cancelled.toLocaleString("en-IN")}
           icon={<XCircle className="w-4 h-4" aria-hidden />}
           iconClass="bg-danger-container text-danger"
           footer={
-            <span className="inline-flex items-center gap-1.5 font-label text-label-md text-text-muted">
-              <span className="w-1.5 h-1.5 rounded-full bg-danger shrink-0" />
-              7.7% of total
+            <span className="font-label text-label-md text-text-muted">
+              Cancelled bookings
             </span>
           }
         />
@@ -141,56 +190,65 @@ export function AppointmentsContent() {
                 Today&apos;s Schedule
               </h2>
               <p className="font-body text-body-sm text-text-muted mt-0.5">
-                Mon, 28 Dec 2026 consultation timeline
+                {scheduleDateLabel} consultation timeline
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3">
               <span className="px-2.5 py-1 rounded bg-surface-subtle border border-outline font-label text-label-sm text-on-surface tabular-nums">
-                Total: 42
+                Total: {todaySummary.total}
               </span>
               <span className="px-2.5 py-1 rounded bg-info-container text-on-info-container font-label text-label-sm tabular-nums">
-                Upcoming: 19
+                Upcoming: {todaySummary.upcoming}
               </span>
               <span className="px-2.5 py-1 rounded bg-primary-tint text-primary font-label text-label-sm tabular-nums">
-                In Progress: 6
+                In Progress: {todaySummary.inProgress}
               </span>
               <span className="px-2.5 py-1 rounded bg-success-container text-on-success-container font-label text-label-sm tabular-nums">
-                Completed: 17
+                Completed: {todaySummary.completed}
               </span>
             </div>
           </div>
-          <ol className="relative border-l border-outline ml-2.5 flex flex-col gap-3.5">
-            {todayScheduleItems.map((item) => (
-              <li
-                key={item.time + item.title}
-                className="pl-5 relative flex flex-wrap items-center justify-between gap-2"
-              >
-                <span
-                  className={`absolute -left-1.5 top-2 w-3 h-3 rounded-full border-2 border-surface ${item.dotClass}`}
-                />
-                <div className="flex items-center gap-3">
-                  <span
-                    className={`font-title text-title-md tabular-nums whitespace-nowrap ${item.timeClass}`}
-                  >
-                    {item.time}
-                  </span>
-                  <div className="flex flex-col">
-                    <span className="font-title text-title-md text-on-surface">
-                      {item.title}
-                    </span>
-                    <span className="font-label text-label-sm text-text-muted">
-                      {item.subtitle}
-                    </span>
-                  </div>
-                </div>
-                <span
-                  className={`inline-flex items-center px-2 py-0.5 rounded-full font-label text-label-sm whitespace-nowrap ${item.statusClass}`}
+          {todaySchedule.length === 0 ? (
+            <p className="font-body text-body-sm text-text-muted py-4">
+              No appointments scheduled for today.
+            </p>
+          ) : (
+            <ol className="relative border-l border-outline ml-2.5 flex flex-col gap-3.5">
+              {todaySchedule.map((item) => (
+                <li
+                  key={item.rowKey}
+                  className="pl-5 relative flex flex-wrap items-center justify-between gap-2"
                 >
-                  {item.status}
-                </span>
-              </li>
-            ))}
-          </ol>
+                  <span
+                    className={`absolute -left-1.5 top-2 w-3 h-3 rounded-full border-2 border-surface ${item.dotClass}`}
+                  />
+                  <div className="flex items-center gap-3 min-w-0">
+                    <span
+                      className={`font-title text-title-md tabular-nums whitespace-nowrap ${item.timeClass}`}
+                    >
+                      {item.time}
+                    </span>
+                    <div className="flex flex-col min-w-0">
+                      <Link
+                        href={`/appointments/${item.rowKey}`}
+                        className="font-title text-title-md text-on-surface hover:text-primary truncate"
+                      >
+                        {item.title}
+                      </Link>
+                      <span className="font-label text-label-sm text-text-muted">
+                        {item.subtitle}
+                      </span>
+                    </div>
+                  </div>
+                  <span
+                    className={`inline-flex items-center px-2 py-0.5 rounded-full font-label text-label-sm whitespace-nowrap ${item.statusClass}`}
+                  >
+                    {item.status}
+                  </span>
+                </li>
+              ))}
+            </ol>
+          )}
         </section>
 
         <section
@@ -206,7 +264,7 @@ export function AppointmentsContent() {
             </p>
           </div>
           <div className="flex flex-col gap-2.5">
-            {appointmentAlerts.map((alert) => (
+            {alerts.map((alert) => (
               <div
                 key={alert.label}
                 className={`flex items-center justify-between gap-3 p-2.5 rounded border border-outline ${alert.rowClass}`}
@@ -239,21 +297,23 @@ export function AppointmentsContent() {
           aria-label="Filter appointments by status"
           className="flex items-center gap-1 min-w-max"
         >
-          {appointmentStatusTabs.map((tab) => {
-            const selected = activeTab === tab.id;
+          {statusTabs.map((tab) => {
+            const selected = activeStatus === tab.id;
             const badgeClass = selected
-              ? "bg-on-primary/20"
-              : "badgeInactive" in tab
-                ? tab.badgeInactive
-                : "bg-surface-muted text-text-muted";
+              ? tab.badgeActive ?? "bg-on-primary/20"
+              : tab.badgeInactive ?? "bg-surface-muted text-text-muted";
             return (
-              <button
+              <Link
                 key={tab.id}
-                type="button"
+                href={appointmentsPageHref({
+                  status: tab.id,
+                  page: 1,
+                  limit: pagination.limit,
+                  search,
+                })}
                 role="tab"
                 aria-selected={selected}
-                onClick={() => setActiveTab(tab.id)}
-                className={`inline-flex items-center gap-1.5 px-3 py-2 rounded font-label text-label-md transition-colors duration-state-change ${
+                className={`inline-flex items-center gap-1.5 px-3 py-2 rounded font-label text-label-md transition-colors duration-state-change whitespace-nowrap ${
                   selected
                     ? "bg-primary text-on-primary"
                     : "text-text-muted hover:bg-surface-subtle hover:text-on-surface"
@@ -265,115 +325,58 @@ export function AppointmentsContent() {
                 >
                   {tab.count}
                 </span>
-              </button>
+              </Link>
             );
           })}
         </div>
       </section>
 
       <section
-        aria-label="Search and filter appointments"
-        className="bg-surface rounded-md border border-outline p-gutter-md card-shadow flex flex-col gap-gutter-sm"
+        aria-label="Search appointments"
+        className="bg-surface rounded-md border border-outline p-gutter-md card-shadow"
       >
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-gutter-sm items-end">
-          <FilterField id="apt-search" label="Search" className="lg:col-span-4">
-            <div className="relative">
-              <Search
-                className="w-4 h-4 text-text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
-                aria-hidden
-              />
-              <input
-                id="apt-search"
-                type="search"
-                placeholder="Search appointment ID, patient name, doctor name or phone number..."
-                className="w-full pl-9 pr-3 py-2 rounded border border-outline bg-surface-subtle text-body-sm text-on-surface placeholder:text-text-secondary focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
-              />
-            </div>
-          </FilterField>
-          <FilterSelect
-            id="filter-apt-date"
-            label="Appointment Date"
-            className="lg:col-span-2"
-            options={[
-              "All Dates",
-              "Today (28 Dec)",
-              "Tomorrow (29 Dec)",
-              "This Week",
-            ]}
-          />
-          <FilterSelect
-            id="filter-apt-status"
-            label="Appointment Status"
-            className="lg:col-span-2"
-            options={[
-              "All Statuses",
-              "Pending",
-              "Confirmed",
-              "Checked In",
-              "In Progress",
-              "Completed",
-              "Cancelled",
-              "No Show",
-            ]}
-          />
-          <FilterSelect
-            id="filter-apt-doctor"
-            label="Doctor"
-            className="lg:col-span-2"
-            options={[
-              "All Doctors",
-              "Dr. Anjali Menon",
-              "Dr. Vikram Nair",
-              "Dr. Priya Sharma",
-              "Dr. Rajesh Iyer",
-            ]}
-          />
-          <FilterSelect
-            id="filter-apt-specialty"
-            label="Specialty"
-            className="lg:col-span-2"
-            options={[
-              "All Specialties",
-              "General Physician",
-              "Cardiology",
-              "Dermatology",
-              "Pediatrics",
-            ]}
-          />
-        </div>
-        <div className="flex flex-wrap items-center justify-between gap-gutter-sm pt-2 border-t border-outline">
-          <div className="flex flex-wrap items-center gap-gutter-md">
-            <InlineLabeledSelect
-              id="filter-apt-type"
-              label="Consultation Type:"
-              options={["All", "In-Clinic", "Video"]}
+        <form
+          method="get"
+          action="/appointments"
+          className="flex flex-wrap items-center gap-gutter-sm"
+        >
+          {activeStatus && activeStatus !== "all" ? (
+            <input type="hidden" name="status" value={activeStatus} />
+          ) : null}
+          <input type="hidden" name="limit" value={pagination.limit} />
+          <div className="relative flex-1 min-w-[16rem]">
+            <Search
+              className="w-4 h-4 text-text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+              aria-hidden
             />
-            <InlineLabeledSelect
-              id="filter-apt-payment"
-              label="Payment Status:"
-              options={["All", "Paid", "Pending", "Failed", "Refunded"]}
-            />
-            <InlineLabeledSelect
-              id="filter-apt-city"
-              label="City:"
-              options={["All Cities", "Kochi", "Bengaluru", "Chennai", "Kozhikode"]}
+            <input
+              id="apt-search"
+              name="search"
+              type="search"
+              defaultValue={search}
+              placeholder="Search appointment ID, patient, doctor or phone…"
+              className="w-full pl-9 pr-3 py-2 rounded border border-outline bg-surface-subtle text-body-sm text-on-surface placeholder:text-text-secondary focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
             />
           </div>
-          <div className="flex items-center gap-gutter-sm">
-            <button
-              type="button"
-              className="px-gutter-md py-1.5 rounded border border-outline bg-surface text-text-muted hover:bg-surface-subtle hover:text-on-surface font-label text-label-md transition-colors duration-state-change"
+          <button
+            type="submit"
+            className="px-gutter-md py-2 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md transition-colors duration-state-change"
+          >
+            Search
+          </button>
+          {search ? (
+            <Link
+              href={appointmentsPageHref({
+                status: activeStatus,
+                page: 1,
+                limit: pagination.limit,
+              })}
+              className="px-gutter-md py-2 rounded border border-outline bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md"
             >
-              Reset
-            </button>
-            <button
-              type="button"
-              className="px-gutter-md py-1.5 rounded bg-secondary text-on-secondary hover:bg-primary font-label text-label-md transition-colors duration-state-change"
-            >
-              Apply Filters
-            </button>
-          </div>
-        </div>
+              Clear
+            </Link>
+          ) : null}
+        </form>
       </section>
 
       <section
@@ -385,8 +388,7 @@ export function AppointmentsContent() {
             All Appointments
           </h2>
           <p className="font-body text-body-sm text-text-muted mt-0.5">
-            Patient consultation bookings, payment verification and live
-            schedule status.
+            Patient consultation bookings and live schedule status.
           </p>
         </div>
 
@@ -399,14 +401,14 @@ export function AppointmentsContent() {
               No appointments found.
             </h3>
             <p className="font-body text-body-sm text-text-muted max-w-sm">
-              Try adjusting date or status filters.
+              Try a different status tab or search term.
             </p>
-            <button
-              type="button"
+            <Link
+              href="/appointments"
               className="mt-1 px-gutter-md py-1.5 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md transition-colors duration-state-change"
             >
-              Reset Filters
-            </button>
+              Reset filters
+            </Link>
           </div>
         ) : (
           <div className="overflow-x-auto">
@@ -444,19 +446,14 @@ export function AppointmentsContent() {
               </thead>
               <tbody className="divide-y divide-outline">
                 {visible.map((apt, index) => (
-                  <AppointmentRow
-                    key={apt.id}
+                  <AppointmentTableRow
+                    key={apt.rowKey}
                     apt={apt}
-                    menuOpen={openMenuId === apt.id}
+                    menuOpen={openMenuId === apt.rowKey}
                     menuUp={index >= visible.length - 2}
                     onToggleMenu={() =>
-                      setOpenMenuId((id) => (id === apt.id ? null : apt.id))
+                      setOpenMenuId((id) => (id === apt.rowKey ? null : apt.rowKey))
                     }
-                    onCancel={() => {
-                      setCancelId(apt.id);
-                      setCancelOpen(true);
-                      setOpenMenuId(null);
-                    }}
                   />
                 ))}
               </tbody>
@@ -465,141 +462,89 @@ export function AppointmentsContent() {
         )}
 
         <div className="px-gutter-lg py-gutter-md border-t border-outline flex flex-wrap items-center justify-between gap-gutter-md bg-surface-subtle">
-          <div className="flex items-center gap-gutter-md">
-            <p className="font-body text-body-sm text-text-muted tabular-nums">
-              Showing 1–10 of 1,248 appointments
-            </p>
-            <div className="flex items-center gap-2">
-              <label
-                htmlFor="apt-rows-per-page"
-                className="font-label text-label-md text-text-muted"
-              >
-                Rows per page:
-              </label>
-              <select
-                id="apt-rows-per-page"
-                defaultValue="10"
-                className="py-1 pl-2.5 pr-7 rounded border border-outline bg-surface text-body-sm text-on-surface focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary"
-              >
-                <option value="10">10</option>
-                <option value="25">25</option>
-                <option value="50">50</option>
-                <option value="100">100</option>
-              </select>
-            </div>
-          </div>
+          <p className="font-body text-body-sm text-text-muted tabular-nums">
+            Showing {rangeStart}–{rangeEnd} of{" "}
+            {pagination.total.toLocaleString("en-IN")} appointments
+          </p>
           <nav aria-label="Pagination" className="flex items-center gap-1">
-            <button
-              type="button"
-              disabled
-              className="px-2.5 py-1.5 rounded border border-outline bg-surface text-text-muted opacity-50 cursor-not-allowed font-label text-label-md"
-            >
-              Previous
-            </button>
-            <button
-              type="button"
-              aria-current="page"
-              className="w-8 h-8 rounded bg-primary text-on-primary font-label text-label-md tabular-nums"
-            >
-              1
-            </button>
-            {[2, 3].map((n) => (
-              <button
-                key={n}
-                type="button"
-                className="w-8 h-8 rounded border border-outline bg-surface text-on-surface hover:bg-surface-muted font-label text-label-md tabular-nums"
+            {pagination.page > 1 ? (
+              <Link
+                href={appointmentsPageHref({
+                  status: activeStatus,
+                  page: pagination.page - 1,
+                  limit: pagination.limit,
+                  search,
+                })}
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-outline bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md"
               >
-                {n}
-              </button>
-            ))}
-            <span className="px-1.5 text-text-muted font-label text-label-md">
-              ...
+                <ChevronLeft className="w-4 h-4" aria-hidden />
+                Previous
+              </Link>
+            ) : (
+              <span className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-outline bg-surface text-text-muted font-label text-label-md opacity-50">
+                <ChevronLeft className="w-4 h-4" aria-hidden />
+                Previous
+              </span>
+            )}
+            <span className="w-8 h-8 rounded bg-primary text-on-primary font-label text-label-md tabular-nums inline-flex items-center justify-center">
+              {pagination.page}
             </span>
-            <button
-              type="button"
-              className="w-8 h-8 rounded border border-outline bg-surface text-on-surface hover:bg-surface-muted font-label text-label-md tabular-nums"
-            >
-              125
-            </button>
-            <button
-              type="button"
-              className="px-2.5 py-1.5 rounded border border-outline bg-surface text-on-surface hover:bg-surface-muted font-label text-label-md"
-            >
-              Next
-            </button>
+            {pagination.page < totalPages ? (
+              <Link
+                href={appointmentsPageHref({
+                  status: activeStatus,
+                  page: pagination.page + 1,
+                  limit: pagination.limit,
+                  search,
+                })}
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-outline bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md"
+              >
+                Next
+                <ChevronRight className="w-4 h-4" aria-hidden />
+              </Link>
+            ) : (
+              <span className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-outline bg-surface text-text-muted font-label text-label-md opacity-50">
+                Next
+                <ChevronRight className="w-4 h-4" aria-hidden />
+              </span>
+            )}
           </nav>
         </div>
       </section>
-
-      {cancelOpen && (
-        <div
-          role="dialog"
-          aria-modal
-          className="fixed inset-0 z-50 bg-on-background/40 flex items-center justify-center p-gutter-md"
-          onClick={() => setCancelOpen(false)}
-        >
-          <div
-            className="bg-surface rounded-md border border-outline card-shadow w-full max-w-md p-gutter-lg flex flex-col gap-gutter-md"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div>
-              <h3 className="font-headline text-headline-sm text-on-surface">
-                Cancel {cancelId}?
-              </h3>
-              <p className="font-body text-body-sm text-text-muted mt-1">
-                This will cancel the appointment and notify the patient and
-                doctor. Paid appointments may trigger an automatic refund.
-              </p>
-            </div>
-            <div className="flex flex-col gap-1">
-              <label
-                htmlFor="cancel-reason"
-                className="font-label text-label-md text-on-surface"
-              >
-                Cancellation reason <span className="text-danger">*</span>
-              </label>
-              <textarea
-                id="cancel-reason"
-                rows={3}
-                placeholder="Enter reason for cancellation..."
-                className="w-full rounded border border-outline bg-surface-subtle p-2.5 text-body-sm text-on-surface placeholder:text-text-secondary focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
-              />
-            </div>
-            <div className="flex items-center justify-end gap-gutter-sm pt-2 border-t border-outline">
-              <button
-                type="button"
-                onClick={() => setCancelOpen(false)}
-                className="px-gutter-md py-1.5 rounded border border-outline bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md"
-              >
-                Keep Appointment
-              </button>
-              <button
-                type="button"
-                onClick={() => setCancelOpen(false)}
-                className="px-gutter-md py-1.5 rounded bg-danger text-on-primary hover:opacity-90 font-label text-label-md"
-              >
-                Confirm Cancel
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }
 
-function AppointmentRow({
+function appointmentsPageHref({
+  status,
+  page,
+  limit,
+  search,
+}: {
+  status: string;
+  page: number;
+  limit: number;
+  search?: string;
+}) {
+  const q = new URLSearchParams();
+  if (status && status !== "all") q.set("status", status);
+  q.set("page", String(page));
+  q.set("limit", String(limit));
+  if (search?.trim()) q.set("search", search.trim());
+  const qs = q.toString();
+  return qs ? `/appointments?${qs}` : "/appointments";
+}
+
+function AppointmentTableRow({
   apt,
   menuOpen,
   menuUp,
   onToggleMenu,
-  onCancel,
 }: {
-  apt: AppointmentRecord;
+  apt: AppointmentRow;
   menuOpen: boolean;
   menuUp: boolean;
   onToggleMenu: () => void;
-  onCancel: () => void;
 }) {
   return (
     <tr className="hover:bg-surface-subtle transition-colors duration-state-change">
@@ -619,6 +564,11 @@ function AppointmentRow({
           avatarClass={apt.patientAvatarClass}
           name={apt.patientName}
           sub={apt.patientPhone}
+          href={
+            apt.customerUserId
+              ? `/customers/${apt.customerUserId}`
+              : undefined
+          }
         />
       </td>
       <td className="px-2.5 py-3">
@@ -628,6 +578,7 @@ function AppointmentRow({
           name={apt.doctorName}
           sub={apt.specialty}
           noBorder
+          href={apt.doctorId ? `/doctors/${apt.doctorId}` : undefined}
         />
       </td>
       <td className="px-2.5 py-3">
@@ -670,7 +621,7 @@ function AppointmentRow({
       <td className="pl-2.5 pr-gutter-lg py-3 text-right whitespace-nowrap">
         <div className="inline-flex items-center gap-1 relative">
           <Link
-            href={`/appointments/${appointmentIdToDetailSlug(apt.id)}`}
+            href={`/appointments/${apt.rowKey}`}
             className="px-2 py-1 rounded text-primary hover:bg-primary-tint font-label text-label-md"
           >
             View Details
@@ -690,32 +641,28 @@ function AppointmentRow({
                 menuUp ? "bottom-9" : "top-9"
               }`}
             >
-              <RowMenuItem>View Appointment Details</RowMenuItem>
-              <RowMenuItem>View Patient Profile</RowMenuItem>
-              {apt.doctorSlug ? (
+              <Link
+                href={`/appointments/${apt.rowKey}`}
+                className="block w-full px-3 py-1.5 text-left font-body text-body-sm text-on-surface hover:bg-surface-subtle"
+              >
+                View Appointment Details
+              </Link>
+              {apt.customerUserId ? (
                 <Link
-                  href={`/doctors/${apt.doctorSlug}`}
+                  href={`/customers/${apt.customerUserId}`}
+                  className="block w-full px-3 py-1.5 text-left font-body text-body-sm text-on-surface hover:bg-surface-subtle"
+                >
+                  View Patient Profile
+                </Link>
+              ) : null}
+              {apt.doctorId ? (
+                <Link
+                  href={`/doctors/${apt.doctorId}`}
                   className="block w-full px-3 py-1.5 text-left font-body text-body-sm text-on-surface hover:bg-surface-subtle"
                 >
                   View Doctor Profile
                 </Link>
-              ) : (
-                <RowMenuItem>View Doctor Profile</RowMenuItem>
-              )}
-              {apt.showReschedule && (
-                <RowMenuItem>Reschedule Appointment</RowMenuItem>
-              )}
-              {apt.showNoShow && (
-                <RowMenuItem>Mark No Show</RowMenuItem>
-              )}
-              {apt.cancelable && (
-                <RowMenuItem
-                  className="text-danger hover:bg-danger-container/60"
-                  onClick={onCancel}
-                >
-                  Cancel Appointment
-                </RowMenuItem>
-              )}
+              ) : null}
             </div>
           )}
         </div>
@@ -730,13 +677,28 @@ function PersonCell({
   name,
   sub,
   noBorder,
+  href,
 }: {
   initials: string;
   avatarClass: string;
   name: string;
   sub: string;
   noBorder?: boolean;
+  href?: string;
 }) {
+  const nameEl = href ? (
+    <Link
+      href={href}
+      className="font-title text-title-md text-on-surface whitespace-nowrap hover:text-primary"
+    >
+      {name}
+    </Link>
+  ) : (
+    <span className="font-title text-title-md text-on-surface whitespace-nowrap">
+      {name}
+    </span>
+  );
+
   return (
     <div className="flex items-center gap-2.5">
       <div
@@ -745,34 +707,12 @@ function PersonCell({
         {initials}
       </div>
       <div className="flex flex-col">
-        <span className="font-title text-title-md text-on-surface whitespace-nowrap">
-          {name}
-        </span>
+        {nameEl}
         <span className="font-label text-label-sm text-text-muted whitespace-nowrap tabular-nums">
           {sub}
         </span>
       </div>
     </div>
-  );
-}
-
-function RowMenuItem({
-  children,
-  className = "",
-  onClick,
-}: {
-  children: React.ReactNode;
-  className?: string;
-  onClick?: () => void;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      className={`w-full px-3 py-1.5 text-left font-body text-body-sm text-on-surface hover:bg-surface-subtle ${className}`}
-    >
-      {children}
-    </button>
   );
 }
 
@@ -804,77 +744,5 @@ function KpiCard({
       </p>
       <div className="mt-2">{footer}</div>
     </article>
-  );
-}
-
-function FilterField({
-  id,
-  label,
-  className,
-  children,
-}: {
-  id: string;
-  label: string;
-  className?: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <div className={`flex flex-col gap-1 ${className ?? ""}`}>
-      <label htmlFor={id} className="font-label text-label-md text-text-muted">
-        {label}
-      </label>
-      {children}
-    </div>
-  );
-}
-
-function FilterSelect({
-  id,
-  label,
-  options,
-  className,
-}: {
-  id: string;
-  label: string;
-  options: string[];
-  className?: string;
-}) {
-  return (
-    <FilterField id={id} label={label} className={className}>
-      <select
-        id={id}
-        className="w-full py-2 pl-3 pr-8 rounded border border-outline bg-surface-subtle text-body-sm text-on-surface focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary"
-      >
-        {options.map((opt) => (
-          <option key={opt}>{opt}</option>
-        ))}
-      </select>
-    </FilterField>
-  );
-}
-
-function InlineLabeledSelect({
-  id,
-  label,
-  options,
-}: {
-  id: string;
-  label: string;
-  options: string[];
-}) {
-  return (
-    <div className="flex items-center gap-2">
-      <label htmlFor={id} className="font-label text-label-md text-text-muted">
-        {label}
-      </label>
-      <select
-        id={id}
-        className="py-1.5 pl-3 pr-8 rounded border border-outline bg-surface-subtle text-body-sm text-on-surface focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary"
-      >
-        {options.map((opt) => (
-          <option key={opt}>{opt}</option>
-        ))}
-      </select>
-    </div>
   );
 }
