@@ -355,7 +355,7 @@ export function CustomersContent({
                       </div>
                       <div className="flex flex-col">
                         <Link
-                          href={`#customer-${customer.id}`}
+                          href={`/customers/${customer.id}`}
                           className="font-title text-title-md text-on-surface hover:text-primary hover:underline"
                         >
                           {customer.name}
@@ -416,7 +416,10 @@ export function CustomersContent({
                     </button>
                     {openMenuId === customer.id && (
                       <div className="absolute right-6 top-11 z-30 w-44 bg-surface rounded border border-outline card-shadow py-1 text-left">
-                        <MenuButton icon={<Eye className="w-3.5 h-3.5 text-primary" />}>
+                        <MenuButton
+                          icon={<Eye className="w-3.5 h-3.5 text-primary" />}
+                          href={`/customers/${customer.id}`}
+                        >
                           View Details
                         </MenuButton>
                         <MenuButton
@@ -610,16 +613,24 @@ function MenuButton({
   icon,
   children,
   className = "text-on-surface hover:bg-surface-subtle",
+  href,
 }: {
   icon: React.ReactNode;
   children: React.ReactNode;
   className?: string;
+  href?: string;
 }) {
+  const classes = `w-full px-3 py-1.5 flex items-center gap-2 text-body-sm ${className}`;
+  if (href) {
+    return (
+      <Link href={href} className={classes}>
+        {icon}
+        {children}
+      </Link>
+    );
+  }
   return (
-    <button
-      type="button"
-      className={`w-full px-3 py-1.5 flex items-center gap-2 text-body-sm ${className}`}
-    >
+    <button type="button" className={classes}>
       {icon}
       {children}
     </button>

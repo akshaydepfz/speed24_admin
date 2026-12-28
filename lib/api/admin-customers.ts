@@ -44,3 +44,25 @@ export async function fetchAdminCustomers(params: {
     search: params.search,
   });
 }
+
+export type ApiAdminCustomerDetail = ApiAdminCustomer & {
+  firebaseUid: string;
+  addressLine?: string;
+  dateOfBirth?: string;
+  gender?: string;
+  profileCompleted: boolean;
+  recentOrders: {
+    id: string;
+    orderNumber: string;
+    status: string;
+    total: number;
+    placedAt: string;
+  }[];
+};
+
+export async function fetchAdminCustomer(customerId: string) {
+  const id = customerId.trim();
+  return adminApiGet<{ customer: ApiAdminCustomerDetail }>(
+    `/api/v1/admin/customers/${encodeURIComponent(id)}`,
+  );
+}

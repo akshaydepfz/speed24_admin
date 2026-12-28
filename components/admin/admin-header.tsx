@@ -31,6 +31,16 @@ export const adminHeaders = {
     title: "Customers",
     searchAriaLabel: "Global search",
   },
+  customerDetails: {
+    breadcrumbCurrent: "Customer Details",
+    title: "Customer Details",
+    searchAriaLabel: "Global search",
+    breadcrumbs: [
+      { label: "Management" },
+      { label: "Customers", href: "/customers" },
+      { label: "Customer Details" },
+    ],
+  },
   medicineOrders: {
     breadcrumbParent: "Management",
     breadcrumbCurrent: "Medicine Orders",
