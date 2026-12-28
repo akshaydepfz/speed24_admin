@@ -55,7 +55,7 @@ export type ApiAnalyticsResult = {
 };
 
 export async function fetchAdminAnalytics(range?: string) {
-  return adminApiGet<ApiAnalyticsResult>("admin/analytics", { range });
+  return adminApiGet<ApiAnalyticsResult>("/api/v1/admin/analytics", { range });
 }
 
 export type { ApiInsightsSeriesPoint, ApiInsightsStatusCount, ApiDashboardResult };

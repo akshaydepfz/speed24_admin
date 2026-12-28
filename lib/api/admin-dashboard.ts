@@ -61,5 +61,5 @@ export type ApiDashboardResult = {
 };
 
 export async function fetchAdminDashboard(range?: string) {
-  return adminApiGet<ApiDashboardResult>("admin/dashboard", { range });
+  return adminApiGet<ApiDashboardResult>("/api/v1/admin/dashboard", { range });
 }
