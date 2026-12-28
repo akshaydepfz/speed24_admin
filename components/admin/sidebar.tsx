@@ -174,10 +174,11 @@ export function AdminSidebar() {
             <span className="px-gutter-sm pb-1 font-label text-label-sm text-sidebar-text uppercase tracking-wider">
               CONFIGURATION
             </span>
-            <a href="#settings" className={navLinkClass}>
-              <Settings className="w-4 h-4 shrink-0" aria-hidden />
-              <span>Settings</span>
-            </a>
+            <NavLink
+              href="/settings"
+              icon={<Settings className="w-4 h-4 shrink-0" aria-hidden />}
+              label="Settings"
+            />
             <a href="#admin-users" className={navLinkClass}>
               <UserCog className="w-4 h-4 shrink-0" aria-hidden />
               <span>Admin Users</span>

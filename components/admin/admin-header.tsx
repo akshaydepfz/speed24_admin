@@ -61,6 +61,12 @@ export const adminHeaders = {
     title: "Verification Center",
     searchAriaLabel: "Global search",
   },
+  platformSettings: {
+    breadcrumbParent: "Configuration",
+    breadcrumbCurrent: "Settings",
+    title: "Platform Settings",
+    searchAriaLabel: "Search orders, pharmacies, or settings",
+  },
   pharmacies: {
     breadcrumbParent: "Management",
     breadcrumbCurrent: "Pharmacies",
