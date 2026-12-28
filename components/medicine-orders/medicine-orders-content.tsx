@@ -1,13 +1,8 @@
 "use client";
 
+import type { StatusTab } from "@/lib/medicine-orders/present";
+import type { MedicineOrder, OrderStatus } from "@/lib/medicine-orders/types";
 import {
-  medicineOrders,
-  statusTabs,
-  type MedicineOrder,
-  type OrderStatus,
-} from "@/lib/medicine-orders-data";
-import {
-  AlertTriangle,
   Bike,
   CheckCircle2,
   ChevronLeft,
@@ -21,12 +16,25 @@ import {
   Search,
   ShoppingBag,
   Store,
-  UserX,
   XCircle,
 } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useMemo, useState } from "react";
-import { orderIdToDetailSlug } from "@/lib/medicine-order-detail-data";
+export type MedicineOrdersContentProps = {
+  orders: MedicineOrder[];
+  statusTabs: StatusTab[];
+  activeStatus: string;
+  pagination: { page: number; limit: number; total: number };
+  search?: string;
+  error?: string;
+  stats: {
+    total: number;
+    placed: number;
+    processing: number;
+    outForDelivery: number;
+    delivered: number;
+  };
+};
 
 const orderStatusBadge: Record<
   OrderStatus,
@@ -74,26 +82,43 @@ const orderStatusBadge: Record<
   },
 };
 
-export function MedicineOrdersContent() {
-  const [activeTab, setActiveTab] = useState("all");
+export function MedicineOrdersContent({
+  orders,
+  statusTabs,
+  activeStatus,
+  pagination,
+  search = "",
+  error,
+  stats,
+}: MedicineOrdersContentProps) {
   const [selected, setSelected] = useState<Set<string>>(new Set());
 
-  const visibleOrders = useMemo(() => {
-    if (activeTab === "all") return medicineOrders;
-    return medicineOrders.filter((o) => o.status === activeTab);
-  }, [activeTab]);
+  const visibleOrders = orders;
+
+  const totalPages = Math.max(
+    1,
+    Math.ceil(pagination.total / pagination.limit),
+  );
+  const rangeStart =
+    pagination.total === 0
+      ? 0
+      : (pagination.page - 1) * pagination.limit + 1;
+  const rangeEnd = Math.min(
+    pagination.page * pagination.limit,
+    pagination.total,
+  );
 
   const allSelected =
     visibleOrders.length > 0 &&
-    visibleOrders.every((o) => selected.has(o.id));
+    visibleOrders.every((o) => selected.has(o.rowKey));
 
   const toggleAll = useCallback(() => {
     setSelected((prev) => {
       const next = new Set(prev);
       if (allSelected) {
-        visibleOrders.forEach((o) => next.delete(o.id));
+        visibleOrders.forEach((o) => next.delete(o.rowKey));
       } else {
-        visibleOrders.forEach((o) => next.add(o.id));
+        visibleOrders.forEach((o) => next.add(o.rowKey));
       }
       return next;
     });
@@ -110,6 +135,15 @@ export function MedicineOrdersContent() {
 
   return (
     <div className="flex flex-col gap-gutter-lg">
+      {error ? (
+        <p
+          role="alert"
+          className="rounded border border-danger/30 bg-danger-container px-gutter-md py-3 font-body text-body-sm text-on-danger-container"
+        >
+          {error}
+        </p>
+      ) : null}
+
       <section
         aria-label="Page actions"
         className="flex flex-wrap items-center justify-between gap-gutter-md"
@@ -141,14 +175,14 @@ export function MedicineOrdersContent() {
       >
         <CompactStat
           label="Total Orders"
-          value="1,284"
+          value={stats.total.toLocaleString("en-IN")}
           sub="All platform orders"
           icon={<ShoppingBag className="w-4 h-4" />}
           iconClass="bg-primary-tint text-primary"
         />
         <CompactStat
           label="New Orders"
-          value="86"
+          value={stats.placed.toLocaleString("en-IN")}
           icon={<Inbox className="w-4 h-4" />}
           iconClass="bg-info-container text-info"
           footer={
@@ -160,7 +194,7 @@ export function MedicineOrdersContent() {
         />
         <CompactStat
           label="Processing"
-          value="124"
+          value={stats.processing.toLocaleString("en-IN")}
           icon={<Clock className="w-4 h-4" />}
           iconClass="bg-warning-container text-warning"
           footer={
@@ -172,7 +206,7 @@ export function MedicineOrdersContent() {
         />
         <CompactStat
           label="Out for Delivery"
-          value="48"
+          value={stats.outForDelivery.toLocaleString("en-IN")}
           icon={<Bike className="w-4 h-4" />}
           iconClass="bg-accent-tint text-secondary"
           footer={
@@ -183,8 +217,8 @@ export function MedicineOrdersContent() {
           }
         />
         <CompactStat
-          label="Completed Today"
-          value="342"
+          label="Delivered"
+          value={stats.delivered.toLocaleString("en-IN")}
           icon={<CheckCircle2 className="w-4 h-4" />}
           iconClass="bg-success-container text-success"
           footer={
@@ -202,14 +236,18 @@ export function MedicineOrdersContent() {
       >
         <div role="tablist" className="flex items-center gap-1 min-w-max">
           {statusTabs.map((tab) => {
-            const isActive = activeTab === tab.id;
+            const isActive = activeStatus === tab.id;
             return (
-              <button
+              <Link
                 key={tab.id}
-                type="button"
+                href={ordersPageHref({
+                  status: tab.id,
+                  page: 1,
+                  limit: pagination.limit,
+                  search,
+                })}
                 role="tab"
                 aria-selected={isActive}
-                onClick={() => setActiveTab(tab.id)}
                 className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded font-label text-label-md transition-colors duration-state-change whitespace-nowrap ${
                   isActive
                     ? "bg-primary text-on-primary"
@@ -226,43 +264,17 @@ export function MedicineOrdersContent() {
                 >
                   {tab.count}
                 </span>
-              </button>
+              </Link>
             );
           })}
         </div>
       </section>
 
-      <section
-        aria-label="Important Order Alerts"
-        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md"
-      >
-        <AlertCard
-          tone="warning"
-          icon={<Store className="w-4 h-4" />}
-          title="18 awaiting pharmacy confirmation"
-          detail="Pending store acceptance"
-        />
-        <AlertCard
-          tone="warning"
-          icon={<FileText className="w-4 h-4" />}
-          title="14 prescription orders awaiting review"
-          detail="Rx verification required"
-        />
-        <AlertCard
-          tone="danger"
-          icon={<UserX className="w-4 h-4" />}
-          title="11 without assigned delivery partner"
-          detail="Ready for rider dispatch"
-        />
-        <AlertCard
-          tone="danger"
-          icon={<AlertTriangle className="w-4 h-4" />}
-          title="7 delayed deliveries (>35 min)"
-          detail="Exceeding SLA window"
-        />
-      </section>
-
-      <FiltersToolbar />
+      <FiltersToolbar
+        search={search}
+        status={activeStatus}
+        limit={pagination.limit}
+      />
 
       <section
         aria-label="All Medicine Orders"
@@ -345,12 +357,23 @@ export function MedicineOrdersContent() {
               </tr>
             </thead>
             <tbody className="divide-y divide-outline">
+              {visibleOrders.length === 0 ? (
+                <tr>
+                  <td
+                    colSpan={10}
+                    className="px-gutter-lg py-12 text-center font-body text-body-md text-text-muted"
+                  >
+                    No medicine orders found
+                    {search ? ` for “${search}”.` : "."}
+                  </td>
+                </tr>
+              ) : null}
               {visibleOrders.map((order) => (
                 <OrderRow
-                  key={order.id}
+                  key={order.rowKey}
                   order={order}
-                  selected={selected.has(order.id)}
-                  onToggle={() => toggleOne(order.id)}
+                  selected={selected.has(order.rowKey)}
+                  onToggle={() => toggleOne(order.rowKey)}
                 />
               ))}
             </tbody>
@@ -360,7 +383,9 @@ export function MedicineOrdersContent() {
         <div className="px-gutter-lg py-gutter-md border-t border-outline flex flex-wrap items-center justify-between gap-gutter-md bg-surface-subtle">
           <div className="flex items-center gap-gutter-md">
             <p className="font-body text-body-sm text-text-muted tabular-nums">
-              Showing 1–10 of 1,284 orders.
+              {pagination.total === 0
+                ? "No orders to show."
+                : `Showing ${rangeStart}–${rangeEnd} of ${pagination.total.toLocaleString("en-IN")} orders.`}
             </p>
             <div className="flex items-center gap-1.5">
               <label
@@ -382,49 +407,47 @@ export function MedicineOrdersContent() {
             </div>
           </div>
           <nav aria-label="Pagination" className="flex items-center gap-1">
-            <button
-              type="button"
-              disabled
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-outline bg-surface text-text-muted font-label text-label-md disabled:opacity-50"
-            >
-              <ChevronLeft className="w-4 h-4" aria-hidden />
-              Previous
-            </button>
-            <button
-              type="button"
-              aria-current="page"
-              className="w-8 h-8 rounded bg-primary text-on-primary font-label text-label-md tabular-nums"
-            >
-              1
-            </button>
-            <button
-              type="button"
-              className="w-8 h-8 rounded border border-outline bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md tabular-nums"
-            >
-              2
-            </button>
-            <button
-              type="button"
-              className="w-8 h-8 rounded border border-outline bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md tabular-nums"
-            >
-              3
-            </button>
-            <span className="px-1.5 font-label text-label-md text-text-muted">
-              ...
+            {pagination.page > 1 ? (
+              <Link
+                href={ordersPageHref({
+                  status: activeStatus,
+                  page: pagination.page - 1,
+                  limit: pagination.limit,
+                  search,
+                })}
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-outline bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md"
+              >
+                <ChevronLeft className="w-4 h-4" aria-hidden />
+                Previous
+              </Link>
+            ) : (
+              <span className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-outline bg-surface text-text-muted font-label text-label-md opacity-50">
+                <ChevronLeft className="w-4 h-4" aria-hidden />
+                Previous
+              </span>
+            )}
+            <span className="w-8 h-8 rounded bg-primary text-on-primary font-label text-label-md tabular-nums inline-flex items-center justify-center">
+              {pagination.page}
             </span>
-            <button
-              type="button"
-              className="w-10 h-8 rounded border border-outline bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md tabular-nums"
-            >
-              129
-            </button>
-            <button
-              type="button"
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-outline bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md"
-            >
-              Next
-              <ChevronRight className="w-4 h-4" aria-hidden />
-            </button>
+            {pagination.page < totalPages ? (
+              <Link
+                href={ordersPageHref({
+                  status: activeStatus,
+                  page: pagination.page + 1,
+                  limit: pagination.limit,
+                  search,
+                })}
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-outline bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md"
+              >
+                Next
+                <ChevronRight className="w-4 h-4" aria-hidden />
+              </Link>
+            ) : (
+              <span className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-outline bg-surface text-text-muted font-label text-label-md opacity-50">
+                Next
+                <ChevronRight className="w-4 h-4" aria-hidden />
+              </span>
+            )}
           </nav>
         </div>
       </section>
@@ -543,7 +566,7 @@ function OrderRow({
       <td className="pl-2.5 pr-gutter-md py-3 text-right whitespace-nowrap">
         <div className="inline-flex items-center gap-1">
           <Link
-            href={`/medicine-orders/${orderIdToDetailSlug(order.id)}`}
+            href={`/medicine-orders/${order.rowKey}`}
             className="px-2 py-1 rounded text-primary hover:bg-primary-tint font-label text-label-md"
           >
             View Details
@@ -559,6 +582,26 @@ function OrderRow({
       </td>
     </tr>
   );
+}
+
+function ordersPageHref({
+  status,
+  page,
+  limit,
+  search,
+}: {
+  status: string;
+  page: number;
+  limit: number;
+  search?: string;
+}) {
+  const q = new URLSearchParams();
+  if (status && status !== "all") q.set("status", status);
+  q.set("page", String(page));
+  q.set("limit", String(limit));
+  if (search?.trim()) q.set("search", search.trim());
+  const qs = q.toString();
+  return qs ? `/medicine-orders?${qs}` : "/medicine-orders";
 }
 
 function CompactStat({
@@ -642,13 +685,29 @@ function AlertCard({
   );
 }
 
-function FiltersToolbar() {
+function FiltersToolbar({
+  search,
+  status,
+  limit,
+}: {
+  search: string;
+  status: string;
+  limit: number;
+}) {
   return (
     <section
       aria-label="Search and Filters"
-      className="bg-surface rounded-md border border-outline p-gutter-md card-shadow flex flex-col gap-gutter-sm"
+      className="bg-surface rounded-md border border-outline p-gutter-md card-shadow"
     >
-      <div className="flex flex-wrap items-center gap-gutter-sm">
+      <form
+        method="get"
+        action="/medicine-orders"
+        className="flex flex-wrap items-center gap-gutter-sm"
+      >
+        {status && status !== "all" ? (
+          <input type="hidden" name="status" value={status} />
+        ) : null}
+        <input type="hidden" name="limit" value={limit} />
         <div className="relative flex-1 min-w-[260px]">
           <Search
             className="w-4 h-4 text-text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
@@ -656,73 +715,26 @@ function FiltersToolbar() {
           />
           <input
             type="search"
+            name="search"
+            defaultValue={search}
             aria-label="Search order ID, customer, pharmacy or phone number"
             placeholder="Search order ID, customer, pharmacy or phone number..."
             className="w-full pl-9 pr-3 py-2 rounded border border-outline bg-surface-subtle text-body-sm text-on-surface placeholder:text-text-secondary focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
           />
         </div>
-        <FilterSelect ariaLabel="Order Date" defaultLabel="Order Date: Today" />
-        <FilterSelect ariaLabel="Order Status" defaultLabel="Order Status: All" />
-        <FilterSelect ariaLabel="Pharmacy" defaultLabel="Pharmacy: All" />
-      </div>
-      <div className="flex flex-wrap items-center justify-between gap-gutter-sm">
-        <div className="flex flex-wrap items-center gap-gutter-sm">
-          <FilterSelect
-            ariaLabel="Payment Status"
-            defaultLabel="Payment Status: All"
-            compact
-          />
-          <FilterSelect
-            ariaLabel="Payment Method"
-            defaultLabel="Payment Method: All"
-            compact
-          />
-          <FilterSelect
-            ariaLabel="Prescription"
-            defaultLabel="Prescription: All"
-            compact
-          />
-          <FilterSelect
-            ariaLabel="Delivery Type"
-            defaultLabel="Delivery Type: All"
-            compact
-          />
-        </div>
-        <div className="flex items-center gap-gutter-sm">
-          <button
-            type="button"
-            className="px-gutter-md py-1.5 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md transition-colors duration-state-change"
-          >
-            Apply Filters
-          </button>
-          <button
-            type="button"
-            className="px-3 py-1.5 rounded text-text-muted hover:text-primary hover:bg-surface-subtle font-label text-label-md transition-colors duration-state-change"
-          >
-            Reset
-          </button>
-        </div>
-      </div>
+        <button
+          type="submit"
+          className="px-gutter-md py-2 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md transition-colors duration-state-change"
+        >
+          Search
+        </button>
+        <Link
+          href="/medicine-orders"
+          className="px-3 py-2 rounded text-text-muted hover:text-primary hover:bg-surface-subtle font-label text-label-md transition-colors duration-state-change"
+        >
+          Reset
+        </Link>
+      </form>
     </section>
-  );
-}
-
-function FilterSelect({
-  ariaLabel,
-  defaultLabel,
-  compact,
-}: {
-  ariaLabel: string;
-  defaultLabel: string;
-  compact?: boolean;
-}) {
-  return (
-    <select
-      aria-label={ariaLabel}
-      defaultValue={defaultLabel}
-      className={`${compact ? "py-1.5" : "py-2"} pl-3 pr-8 rounded border border-outline bg-surface text-body-sm text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary`}
-    >
-      <option>{defaultLabel}</option>
-    </select>
   );
 }
