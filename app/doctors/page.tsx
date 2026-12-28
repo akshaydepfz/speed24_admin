@@ -1,16 +1,34 @@
 import { AdminShell } from "@/components/admin/admin-shell";
 import { adminHeaders } from "@/components/admin/admin-header";
-import { DoctorsContent } from "@/components/doctors/doctors-content";
+import { DoctorsPageLoader } from "@/app/doctors/doctors-page-loader";
 import type { Metadata } from "next";
+import { Suspense } from "react";
 
 export const metadata: Metadata = {
   title: "Doctors — Speed24 Healthcare Admin",
 };
 
-export default function DoctorsPage() {
+type PageProps = {
+  searchParams: Promise<{
+    page?: string;
+    limit?: string;
+    search?: string;
+    status?: string;
+  }>;
+};
+
+export default function DoctorsPage({ searchParams }: PageProps) {
   return (
     <AdminShell header={adminHeaders.doctors}>
-      <DoctorsContent />
+      <Suspense
+        fallback={
+          <div className="rounded border border-outline bg-surface-subtle px-gutter-lg py-12 text-center font-body text-body-md text-text-muted">
+            Loading doctors…
+          </div>
+        }
+      >
+        <DoctorsPageLoader searchParams={searchParams} />
+      </Suspense>
     </AdminShell>
   );
 }

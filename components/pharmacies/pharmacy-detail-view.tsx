@@ -4,7 +4,9 @@ import {
   BadgeCheck,
   FileText,
   MapPin,
+  Package,
   Phone,
+  ShoppingBag,
   Store,
   User,
 } from "lucide-react";
@@ -58,7 +60,8 @@ export function PharmacyDetailView({
               Partner registered {pharmacy.registered}
             </p>
             <p className="font-display text-display-sm text-on-surface tabular-nums mt-1">
-              {pharmacy.totalOrders} orders fulfilled
+              {pharmacy.orderCount.toLocaleString("en-IN")} total orders ·{" "}
+              {pharmacy.productCount.toLocaleString("en-IN")} products listed
             </p>
           </div>
         </div>
@@ -90,6 +93,168 @@ export function PharmacyDetailView({
           <InfoRow label="Pharmacist" value={pharmacy.pharmacistName} />
           <InfoRow label="Registration #" value={pharmacy.pharmacistReg} />
         </InfoCard>
+      </section>
+
+      <section className="bg-surface rounded-md border border-outline card-shadow overflow-hidden">
+        <div className="px-gutter-lg py-gutter-md border-b border-outline flex flex-wrap items-center justify-between gap-gutter-md">
+          <h3 className="font-headline text-headline-sm text-on-surface flex items-center gap-2">
+            <ShoppingBag className="w-4 h-4 text-primary" />
+            Recent orders
+          </h3>
+          <p className="font-body text-body-sm text-text-muted">
+            Latest 20 orders from this pharmacy
+          </p>
+        </div>
+        {pharmacy.recentOrders.length === 0 ? (
+          <p className="px-gutter-lg py-gutter-lg font-body text-body-md text-text-muted">
+            No orders yet for this pharmacy.
+          </p>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse">
+              <thead>
+                <tr className="bg-surface-subtle border-b border-outline">
+                  {["Order", "Customer", "Placed", "Items", "Amount", "Status", ""].map(
+                    (col) => (
+                      <th
+                        key={col || "action"}
+                        className="px-gutter-md py-3 font-label text-label-md text-text-muted whitespace-nowrap first:pl-gutter-lg last:pr-gutter-lg"
+                      >
+                        {col}
+                      </th>
+                    ),
+                  )}
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-outline">
+                {pharmacy.recentOrders.map((order) => (
+                  <tr
+                    key={order.rowKey}
+                    className="hover:bg-surface-subtle transition-colors duration-state-change"
+                  >
+                    <td className="pl-gutter-lg pr-gutter-md py-3 font-title text-title-md text-primary tabular-nums whitespace-nowrap">
+                      {order.orderNumber}
+                    </td>
+                    <td className="px-gutter-md py-3 font-body text-body-sm text-on-surface whitespace-nowrap">
+                      {order.customerName}
+                    </td>
+                    <td className="px-gutter-md py-3 font-label text-label-md text-text-muted whitespace-nowrap">
+                      {order.placedAt}
+                    </td>
+                    <td className="px-gutter-md py-3 font-body text-body-sm text-on-surface">
+                      {order.itemsLabel}
+                    </td>
+                    <td className="px-gutter-md py-3 font-title text-title-md text-on-surface tabular-nums whitespace-nowrap">
+                      {order.amount}
+                    </td>
+                    <td className="px-gutter-md py-3 whitespace-nowrap">
+                      <span
+                        className={`inline-flex px-2.5 py-1 rounded-full font-label text-label-md ${order.statusClass}`}
+                      >
+                        {order.status}
+                      </span>
+                    </td>
+                    <td className="pl-gutter-md pr-gutter-lg py-3 text-right whitespace-nowrap">
+                      <Link
+                        href={`/medicine-orders/${order.rowKey}`}
+                        className="font-label text-label-md text-primary hover:underline"
+                      >
+                        View
+                      </Link>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
+
+      <section className="bg-surface rounded-md border border-outline card-shadow overflow-hidden">
+        <div className="px-gutter-lg py-gutter-md border-b border-outline flex flex-wrap items-center justify-between gap-gutter-md">
+          <h3 className="font-headline text-headline-sm text-on-surface flex items-center gap-2">
+            <Package className="w-4 h-4 text-primary" />
+            Products
+          </h3>
+          <p className="font-body text-body-sm text-text-muted">
+            Medicines added by this partner
+          </p>
+        </div>
+        {pharmacy.products.length === 0 ? (
+          <p className="px-gutter-lg py-gutter-lg font-body text-body-md text-text-muted">
+            No products added yet.
+          </p>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse">
+              <thead>
+                <tr className="bg-surface-subtle border-b border-outline">
+                  {[
+                    "Product",
+                    "Brand",
+                    "SKU",
+                    "Category",
+                    "Stock",
+                    "Price",
+                    "Flags",
+                  ].map((col) => (
+                    <th
+                      key={col}
+                      className="px-gutter-md py-3 font-label text-label-md text-text-muted whitespace-nowrap first:pl-gutter-lg last:pr-gutter-lg"
+                    >
+                      {col}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-outline">
+                {pharmacy.products.map((product) => (
+                  <tr
+                    key={product.id}
+                    className="hover:bg-surface-subtle transition-colors duration-state-change"
+                  >
+                    <td className="pl-gutter-lg pr-gutter-md py-3 font-title text-title-md text-on-surface">
+                      {product.name}
+                    </td>
+                    <td className="px-gutter-md py-3 font-body text-body-sm text-on-surface whitespace-nowrap">
+                      {product.brand}
+                    </td>
+                    <td className="px-gutter-md py-3 font-label text-label-md text-text-muted tabular-nums whitespace-nowrap">
+                      {product.sku}
+                    </td>
+                    <td className="px-gutter-md py-3 font-body text-body-sm text-on-surface whitespace-nowrap">
+                      {product.category}
+                    </td>
+                    <td className="px-gutter-md py-3 font-title text-title-md text-on-surface tabular-nums">
+                      {product.stock}
+                    </td>
+                    <td className="px-gutter-md py-3 font-title text-title-md text-on-surface tabular-nums whitespace-nowrap">
+                      {product.price}
+                    </td>
+                    <td className="pl-gutter-md pr-gutter-lg py-3">
+                      <div className="flex flex-wrap gap-1.5">
+                        {product.prescriptionRequired ? (
+                          <span className="px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">
+                            Rx
+                          </span>
+                        ) : null}
+                        {product.onlineAvailable ? (
+                          <span className="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                            Online
+                          </span>
+                        ) : (
+                          <span className="px-2 py-0.5 rounded-full bg-surface-muted text-text-muted font-label text-label-sm">
+                            Offline
+                          </span>
+                        )}
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
       </section>
 
       <section className="bg-surface rounded-md border border-outline card-shadow p-gutter-lg">

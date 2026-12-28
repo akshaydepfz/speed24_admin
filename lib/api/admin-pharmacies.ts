@@ -1,6 +1,7 @@
 import "server-only";
 
 import { adminApiGet } from "@/lib/api/admin-fetch";
+import type { ApiAdminOrderListItem } from "@/lib/api/admin-medicine-orders";
 
 export type ApiAdminPharmacyListItem = {
   id: string;
@@ -61,6 +62,25 @@ export type ApiAdminPharmacyDetail = ApiAdminPharmacyListItem & {
     readyToSubmit: boolean;
     submitted: boolean;
   };
+  recentOrders?: ApiAdminOrderListItem[];
+  products?: ApiAdminPharmacyProduct[];
+};
+
+export type ApiAdminPharmacyProduct = {
+  id: string;
+  pharmacyId: string;
+  name: string;
+  brandName: string;
+  genericName?: string;
+  sku?: string;
+  category: string;
+  sellingPrice: number;
+  mrp: number;
+  availableQuantity: number;
+  prescriptionRequired: boolean;
+  onlineOrdersAvailable: boolean;
+  primaryImageUrl?: string;
+  expiryDate?: string;
 };
 
 export async function fetchAdminPharmacies(params: {

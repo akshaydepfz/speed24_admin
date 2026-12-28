@@ -1,11 +1,7 @@
 "use client";
 
-import {
-  doctorStatusTabs,
-  doctors,
-  type DoctorRecord,
-} from "@/lib/doctors-data";
-import { doctorIdToDetailSlug } from "@/lib/doctor-detail-data";
+import type { DoctorStatusTab } from "@/lib/doctors/present";
+import type { DoctorRow } from "@/lib/doctors/types";
 import Link from "next/link";
 import {
   Activity,
@@ -19,24 +15,63 @@ import {
   RefreshCw,
   Search,
   Stethoscope,
-  TrendingUp,
   XCircle,
 } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 
-export function DoctorsContent() {
-  const [activeTab, setActiveTab] = useState("all");
+export type DoctorsContentProps = {
+  doctors: DoctorRow[];
+  statusTabs: DoctorStatusTab[];
+  activeStatus: string;
+  pagination: { page: number; limit: number; total: number };
+  search?: string;
+  error?: string;
+  stats: {
+    total: number;
+    approved: number;
+    pending: number;
+    rejected: number;
+    activeConsulting: number;
+  };
+};
+
+export function DoctorsContent({
+  doctors,
+  statusTabs,
+  activeStatus,
+  pagination,
+  search = "",
+  error,
+  stats,
+}: DoctorsContentProps) {
   const [openMenuId, setOpenMenuId] = useState<string | null>(null);
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [confirmLabel, setConfirmLabel] = useState("");
+  const visible = doctors;
 
-  const visible = useMemo(() => {
-    if (activeTab === "all") return doctors;
-    return doctors.filter((d) => d.filterStatus === activeTab);
-  }, [activeTab]);
+  const totalPages = Math.max(
+    1,
+    Math.ceil(pagination.total / pagination.limit),
+  );
+  const rangeStart =
+    pagination.total === 0
+      ? 0
+      : (pagination.page - 1) * pagination.limit + 1;
+  const rangeEnd = Math.min(
+    pagination.page * pagination.limit,
+    pagination.total,
+  );
 
   return (
     <div className="flex flex-col gap-gutter-lg">
+      {error ? (
+        <p
+          role="alert"
+          className="rounded border border-danger/30 bg-danger-container px-gutter-md py-3 font-body text-body-sm text-on-danger-container"
+        >
+          {error}
+        </p>
+      ) : null}
       <section
         aria-label="Page actions"
         className="flex flex-wrap items-center justify-between gap-gutter-md"
@@ -69,31 +104,30 @@ export function DoctorsContent() {
       >
         <KpiCard
           label="Total Doctors"
-          value="186"
+          value={stats.total.toLocaleString("en-IN")}
           icon={<Stethoscope className="w-4 h-4" aria-hidden />}
           iconClass="bg-primary-tint text-primary"
           footer={
-            <span className="inline-flex items-center gap-1 font-label text-label-md text-success">
-              <TrendingUp className="w-3.5 h-3.5 shrink-0" aria-hidden />
-              +9 this month
+            <span className="font-label text-label-md text-text-muted">
+              Registered on platform
             </span>
           }
         />
         <KpiCard
           label="Approved Doctors"
-          value="142"
+          value={stats.approved.toLocaleString("en-IN")}
           icon={<BadgeCheck className="w-4 h-4" aria-hidden />}
           iconClass="bg-success-container text-success"
           footer={
             <span className="inline-flex items-center gap-1.5 font-label text-label-md text-success">
               <span className="w-1.5 h-1.5 rounded-full bg-success shrink-0" />
-              76.3% verified
+              Verified credentials
             </span>
           }
         />
         <KpiCard
           label="Pending Review"
-          value="24"
+          value={stats.pending.toLocaleString("en-IN")}
           icon={<Clock className="w-4 h-4" aria-hidden />}
           iconClass="bg-warning-container text-warning"
           footer={
@@ -105,19 +139,18 @@ export function DoctorsContent() {
         />
         <KpiCard
           label="Rejected"
-          value="8"
+          value={stats.rejected.toLocaleString("en-IN")}
           icon={<XCircle className="w-4 h-4" aria-hidden />}
           iconClass="bg-danger-container text-danger"
           footer={
-            <span className="inline-flex items-center gap-1.5 font-label text-label-md text-text-muted">
-              <span className="w-1.5 h-1.5 rounded-full bg-danger shrink-0" />
-              4.3% of total
+            <span className="font-label text-label-md text-text-muted">
+              Not approved
             </span>
           }
         />
         <KpiCard
           label="Currently Active"
-          value="118"
+          value={stats.activeConsulting.toLocaleString("en-IN")}
           icon={<Activity className="w-4 h-4" aria-hidden />}
           iconClass="bg-accent-tint text-secondary"
           footer={
@@ -138,21 +171,23 @@ export function DoctorsContent() {
           aria-label="Filter doctors by registration status"
           className="flex items-center gap-1 min-w-max"
         >
-          {doctorStatusTabs.map((tab) => {
-            const selected = activeTab === tab.id;
+          {statusTabs.map((tab) => {
+            const selected = activeStatus === tab.id;
             const badgeClass = selected
-              ? "bg-on-primary/20"
-              : "badgeInactive" in tab
-                ? tab.badgeInactive
-                : "bg-surface-muted text-text-muted";
+              ? tab.badgeActive ?? "bg-on-primary/20"
+              : tab.badgeInactive ?? "bg-surface-muted text-text-muted";
             return (
-              <button
+              <Link
                 key={tab.id}
-                type="button"
+                href={doctorsPageHref({
+                  status: tab.id,
+                  page: 1,
+                  limit: pagination.limit,
+                  search,
+                })}
                 role="tab"
                 aria-selected={selected}
-                onClick={() => setActiveTab(tab.id)}
-                className={`inline-flex items-center gap-1.5 px-3 py-2 rounded font-label text-label-md transition-colors duration-state-change ${
+                className={`inline-flex items-center gap-1.5 px-3 py-2 rounded font-label text-label-md transition-colors duration-state-change whitespace-nowrap ${
                   selected
                     ? "bg-primary text-on-primary"
                     : "text-text-muted hover:bg-surface-subtle hover:text-on-surface"
@@ -164,127 +199,58 @@ export function DoctorsContent() {
                 >
                   {tab.count}
                 </span>
-              </button>
+              </Link>
             );
           })}
         </div>
       </section>
 
       <section
-        aria-label="Search and filter doctors"
-        className="bg-surface rounded-md border border-outline p-gutter-md card-shadow flex flex-col gap-gutter-sm"
+        aria-label="Search doctors"
+        className="bg-surface rounded-md border border-outline p-gutter-md card-shadow"
       >
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-gutter-sm items-end">
-          <FilterField id="doctor-search" label="Search" className="lg:col-span-4">
-            <div className="relative">
-              <Search
-                className="w-4 h-4 text-text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
-                aria-hidden
-              />
-              <input
-                id="doctor-search"
-                type="search"
-                placeholder="Search doctor name, phone number, email or registration number..."
-                className="w-full pl-9 pr-3 py-2 rounded border border-outline bg-surface-subtle text-body-sm text-on-surface placeholder:text-text-secondary focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
-              />
-            </div>
-          </FilterField>
-          <FilterSelect
-            id="filter-doc-status"
-            label="Registration Status"
-            className="lg:col-span-2"
-            options={[
-              "All Statuses",
-              "Approved",
-              "Pending Verification",
-              "Rejected",
-              "Draft",
-            ]}
-          />
-          <FilterSelect
-            id="filter-specialty"
-            label="Medical Specialty"
-            className="lg:col-span-2"
-            options={[
-              "All Specialties",
-              "Cardiology",
-              "General Medicine",
-              "Pediatrics",
-              "Dermatology",
-              "Orthopedics",
-            ]}
-          />
-          <FilterSelect
-            id="filter-doc-city"
-            label="City"
-            className="lg:col-span-2"
-            options={[
-              "All Cities",
-              "Kochi",
-              "Bengaluru",
-              "Chennai",
-              "Kozhikode",
-              "Hyderabad",
-            ]}
-          />
-          <FilterSelect
-            id="filter-consult-type"
-            label="Consultation Type"
-            className="lg:col-span-2"
-            options={["All Types", "In-Clinic", "Video", "Both"]}
-          />
-        </div>
-        <div className="flex flex-wrap items-center justify-between gap-gutter-sm pt-2 border-t border-outline">
-          <div className="flex flex-wrap items-center gap-gutter-md">
-            <div className="flex items-center gap-2">
-              <label
-                htmlFor="filter-availability"
-                className="font-label text-label-md text-text-muted"
-              >
-                Availability:
-              </label>
-              <select
-                id="filter-availability"
-                className="py-1.5 pl-3 pr-8 rounded border border-outline bg-surface-subtle text-body-sm text-on-surface focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary"
-              >
-                <option>All</option>
-                <option>Available</option>
-                <option>Unavailable</option>
-              </select>
-            </div>
-            <div className="flex items-center gap-2">
-              <label
-                htmlFor="filter-doc-date"
-                className="font-label text-label-md text-text-muted"
-              >
-                Registration Date:
-              </label>
-              <select
-                id="filter-doc-date"
-                className="py-1.5 pl-3 pr-8 rounded border border-outline bg-surface-subtle text-body-sm text-on-surface focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary"
-              >
-                <option>All Time</option>
-                <option>Today</option>
-                <option>This Week</option>
-                <option>This Month</option>
-              </select>
-            </div>
+        <form
+          method="get"
+          action="/doctors"
+          className="flex flex-wrap items-center gap-gutter-sm"
+        >
+          {activeStatus && activeStatus !== "all" ? (
+            <input type="hidden" name="status" value={activeStatus} />
+          ) : null}
+          <input type="hidden" name="limit" value={pagination.limit} />
+          <div className="relative flex-1 min-w-[16rem]">
+            <Search
+              className="w-4 h-4 text-text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+              aria-hidden
+            />
+            <input
+              id="doctor-search"
+              name="search"
+              type="search"
+              defaultValue={search}
+              placeholder="Search name, phone, email, registration #…"
+              className="w-full pl-9 pr-3 py-2 rounded border border-outline bg-surface-subtle text-body-sm text-on-surface placeholder:text-text-secondary focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
+            />
           </div>
-          <div className="flex items-center gap-gutter-sm">
-            <button
-              type="button"
-              className="px-gutter-md py-1.5 rounded border border-outline bg-surface text-text-muted hover:bg-surface-subtle hover:text-on-surface font-label text-label-md transition-colors duration-state-change"
+          <button
+            type="submit"
+            className="px-gutter-md py-2 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md transition-colors duration-state-change"
+          >
+            Search
+          </button>
+          {search ? (
+            <Link
+              href={doctorsPageHref({
+                status: activeStatus,
+                page: 1,
+                limit: pagination.limit,
+              })}
+              className="px-gutter-md py-2 rounded border border-outline bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md"
             >
-              Reset
-            </button>
-            <button
-              type="button"
-              className="px-gutter-md py-1.5 rounded bg-secondary text-on-secondary hover:bg-primary font-label text-label-md transition-colors duration-state-change"
-            >
-              Apply Filters
-            </button>
-          </div>
-        </div>
+              Clear
+            </Link>
+          ) : null}
+        </form>
       </section>
 
       <section
@@ -312,13 +278,12 @@ export function DoctorsContent() {
             <p className="font-body text-body-sm text-text-muted mt-1">
               Try changing your search or filters.
             </p>
-            <button
-              type="button"
-              onClick={() => setActiveTab("all")}
+            <Link
+              href="/doctors"
               className="mt-4 px-gutter-md py-2 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md transition-colors duration-state-change"
             >
               Reset Filters
-            </button>
+            </Link>
           </div>
         ) : (
           <div className="overflow-x-auto">
@@ -356,13 +321,13 @@ export function DoctorsContent() {
               <tbody className="divide-y divide-outline">
                 {visible.map((doctor, index) => (
                   <DoctorRow
-                    key={doctor.id}
+                    key={doctor.rowKey}
                     doctor={doctor}
-                    menuOpen={openMenuId === doctor.id}
+                    menuOpen={openMenuId === doctor.rowKey}
                     menuUp={index >= visible.length - 2}
                     onToggleMenu={() =>
                       setOpenMenuId((id) =>
-                        id === doctor.id ? null : doctor.id,
+                        id === doctor.rowKey ? null : doctor.rowKey,
                       )
                     }
                     onConfirm={(label) => {
@@ -380,7 +345,9 @@ export function DoctorsContent() {
         <div className="px-gutter-lg py-gutter-md border-t border-outline flex flex-wrap items-center justify-between gap-gutter-md bg-surface-subtle">
           <div className="flex items-center gap-gutter-md">
             <p className="font-body text-body-sm text-text-muted tabular-nums">
-              Showing 1–10 of 186 doctors.
+              {pagination.total === 0
+                ? "No doctors to show."
+                : `Showing ${rangeStart}–${rangeEnd} of ${pagination.total.toLocaleString("en-IN")} doctors.`}
             </p>
             <div className="flex items-center gap-1.5">
               <label
@@ -402,46 +369,47 @@ export function DoctorsContent() {
             </div>
           </div>
           <nav aria-label="Pagination" className="flex items-center gap-1">
-            <button
-              type="button"
-              disabled
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-outline bg-surface text-text-muted font-label text-label-md disabled:opacity-50"
-            >
-              <ChevronLeft className="w-4 h-4" aria-hidden />
-              Previous
-            </button>
-            <button
-              type="button"
-              aria-current="page"
-              className="w-8 h-8 rounded bg-primary text-on-primary font-label text-label-md tabular-nums"
-            >
-              1
-            </button>
-            {[2, 3].map((n) => (
-              <button
-                key={n}
-                type="button"
-                className="w-8 h-8 rounded border border-outline bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md tabular-nums"
+            {pagination.page > 1 ? (
+              <Link
+                href={doctorsPageHref({
+                  status: activeStatus,
+                  page: pagination.page - 1,
+                  limit: pagination.limit,
+                  search,
+                })}
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-outline bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md"
               >
-                {n}
-              </button>
-            ))}
-            <span className="px-1.5 font-label text-label-md text-text-muted">
-              ...
+                <ChevronLeft className="w-4 h-4" aria-hidden />
+                Previous
+              </Link>
+            ) : (
+              <span className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-outline bg-surface text-text-muted font-label text-label-md opacity-50">
+                <ChevronLeft className="w-4 h-4" aria-hidden />
+                Previous
+              </span>
+            )}
+            <span className="w-8 h-8 rounded bg-primary text-on-primary font-label text-label-md tabular-nums inline-flex items-center justify-center">
+              {pagination.page}
             </span>
-            <button
-              type="button"
-              className="w-8 h-8 rounded border border-outline bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md tabular-nums"
-            >
-              19
-            </button>
-            <button
-              type="button"
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-outline bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md"
-            >
-              Next
-              <ChevronRight className="w-4 h-4" aria-hidden />
-            </button>
+            {pagination.page < totalPages ? (
+              <Link
+                href={doctorsPageHref({
+                  status: activeStatus,
+                  page: pagination.page + 1,
+                  limit: pagination.limit,
+                  search,
+                })}
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-outline bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md"
+              >
+                Next
+                <ChevronRight className="w-4 h-4" aria-hidden />
+              </Link>
+            ) : (
+              <span className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-outline bg-surface text-text-muted font-label text-label-md opacity-50">
+                Next
+                <ChevronRight className="w-4 h-4" aria-hidden />
+              </span>
+            )}
           </nav>
         </div>
       </section>
@@ -571,6 +539,26 @@ function FilterSelect({
   );
 }
 
+function doctorsPageHref({
+  status,
+  page,
+  limit,
+  search,
+}: {
+  status: string;
+  page: number;
+  limit: number;
+  search?: string;
+}) {
+  const q = new URLSearchParams();
+  if (status && status !== "all") q.set("status", status);
+  q.set("page", String(page));
+  q.set("limit", String(limit));
+  if (search?.trim()) q.set("search", search.trim());
+  const qs = q.toString();
+  return qs ? `/doctors?${qs}` : "/doctors";
+}
+
 function DoctorRow({
   doctor,
   menuOpen,
@@ -578,7 +566,7 @@ function DoctorRow({
   onToggleMenu,
   onConfirm,
 }: {
-  doctor: DoctorRecord;
+  doctor: DoctorRow;
   menuOpen: boolean;
   menuUp: boolean;
   onToggleMenu: () => void;
@@ -672,7 +660,7 @@ function DoctorRow({
       <td className="pl-2.5 pr-gutter-lg py-3 text-right whitespace-nowrap">
         <div className="inline-flex items-center gap-1 relative">
           <Link
-            href={`/doctors/${doctorIdToDetailSlug(doctor.id)}`}
+            href={`/doctors/${doctor.rowKey}`}
             className="px-2 py-1 rounded text-primary hover:bg-primary-tint font-label text-label-md"
           >
             View Details

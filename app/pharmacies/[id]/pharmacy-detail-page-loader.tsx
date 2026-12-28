@@ -30,8 +30,6 @@ export async function PharmacyDetailPageLoader({ params }: LoaderProps) {
     );
   }
 
-  const pharmacy = presentPharmacyDetail(
-    result.data.pharmacy as unknown as Record<string, unknown>,
-  );
+  const pharmacy = presentPharmacyDetail(result.data.pharmacy);
   return <PharmacyDetailView pharmacy={pharmacy} />;
 }
