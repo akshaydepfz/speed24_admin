@@ -69,4 +69,14 @@ export const adminHeaders = {
       { label: "Order Details" },
     ],
   },
+  doctorDetails: {
+    breadcrumbCurrent: "Doctor Details",
+    title: "Doctor Details",
+    searchAriaLabel: "Global search",
+    breadcrumbs: [
+      { label: "Management" },
+      { label: "Doctors", href: "/doctors" },
+      { label: "Doctor Details" },
+    ],
+  },
 } as const satisfies Record<string, AdminHeaderConfig>;

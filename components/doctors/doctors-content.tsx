@@ -5,6 +5,8 @@ import {
   doctors,
   type DoctorRecord,
 } from "@/lib/doctors-data";
+import { doctorIdToDetailSlug } from "@/lib/doctor-detail-data";
+import Link from "next/link";
 import {
   Activity,
   AlertTriangle,
@@ -669,12 +671,12 @@ function DoctorRow({
       </td>
       <td className="pl-2.5 pr-gutter-lg py-3 text-right whitespace-nowrap">
         <div className="inline-flex items-center gap-1 relative">
-          <button
-            type="button"
+          <Link
+            href={`/doctors/${doctorIdToDetailSlug(doctor.id)}`}
             className="px-2 py-1 rounded text-primary hover:bg-primary-tint font-label text-label-md"
           >
             View Details
-          </button>
+          </Link>
           <button
             type="button"
             aria-label={`More actions for ${doctor.name}`}
