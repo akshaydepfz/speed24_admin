@@ -1,10 +1,7 @@
 "use client";
 
-import {
-  pharmacies,
-  pharmacyStatusTabs,
-  type PharmacyRecord,
-} from "@/lib/pharmacies-data";
+import type { PharmacyStatusTab } from "@/lib/pharmacies/present";
+import type { PharmacyRow } from "@/lib/pharmacies/types";
 import {
   BadgeCheck,
   ChevronLeft,
@@ -16,23 +13,62 @@ import {
   Plus,
   Search,
   Store,
-  TrendingUp,
   XCircle,
 } from "lucide-react";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 
-export function PharmaciesContent() {
-  const [activeTab, setActiveTab] = useState("all");
+export type PharmaciesContentProps = {
+  pharmacies: PharmacyRow[];
+  statusTabs: PharmacyStatusTab[];
+  activeStatus: string;
+  pagination: { page: number; limit: number; total: number };
+  search?: string;
+  error?: string;
+  stats: {
+    total: number;
+    approved: number;
+    pending: number;
+    rejected: number;
+    draft: number;
+  };
+};
+
+export function PharmaciesContent({
+  pharmacies,
+  statusTabs,
+  activeStatus,
+  pagination,
+  search = "",
+  error,
+  stats,
+}: PharmaciesContentProps) {
   const [openMenuId, setOpenMenuId] = useState<string | null>(null);
+  const visible = pharmacies;
 
-  const visible = useMemo(() => {
-    if (activeTab === "all") return pharmacies;
-    return pharmacies.filter((p) => p.filterStatus === activeTab);
-  }, [activeTab]);
+  const totalPages = Math.max(
+    1,
+    Math.ceil(pagination.total / pagination.limit),
+  );
+  const rangeStart =
+    pagination.total === 0
+      ? 0
+      : (pagination.page - 1) * pagination.limit + 1;
+  const rangeEnd = Math.min(
+    pagination.page * pagination.limit,
+    pagination.total,
+  );
 
   return (
     <div className="flex flex-col gap-gutter-lg">
+      {error ? (
+        <p
+          role="alert"
+          className="rounded border border-danger/30 bg-danger-container px-gutter-md py-3 font-body text-body-sm text-on-danger-container"
+        >
+          {error}
+        </p>
+      ) : null}
       <section
         aria-label="Page actions"
         className="flex flex-wrap items-center justify-between gap-gutter-md"
@@ -65,19 +101,18 @@ export function PharmaciesContent() {
       >
         <KpiCard
           label="Total Pharmacies"
-          value="248"
+          value={stats.total.toLocaleString("en-IN")}
           icon={<Store className="w-4 h-4" aria-hidden />}
           iconClass="bg-primary-tint text-primary"
           footer={
-            <span className="inline-flex items-center gap-1 font-label text-label-md text-success">
-              <TrendingUp className="w-3.5 h-3.5 shrink-0" aria-hidden />
-              +14 this month
+            <span className="font-label text-label-md text-text-muted">
+              Partner registrations
             </span>
           }
         />
         <KpiCard
           label="Approved"
-          value="186"
+          value={stats.approved.toLocaleString("en-IN")}
           icon={<BadgeCheck className="w-4 h-4" aria-hidden />}
           iconClass="bg-success-container text-success"
           footer={
@@ -89,7 +124,7 @@ export function PharmaciesContent() {
         />
         <KpiCard
           label="Pending Review"
-          value="32"
+          value={stats.pending.toLocaleString("en-IN")}
           icon={<Clock className="w-4 h-4" aria-hidden />}
           iconClass="bg-warning-container text-warning"
           footer={
@@ -101,7 +136,7 @@ export function PharmaciesContent() {
         />
         <KpiCard
           label="Rejected"
-          value="12"
+          value={stats.rejected.toLocaleString("en-IN")}
           icon={<XCircle className="w-4 h-4" aria-hidden />}
           iconClass="bg-danger-container text-danger"
           footer={
@@ -112,14 +147,13 @@ export function PharmaciesContent() {
           }
         />
         <KpiCard
-          label="Currently Open"
-          value="142"
+          label="Draft"
+          value={stats.draft.toLocaleString("en-IN")}
           icon={<DoorOpen className="w-4 h-4" aria-hidden />}
           iconClass="bg-accent-tint text-secondary"
           footer={
-            <span className="inline-flex items-center gap-1.5 font-label text-label-md text-secondary">
-              <span className="w-1.5 h-1.5 rounded-full bg-accent shrink-0" />
-              Accepting orders
+            <span className="font-label text-label-md text-text-muted">
+              Incomplete registrations
             </span>
           }
         />
@@ -134,21 +168,23 @@ export function PharmaciesContent() {
           aria-label="Filter pharmacies by verification status"
           className="flex items-center gap-1 min-w-max"
         >
-          {pharmacyStatusTabs.map((tab) => {
-            const selected = activeTab === tab.id;
+          {statusTabs.map((tab) => {
+            const selected = activeStatus === tab.id;
             const badgeClass = selected
-              ? "bg-on-primary/20"
-              : "badgeInactive" in tab
-                ? tab.badgeInactive
-                : "bg-surface-muted text-text-muted";
+              ? tab.badgeActive ?? "bg-on-primary/20"
+              : tab.badgeInactive ?? "bg-surface-muted text-text-muted";
             return (
-              <button
+              <Link
                 key={tab.id}
-                type="button"
+                href={pharmaciesPageHref({
+                  status: tab.id,
+                  page: 1,
+                  limit: pagination.limit,
+                  search,
+                })}
                 role="tab"
                 aria-selected={selected}
-                onClick={() => setActiveTab(tab.id)}
-                className={`inline-flex items-center gap-1.5 px-3 py-2 rounded font-label text-label-md transition-colors duration-state-change ${
+                className={`inline-flex items-center gap-1.5 px-3 py-2 rounded font-label text-label-md transition-colors duration-state-change whitespace-nowrap ${
                   selected
                     ? "bg-primary text-on-primary"
                     : "text-text-muted hover:bg-surface-subtle hover:text-on-surface"
@@ -160,115 +196,58 @@ export function PharmaciesContent() {
                 >
                   {tab.count}
                 </span>
-              </button>
+              </Link>
             );
           })}
         </div>
       </section>
 
       <section
-        aria-label="Search and filter pharmacies"
-        className="bg-surface rounded-md border border-outline p-gutter-md card-shadow flex flex-col gap-gutter-sm"
+        aria-label="Search pharmacies"
+        className="bg-surface rounded-md border border-outline p-gutter-md card-shadow"
       >
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-gutter-sm items-end">
-          <div className="lg:col-span-4 flex flex-col gap-1">
-            <label
-              htmlFor="pharmacy-search"
-              className="font-label text-label-md text-text-muted"
-            >
-              Search
-            </label>
-            <div className="relative">
-              <Search
-                className="w-4 h-4 text-text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
-                aria-hidden
-              />
-              <input
-                id="pharmacy-search"
-                type="search"
-                placeholder="Search pharmacy name, owner name, phone or pharmacy ID..."
-                className="w-full pl-9 pr-3 py-2 rounded border border-outline bg-surface-subtle text-body-sm text-on-surface placeholder:text-text-secondary focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
-              />
-            </div>
+        <form
+          method="get"
+          action="/pharmacies"
+          className="flex flex-wrap items-center gap-gutter-sm"
+        >
+          {activeStatus && activeStatus !== "all" ? (
+            <input type="hidden" name="status" value={activeStatus} />
+          ) : null}
+          <input type="hidden" name="limit" value={pagination.limit} />
+          <div className="relative flex-1 min-w-[16rem]">
+            <Search
+              className="w-4 h-4 text-text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+              aria-hidden
+            />
+            <input
+              id="pharmacy-search"
+              name="search"
+              type="search"
+              defaultValue={search}
+              placeholder="Search pharmacy name, owner, phone or ID…"
+              className="w-full pl-9 pr-3 py-2 rounded border border-outline bg-surface-subtle text-body-sm text-on-surface placeholder:text-text-secondary focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
+            />
           </div>
-          <FilterSelect
-            id="filter-reg-status"
-            label="Registration Status"
-            className="lg:col-span-2"
-            options={[
-              "All Statuses",
-              "Approved",
-              "Pending Verification",
-              "Rejected",
-              "Draft",
-              "Disabled",
-            ]}
-          />
-          <FilterSelect
-            id="filter-store-status"
-            label="Store Status"
-            className="lg:col-span-2"
-            options={["All Stores", "Open", "Closed"]}
-          />
-          <FilterSelect
-            id="filter-city"
-            label="City"
-            className="lg:col-span-2"
-            options={[
-              "All Cities",
-              "Kochi",
-              "Bengaluru",
-              "Chennai",
-              "Hyderabad",
-              "Thiruvananthapuram",
-            ]}
-          />
-          <FilterSelect
-            id="filter-state"
-            label="State"
-            className="lg:col-span-2"
-            options={[
-              "All States",
-              "Kerala",
-              "Karnataka",
-              "Tamil Nadu",
-              "Telangana",
-            ]}
-          />
-        </div>
-        <div className="flex flex-wrap items-center justify-between gap-gutter-sm pt-2 border-t border-outline">
-          <div className="flex items-center gap-gutter-sm">
-            <label
-              htmlFor="filter-reg-date"
-              className="font-label text-label-md text-text-muted"
+          <button
+            type="submit"
+            className="px-gutter-md py-2 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md transition-colors duration-state-change"
+          >
+            Search
+          </button>
+          {search ? (
+            <Link
+              href={pharmaciesPageHref({
+                status: activeStatus,
+                page: 1,
+                limit: pagination.limit,
+              })}
+              className="px-gutter-md py-2 rounded border border-outline bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md"
             >
-              Registration Date:
-            </label>
-            <select
-              id="filter-reg-date"
-              className="py-1.5 pl-3 pr-8 rounded border border-outline bg-surface-subtle text-body-sm text-on-surface focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary"
-            >
-              <option>All Time</option>
-              <option>Today</option>
-              <option>This Week</option>
-              <option>This Month</option>
-            </select>
-          </div>
-          <div className="flex items-center gap-gutter-sm">
-            <button
-              type="button"
-              className="px-gutter-md py-1.5 rounded border border-outline bg-surface text-text-muted hover:bg-surface-subtle hover:text-on-surface font-label text-label-md transition-colors duration-state-change"
-            >
-              Reset
-            </button>
-            <button
-              type="button"
-              className="px-gutter-md py-1.5 rounded bg-secondary text-on-secondary hover:bg-primary font-label text-label-md transition-colors duration-state-change"
-            >
-              Apply Filters
-            </button>
-          </div>
-        </div>
+              Clear
+            </Link>
+          ) : null}
+        </form>
       </section>
 
       <section
@@ -325,20 +304,31 @@ export function PharmaciesContent() {
               </tr>
             </thead>
             <tbody className="divide-y divide-outline">
-              {visible.map((pharmacy, index) => (
-                <PharmacyRow
-                  key={pharmacy.id}
-                  pharmacy={pharmacy}
-                  menuOpen={openMenuId === pharmacy.id}
-                  menuUp={index >= visible.length - 2}
-                  onToggleMenu={() =>
-                    setOpenMenuId((id) =>
-                      id === pharmacy.id ? null : pharmacy.id,
-                    )
-                  }
-                  onCloseMenu={() => setOpenMenuId(null)}
-                />
-              ))}
+              {visible.length === 0 ? (
+                <tr>
+                  <td
+                    colSpan={9}
+                    className="px-gutter-lg py-12 text-center font-body text-body-md text-text-muted"
+                  >
+                    No pharmacies match your filters.
+                  </td>
+                </tr>
+              ) : (
+                visible.map((pharmacy, index) => (
+                  <PharmacyRow
+                    key={pharmacy.rowKey}
+                    pharmacy={pharmacy}
+                    menuOpen={openMenuId === pharmacy.rowKey}
+                    menuUp={index >= visible.length - 2}
+                    onToggleMenu={() =>
+                      setOpenMenuId((id) =>
+                        id === pharmacy.rowKey ? null : pharmacy.rowKey,
+                      )
+                    }
+                    onCloseMenu={() => setOpenMenuId(null)}
+                  />
+                ))
+              )}
             </tbody>
           </table>
         </div>
@@ -346,7 +336,9 @@ export function PharmaciesContent() {
         <div className="px-gutter-lg py-gutter-md border-t border-outline flex flex-wrap items-center justify-between gap-gutter-md bg-surface-subtle">
           <div className="flex items-center gap-gutter-md">
             <p className="font-body text-body-sm text-text-muted tabular-nums">
-              Showing 1–10 of 248 pharmacies.
+              {pagination.total === 0
+                ? "No pharmacies to show."
+                : `Showing ${rangeStart}–${rangeEnd} of ${pagination.total.toLocaleString("en-IN")} pharmacies.`}
             </p>
             <div className="flex items-center gap-1.5">
               <label
@@ -368,46 +360,47 @@ export function PharmaciesContent() {
             </div>
           </div>
           <nav aria-label="Pagination" className="flex items-center gap-1">
-            <button
-              type="button"
-              disabled
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-outline bg-surface text-text-muted font-label text-label-md disabled:opacity-50"
-            >
-              <ChevronLeft className="w-4 h-4" aria-hidden />
-              Previous
-            </button>
-            <button
-              type="button"
-              aria-current="page"
-              className="w-8 h-8 rounded bg-primary text-on-primary font-label text-label-md tabular-nums"
-            >
-              1
-            </button>
-            {[2, 3].map((n) => (
-              <button
-                key={n}
-                type="button"
-                className="w-8 h-8 rounded border border-outline bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md tabular-nums"
+            {pagination.page > 1 ? (
+              <Link
+                href={pharmaciesPageHref({
+                  status: activeStatus,
+                  page: pagination.page - 1,
+                  limit: pagination.limit,
+                  search,
+                })}
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-outline bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md"
               >
-                {n}
-              </button>
-            ))}
-            <span className="px-1.5 font-label text-label-md text-text-muted">
-              ...
+                <ChevronLeft className="w-4 h-4" aria-hidden />
+                Previous
+              </Link>
+            ) : (
+              <span className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-outline bg-surface text-text-muted font-label text-label-md opacity-50">
+                <ChevronLeft className="w-4 h-4" aria-hidden />
+                Previous
+              </span>
+            )}
+            <span className="w-8 h-8 rounded bg-primary text-on-primary font-label text-label-md tabular-nums inline-flex items-center justify-center">
+              {pagination.page}
             </span>
-            <button
-              type="button"
-              className="w-8 h-8 rounded border border-outline bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md tabular-nums"
-            >
-              25
-            </button>
-            <button
-              type="button"
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-outline bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md"
-            >
-              Next
-              <ChevronRight className="w-4 h-4" aria-hidden />
-            </button>
+            {pagination.page < totalPages ? (
+              <Link
+                href={pharmaciesPageHref({
+                  status: activeStatus,
+                  page: pagination.page + 1,
+                  limit: pagination.limit,
+                  search,
+                })}
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-outline bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md"
+              >
+                Next
+                <ChevronRight className="w-4 h-4" aria-hidden />
+              </Link>
+            ) : (
+              <span className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-outline bg-surface text-text-muted font-label text-label-md opacity-50">
+                Next
+                <ChevronRight className="w-4 h-4" aria-hidden />
+              </span>
+            )}
           </nav>
         </div>
       </section>
@@ -495,7 +488,7 @@ function PharmacyRow({
   menuUp,
   onToggleMenu,
 }: {
-  pharmacy: PharmacyRecord;
+  pharmacy: PharmacyRow;
   menuOpen: boolean;
   menuUp: boolean;
   onToggleMenu: () => void;
@@ -581,7 +574,7 @@ function PharmacyRow({
       <td className="pl-2.5 pr-gutter-lg py-3 text-right whitespace-nowrap">
         <div className="inline-flex items-center gap-1 relative">
           <Link
-            href="/pharmacies/citycare"
+            href={`/pharmacies/${pharmacy.rowKey}`}
             className="px-2 py-1 rounded text-primary hover:bg-primary-tint font-label text-label-md"
           >
             View Details
@@ -625,6 +618,26 @@ function PharmacyRow({
       </td>
     </tr>
   );
+}
+
+function pharmaciesPageHref({
+  status,
+  page,
+  limit,
+  search,
+}: {
+  status: string;
+  page: number;
+  limit: number;
+  search?: string;
+}) {
+  const q = new URLSearchParams();
+  if (status && status !== "all") q.set("status", status);
+  q.set("page", String(page));
+  q.set("limit", String(limit));
+  if (search?.trim()) q.set("search", search.trim());
+  const qs = q.toString();
+  return qs ? `/pharmacies?${qs}` : "/pharmacies";
 }
 
 function RowMenuItem({

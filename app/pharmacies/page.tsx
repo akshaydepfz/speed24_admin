@@ -1,16 +1,34 @@
 import { AdminShell } from "@/components/admin/admin-shell";
 import { adminHeaders } from "@/components/admin/admin-header";
-import { PharmaciesContent } from "@/components/pharmacies/pharmacies-content";
+import { PharmaciesPageLoader } from "@/app/pharmacies/pharmacies-page-loader";
 import type { Metadata } from "next";
+import { Suspense } from "react";
 
 export const metadata: Metadata = {
   title: "Pharmacies — Speed24 Healthcare Admin",
 };
 
-export default function PharmaciesPage() {
+type PageProps = {
+  searchParams: Promise<{
+    page?: string;
+    limit?: string;
+    search?: string;
+    status?: string;
+  }>;
+};
+
+export default function PharmaciesPage({ searchParams }: PageProps) {
   return (
     <AdminShell header={adminHeaders.pharmacies}>
-      <PharmaciesContent />
+      <Suspense
+        fallback={
+          <div className="rounded border border-outline bg-surface-subtle px-gutter-lg py-12 text-center font-body text-body-md text-text-muted">
+            Loading pharmacies…
+          </div>
+        }
+      >
+        <PharmaciesPageLoader searchParams={searchParams} />
+      </Suspense>
     </AdminShell>
   );
 }
