@@ -5,7 +5,6 @@ import {
   BarChart3,
   Bike,
   CalendarCheck,
-  Headset,
   LayoutDashboard,
   LogOut,
   Package,
@@ -13,7 +12,6 @@ import {
   ShieldCheck,
   Stethoscope,
   Store,
-  UserCog,
   Users,
 } from "lucide-react";
 import { Speed24BrandLockup } from "@/components/brand/speed24-brand";
@@ -147,18 +145,6 @@ export function AdminSidebar() {
                 </span>
               }
             />
-            <a
-              href="#support-tickets"
-              className={`${navLinkClass} justify-between`}
-            >
-              <span className="flex items-center gap-gutter-sm">
-                <Headset className="w-4 h-4 shrink-0" aria-hidden />
-                <span>Support Tickets</span>
-              </span>
-              <span className="px-1.5 py-0.5 rounded-full bg-secondary text-sidebar-text font-label text-label-sm tabular-nums">
-                12
-              </span>
-            </a>
           </div>
 
           <div className="flex flex-col gap-1">
@@ -170,10 +156,6 @@ export function AdminSidebar() {
               icon={<Settings className="w-4 h-4 shrink-0" aria-hidden />}
               label="Settings"
             />
-            <a href="#admin-users" className={navLinkClass}>
-              <UserCog className="w-4 h-4 shrink-0" aria-hidden />
-              <span>Admin Users</span>
-            </a>
           </div>
         </nav>
       </div>
