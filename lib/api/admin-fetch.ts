@@ -70,3 +70,53 @@ export async function adminApiGet<T>(
 
   return { ok: true, data: body.data };
 }
+
+export async function adminApiPatch<T>(
+  apiPath: string,
+  jsonBody: Record<string, unknown>,
+): Promise<AdminFetchResult<T>> {
+  const resolved = resolveApiBaseUrl();
+  if (!resolved.ok) {
+    return { ok: false, status: 0, message: resolved.message };
+  }
+
+  const headers = await getAdminAuthHeaders();
+  if (!headers) {
+    return { ok: false, status: 401, message: "Not signed in." };
+  }
+
+  let res: Response;
+  try {
+    res = await fetch(buildApiV1Url(apiPath), {
+      method: "PATCH",
+      headers: {
+        ...headers,
+        Accept: "application/json",
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(jsonBody),
+      cache: "no-store",
+    });
+  } catch {
+    return {
+      ok: false,
+      status: 0,
+      message: "Unable to reach the API.",
+    };
+  }
+
+  const body = (await res.json().catch(() => ({}))) as { data?: T } & ApiErrorBody;
+  if (!res.ok) {
+    return {
+      ok: false,
+      status: res.status,
+      message: body.error?.message?.trim() || "Request failed.",
+    };
+  }
+
+  if (body.data === undefined) {
+    return { ok: false, status: res.status, message: "Invalid API response." };
+  }
+
+  return { ok: true, data: body.data };
+}

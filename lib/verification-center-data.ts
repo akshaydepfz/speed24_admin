@@ -23,9 +23,14 @@ export type VerificationDocument = {
   uploaded: string;
   status: DocumentStatus;
   reason: string;
+  fileUrl?: string;
 };
 
 export type VerificationApplication = {
+  rowKey: string;
+  entityType: string;
+  entityId: string;
+  detailLoaded?: boolean;
   id: string;
   name: string;
   initials: string;
@@ -59,6 +64,9 @@ export type CategoryTabId = (typeof verificationCategoryTabs)[number]["id"];
 
 export const verificationApplicationsSeed: VerificationApplication[] = [
   {
+    rowKey: "pharmacy:seed-1",
+    entityType: "pharmacy",
+    entityId: "seed-1",
     id: "APP-PHY-1042",
     name: "MedPlus Care Pharmacy",
     initials: "MC",
@@ -115,6 +123,9 @@ export const verificationApplicationsSeed: VerificationApplication[] = [
     ],
   },
   {
+    rowKey: "doctor:seed-2",
+    entityType: "doctor",
+    entityId: "seed-2",
     id: "APP-DOC-2089",
     name: "Dr. Kavitha Nair",
     initials: "KN",
@@ -171,6 +182,9 @@ export const verificationApplicationsSeed: VerificationApplication[] = [
     ],
   },
   {
+    rowKey: "delivery_partner:seed-3",
+    entityType: "delivery_partner",
+    entityId: "seed-3",
     id: "APP-DLV-3115",
     name: "Suresh Babu",
     initials: "SB",
@@ -227,6 +241,9 @@ export const verificationApplicationsSeed: VerificationApplication[] = [
     ],
   },
   {
+    rowKey: "pharmacy:seed-4",
+    entityType: "pharmacy",
+    entityId: "seed-4",
     id: "APP-PHY-1048",
     name: "Arogya Life Pharmacy",
     initials: "AL",
@@ -283,6 +300,9 @@ export const verificationApplicationsSeed: VerificationApplication[] = [
     ],
   },
   {
+    rowKey: "doctor:seed-5",
+    entityType: "doctor",
+    entityId: "seed-5",
     id: "APP-DOC-2094",
     name: "Dr. Siddharth Menon",
     initials: "SM",
@@ -339,6 +359,9 @@ export const verificationApplicationsSeed: VerificationApplication[] = [
     ],
   },
   {
+    rowKey: "delivery_partner:seed-6",
+    entityType: "delivery_partner",
+    entityId: "seed-6",
     id: "APP-DLV-3119",
     name: "Rahul Verma",
     initials: "RV",

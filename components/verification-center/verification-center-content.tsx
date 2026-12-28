@@ -1,12 +1,13 @@
 "use client";
 
+import { loadVerificationApplicationAction } from "@/lib/verification/actions";
+import type { VerificationCategoryTab } from "@/lib/verification/present";
+import type { VerificationStats } from "@/lib/verification/present";
 import {
   applicationStatusBadge,
-  cloneVerificationApplications,
   documentStatusBadge,
   priorityBadge,
   verificationActivityLog,
-  verificationCategoryTabs,
   type CategoryTabId,
   type DocumentStatus,
   type VerificationApplication,
@@ -34,7 +35,8 @@ import {
   User,
   X,
 } from "lucide-react";
-import { useCallback, useMemo, useState } from "react";
+import Link from "next/link";
+import { useCallback, useEffect, useMemo, useState } from "react";
 
 type Filters = {
   search: string;
@@ -54,12 +56,29 @@ const defaultFilters: Filters = {
   date: "All",
 };
 
-export function VerificationCenterContent() {
-  const [applications, setApplications] = useState(() =>
-    cloneVerificationApplications(),
+export type VerificationCenterContentProps = {
+  applications: VerificationApplication[];
+  categoryTabs: VerificationCategoryTab[];
+  activeCategory: CategoryTabId;
+  stats: VerificationStats;
+  search?: string;
+  pagination: { page: number; limit: number; total: number };
+  error?: string;
+};
+
+export function VerificationCenterContent({
+  applications: initialApplications,
+  categoryTabs,
+  activeCategory,
+  stats,
+  search: initialSearch = "",
+  error,
+}: VerificationCenterContentProps) {
+  const [applications, setApplications] = useState(initialApplications);
+  const activeTab = activeCategory;
+  const [selectedRowKey, setSelectedRowKey] = useState(
+    () => initialApplications[0]?.rowKey ?? "",
   );
-  const [activeTab, setActiveTab] = useState<CategoryTabId>("All");
-  const [selectedId, setSelectedId] = useState("APP-PHY-1042");
   const [filters, setFilters] = useState<Filters>(defaultFilters);
   const [draftFilters, setDraftFilters] = useState<Filters>(defaultFilters);
   const [forceEmpty, setForceEmpty] = useState(false);
@@ -110,20 +129,42 @@ export function VerificationCenterContent() {
     });
   }, [activeTab, applications, filters, forceEmpty]);
 
-  const selected =
-    applications.find((a) => a.id === selectedId) ?? applications[0];
+  useEffect(() => {
+    setApplications(initialApplications);
+    setSelectedRowKey((prev) => {
+      if (initialApplications.length === 0) return "";
+      if (initialApplications.some((a) => a.rowKey === prev)) return prev;
+      return initialApplications[0].rowKey;
+    });
+  }, [initialApplications]);
 
-  const verifiedCount = selected.docs.filter((d) => d.status === "Verified")
-    .length;
-  const totalDocs = selected.docs.length;
-  const verifyPct = Math.round((verifiedCount / totalDocs) * 100);
-  const allVerified = verifiedCount === totalDocs;
+  const selected =
+    applications.find((a) => a.rowKey === selectedRowKey) ?? applications[0];
+
+  useEffect(() => {
+    if (!selected || selected.detailLoaded) return;
+    let cancelled = false;
+    (async () => {
+      const result = await loadVerificationApplicationAction(selected);
+      if (cancelled) return;
+      if (result.ok) {
+        setApplications((prev) =>
+          prev.map((a) =>
+            a.rowKey === result.application.rowKey ? result.application : a,
+          ),
+        );
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [selected?.rowKey, selected?.detailLoaded]);
 
   const updateApplication = useCallback(
-    (id: string, updater: (app: VerificationApplication) => void) => {
+    (rowKey: string, updater: (app: VerificationApplication) => void) => {
       setApplications((prev) =>
         prev.map((app) => {
-          if (app.id !== id) return app;
+          if (app.rowKey !== rowKey) return app;
           const next = structuredClone(app);
           updater(next);
           return next;
@@ -154,15 +195,31 @@ export function VerificationCenterContent() {
     setForceEmpty(false);
   };
 
+  const verifiedCount = selected
+    ? selected.docs.filter((d) => d.status === "Verified").length
+    : 0;
+  const totalDocs = selected?.docs.length ?? 0;
+  const verifyPct =
+    totalDocs > 0 ? Math.round((verifiedCount / totalDocs) * 100) : 0;
+  const allVerified = totalDocs > 0 && verifiedCount === totalDocs;
+
   const priorityTextClass =
-    selected.priority === "Urgent"
+    selected?.priority === "Urgent"
       ? "text-on-danger-container"
-      : selected.priority === "High"
+      : selected?.priority === "High"
         ? "text-on-warning-container"
         : "text-on-surface";
 
   return (
     <div className="flex flex-col gap-gutter-lg">
+      {error ? (
+        <p
+          role="alert"
+          className="rounded border border-danger/30 bg-danger-container px-gutter-md py-3 font-body text-body-sm text-on-danger-container"
+        >
+          {error}
+        </p>
+      ) : null}
       <section
         aria-label="Page actions"
         className="flex flex-wrap items-center justify-between gap-gutter-md"
@@ -192,36 +249,35 @@ export function VerificationCenterContent() {
       >
         <KpiStat
           label="Total Pending"
-          value="32"
+          value={stats.totalPending.toLocaleString("en-IN")}
           icon={<Clock className="w-4 h-4" aria-hidden />}
           iconClass="bg-primary-tint text-primary"
           chip={
-            <>
-              <AlertTriangle className="w-3 h-3 shrink-0" aria-hidden />
-              6 SLA &gt; 3d
-            </>
+            <span className="font-label text-label-md text-text-muted">
+              Awaiting review
+            </span>
           }
         />
         <KpiStat
           label="Pharmacy Applications"
-          value="12"
+          value={stats.pharmacy.toLocaleString("en-IN")}
           icon={<Store className="w-4 h-4" aria-hidden />}
           iconClass="bg-primary-tint text-primary"
-          chip="4 Urgent"
+          chip="Pending queue"
         />
         <KpiStat
           label="Doctor Applications"
-          value="08"
+          value={stats.doctor.toLocaleString("en-IN")}
           icon={<Stethoscope className="w-4 h-4" aria-hidden />}
           iconClass="bg-accent-tint text-on-accent"
-          chip="2 Re-review"
+          chip="Pending queue"
         />
         <KpiStat
           label="Delivery Partner Applications"
-          value="12"
+          value={stats.deliveryPartner.toLocaleString("en-IN")}
           icon={<Bike className="w-4 h-4" aria-hidden />}
           iconClass="bg-info-container text-on-info-container"
-          chip="3 Incomplete"
+          chip="Pending queue"
         />
       </section>
 
@@ -234,15 +290,17 @@ export function VerificationCenterContent() {
           aria-label="Application categories"
           className="flex items-center gap-1 overflow-x-auto"
         >
-          {verificationCategoryTabs.map((tab) => {
+          {categoryTabs.map((tab) => {
             const active = activeTab === tab.id;
             return (
-              <button
+              <Link
                 key={tab.id}
-                type="button"
+                href={verificationCenterHref({
+                  category: tab.id,
+                  search: initialSearch,
+                })}
                 role="tab"
                 aria-selected={active}
-                onClick={() => setActiveTab(tab.id)}
                 className={`inline-flex items-center gap-2 px-4 py-3 border-b-2 font-label text-label-lg transition-colors duration-state-change ${
                   active
                     ? "border-primary text-primary"
@@ -259,7 +317,7 @@ export function VerificationCenterContent() {
                 >
                   {tab.count}
                 </span>
-              </button>
+              </Link>
             );
           })}
         </div>
@@ -315,10 +373,10 @@ export function VerificationCenterContent() {
               <tbody className="divide-y divide-outline">
                 {filteredRows.map((app) => (
                   <ApplicationRow
-                    key={app.id}
+                    key={app.rowKey}
                     app={app}
-                    selected={app.id === selectedId}
-                    onReview={() => setSelectedId(app.id)}
+                    selected={app.rowKey === selectedRowKey}
+                    onReview={() => setSelectedRowKey(app.rowKey)}
                   />
                 ))}
               </tbody>
@@ -327,6 +385,7 @@ export function VerificationCenterContent() {
         )}
       </section>
 
+      {selected ? (
       <section
         aria-label="Application review workspace"
         className="flex flex-col gap-gutter-md"
@@ -352,7 +411,7 @@ export function VerificationCenterContent() {
                   return;
                 }
                 setDocStatus(
-                  selected.id,
+                  selected.rowKey,
                   docId,
                   action,
                   action === "Verified"
@@ -369,7 +428,7 @@ export function VerificationCenterContent() {
               onConfirmReject={(docId) => {
                 const reason = docRejectDraft[docId]?.trim();
                 if (!reason) return;
-                setDocStatus(selected.id, docId, "Rejected", reason);
+                setDocStatus(selected.rowKey, docId, "Rejected", reason);
                 const doc = selected.docs.find((d) => d.id === docId);
                 showToast(`${doc?.name ?? "Document"} rejected with reason.`);
                 setDocRejectOpen((prev) => ({ ...prev, [docId]: false }));
@@ -388,7 +447,7 @@ export function VerificationCenterContent() {
               }
               onReject={() => setRejectOpen(true)}
               onApprove={() => {
-                updateApplication(selected.id, (app) => {
+                updateApplication(selected.rowKey, (app) => {
                   app.status = "Approved";
                 });
                 showToast(`${selected.name} approved.`);
@@ -401,8 +460,9 @@ export function VerificationCenterContent() {
           </div>
         </div>
       </section>
+      ) : null}
 
-      {previewDoc && (
+      {selected && previewDoc && (
         <DocPreviewModal
           doc={previewDoc}
           applicant={selected.name}
@@ -410,14 +470,14 @@ export function VerificationCenterContent() {
         />
       )}
 
-      {rejectOpen && (
+      {selected && rejectOpen && (
         <RejectModal
           appName={selected.name}
           reason={rejectReason}
           onReasonChange={setRejectReason}
           onClose={() => setRejectOpen(false)}
           onConfirm={() => {
-            updateApplication(selected.id, (app) => {
+            updateApplication(selected.rowKey, (app) => {
               app.status = "Rejected";
             });
             setRejectOpen(false);
@@ -430,6 +490,22 @@ export function VerificationCenterContent() {
       {toast && <Toast message={toast} />}
     </div>
   );
+}
+
+function verificationCenterHref({
+  category,
+  search,
+}: {
+  category: CategoryTabId;
+  search?: string;
+}) {
+  const q = new URLSearchParams();
+  if (category && category !== "All") {
+    q.set("category", category);
+  }
+  if (search?.trim()) q.set("search", search.trim());
+  const qs = q.toString();
+  return qs ? `/verification-center?${qs}` : "/verification-center";
 }
 
 function VcPageIntro() {
@@ -1850,6 +1926,16 @@ function DocPreviewModal({
           </div>
         </div>
         <div className="px-gutter-lg py-gutter-md flex items-center justify-end gap-2 bg-surface">
+          {doc.fileUrl ? (
+            <a
+              href={doc.fileUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-4 py-2 rounded border border-outline bg-surface text-on-surface font-label text-label-md hover:bg-surface-subtle"
+            >
+              Open file
+            </a>
+          ) : null}
           <button
             type="button"
             onClick={onClose}
