@@ -537,12 +537,12 @@ export function MedicineOrderDetailContent({
             </h3>
           </div>
           <div className="flex flex-wrap items-center gap-gutter-sm">
-            <button
-              type="button"
+            <Link
+              href="/delivery-partners/arjun-kumar"
               className="px-3 py-1.5 rounded border border-outline bg-surface text-primary hover:bg-primary-tint font-label text-label-md transition-colors duration-state-change"
             >
               View Delivery Partner Profile
-            </button>
+            </Link>
             <button
               type="button"
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-secondary text-on-secondary hover:bg-primary font-label text-label-md transition-colors duration-state-change"

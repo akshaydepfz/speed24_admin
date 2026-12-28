@@ -128,14 +128,18 @@ export function AdminSidebar() {
               icon={<Stethoscope className="w-4 h-4 shrink-0" aria-hidden />}
               label="Doctors"
             />
-            <a href="#delivery-partners" className={navLinkClass}>
-              <Bike className="w-4 h-4 shrink-0" aria-hidden />
-              <span>Delivery Partners</span>
-            </a>
-            <a href="#appointments" className={navLinkClass}>
-              <CalendarCheck className="w-4 h-4 shrink-0" aria-hidden />
-              <span>Appointments</span>
-            </a>
+            <NavLink
+              href="/delivery-partners"
+              icon={<Bike className="w-4 h-4 shrink-0" aria-hidden />}
+              label="Delivery Partners"
+            />
+            <NavLink
+              href="/appointments"
+              icon={
+                <CalendarCheck className="w-4 h-4 shrink-0" aria-hidden />
+              }
+              label="Appointments"
+            />
           </div>
 
           <div className="flex flex-col gap-1">

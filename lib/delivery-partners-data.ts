@@ -1,0 +1,303 @@
+export type PartnerFilterStatus =
+  | "approved"
+  | "pending"
+  | "rejected"
+  | "draft"
+  | "disabled";
+
+export type DeliveryPartnerRecord = {
+  id: string;
+  name: string;
+  initials: string;
+  avatarClass: string;
+  phone: string;
+  email: string;
+  city: string;
+  state: string;
+  vehicleType: string;
+  vehiclePlate: string;
+  registrationDate: string;
+  verificationLabel: string;
+  verificationClass: string;
+  accountLabel: string;
+  accountClass: string;
+  onlineLabel: string;
+  onlineClass: string;
+  onlineDotClass: string;
+  activeOrderId?: string;
+  completed: number;
+  filterStatus: PartnerFilterStatus;
+  pendingReview?: boolean;
+  rejected?: boolean;
+  accountDisabled?: boolean;
+};
+
+export const deliveryPartners: DeliveryPartnerRecord[] = [
+  {
+    id: "#DLP-4012",
+    name: "Arjun Kumar",
+    initials: "AK",
+    avatarClass: "bg-primary-tint text-primary",
+    phone: "+91 98472 31044",
+    email: "arjun.kumar@speed24.in",
+    city: "Kozhikode",
+    state: "Kerala",
+    vehicleType: "Two-Wheeler",
+    vehiclePlate: "KL-07-XX-4821",
+    registrationDate: "14 Aug 2026",
+    verificationLabel: "Approved",
+    verificationClass: "bg-success-container text-on-success-container",
+    accountLabel: "Active",
+    accountClass: "bg-primary-tint text-on-success-container",
+    onlineLabel: "Online",
+    onlineClass: "text-success",
+    onlineDotClass: "bg-success",
+    activeOrderId: "#SPD-10284",
+    completed: 642,
+    filterStatus: "approved",
+  },
+  {
+    id: "#DLP-4019",
+    name: "Karthik Raj",
+    initials: "KR",
+    avatarClass: "bg-accent-tint text-secondary",
+    phone: "+91 99001 48215",
+    email: "karthik.raj@speed24.in",
+    city: "Bengaluru",
+    state: "Karnataka",
+    vehicleType: "Electric Scooter",
+    vehiclePlate: "KA-03-XX-9104",
+    registrationDate: "02 Sep 2026",
+    verificationLabel: "Approved",
+    verificationClass: "bg-success-container text-on-success-container",
+    accountLabel: "Active",
+    accountClass: "bg-primary-tint text-on-success-container",
+    onlineLabel: "Online",
+    onlineClass: "text-success",
+    onlineDotClass: "bg-success",
+    completed: 418,
+    filterStatus: "approved",
+  },
+  {
+    id: "#DLP-4098",
+    name: "Salman Faris",
+    initials: "SF",
+    avatarClass: "bg-warning-container text-on-warning-container",
+    phone: "+91 97450 61209",
+    email: "salman.faris@speed24.in",
+    city: "Kozhikode",
+    state: "Kerala",
+    vehicleType: "Scooter",
+    vehiclePlate: "KL-11-XX-3318",
+    registrationDate: "28 Dec 2026",
+    verificationLabel: "Pending Review",
+    verificationClass: "bg-warning-container text-on-warning-container",
+    accountLabel: "Active",
+    accountClass: "bg-primary-tint text-on-success-container",
+    onlineLabel: "Offline",
+    onlineClass: "text-text-muted",
+    onlineDotClass: "bg-outline-strong",
+    completed: 0,
+    filterStatus: "pending",
+    pendingReview: true,
+  },
+  {
+    id: "#DLP-4027",
+    name: "Vignesh Kumar",
+    initials: "VK",
+    avatarClass: "bg-primary-tint text-primary",
+    phone: "+91 98401 77420",
+    email: "vignesh.k@speed24.in",
+    city: "Chennai",
+    state: "Tamil Nadu",
+    vehicleType: "Two-Wheeler",
+    vehiclePlate: "TN-09-XX-7712",
+    registrationDate: "19 Jul 2026",
+    verificationLabel: "Approved",
+    verificationClass: "bg-success-container text-on-success-container",
+    accountLabel: "Active",
+    accountClass: "bg-primary-tint text-on-success-container",
+    onlineLabel: "Online",
+    onlineClass: "text-success",
+    onlineDotClass: "bg-success",
+    activeOrderId: "#SPD-10291",
+    completed: 819,
+    filterStatus: "approved",
+  },
+  {
+    id: "#DLP-4034",
+    name: "Mohammed Riyaz",
+    initials: "MR",
+    avatarClass: "bg-accent-tint text-secondary",
+    phone: "+91 90004 51982",
+    email: "riyaz.m@speed24.in",
+    city: "Hyderabad",
+    state: "Telangana",
+    vehicleType: "Electric Scooter",
+    vehiclePlate: "TS-09-XX-6052",
+    registrationDate: "11 Oct 2026",
+    verificationLabel: "Approved",
+    verificationClass: "bg-success-container text-on-success-container",
+    accountLabel: "Active",
+    accountClass: "bg-primary-tint text-on-success-container",
+    onlineLabel: "Offline",
+    onlineClass: "text-text-muted",
+    onlineDotClass: "bg-outline-strong",
+    completed: 312,
+    filterStatus: "approved",
+  },
+  {
+    id: "#DLP-4105",
+    name: "Praveen Gowda",
+    initials: "PG",
+    avatarClass: "bg-warning-container text-on-warning-container",
+    phone: "+91 96112 83047",
+    email: "praveen.gowda@speed24.in",
+    city: "Bengaluru",
+    state: "Karnataka",
+    vehicleType: "Two-Wheeler",
+    vehiclePlate: "KA-05-XX-2190",
+    registrationDate: "24 Dec 2026",
+    verificationLabel: "Pending Review",
+    verificationClass: "bg-warning-container text-on-warning-container",
+    accountLabel: "Active",
+    accountClass: "bg-primary-tint text-on-success-container",
+    onlineLabel: "Offline",
+    onlineClass: "text-text-muted",
+    onlineDotClass: "bg-outline-strong",
+    completed: 0,
+    filterStatus: "pending",
+    pendingReview: true,
+  },
+  {
+    id: "#DLP-4076",
+    name: "Sreejith Menon",
+    initials: "SM",
+    avatarClass: "bg-danger-container text-on-danger-container",
+    phone: "+91 94471 09341",
+    email: "sreejith.m@speed24.in",
+    city: "Kochi",
+    state: "Kerala",
+    vehicleType: "Scooter",
+    vehiclePlate: "KL-07-XX-1145",
+    registrationDate: "05 Dec 2026",
+    verificationLabel: "Rejected",
+    verificationClass: "bg-danger-container text-on-danger-container",
+    accountLabel: "Disabled",
+    accountClass: "bg-surface-muted text-text-muted",
+    onlineLabel: "Offline",
+    onlineClass: "text-text-muted",
+    onlineDotClass: "bg-outline-strong",
+    completed: 0,
+    filterStatus: "rejected",
+    rejected: true,
+    accountDisabled: true,
+  },
+  {
+    id: "#DLP-4041",
+    name: "Naveen Reddy",
+    initials: "NR",
+    avatarClass: "bg-primary-tint text-primary",
+    phone: "+91 98490 22784",
+    email: "naveen.r@speed24.in",
+    city: "Hyderabad",
+    state: "Telangana",
+    vehicleType: "Two-Wheeler",
+    vehiclePlate: "TS-07-XX-8834",
+    registrationDate: "22 Nov 2026",
+    verificationLabel: "Approved",
+    verificationClass: "bg-success-container text-on-success-container",
+    accountLabel: "Active",
+    accountClass: "bg-primary-tint text-on-success-container",
+    onlineLabel: "Online",
+    onlineClass: "text-success",
+    onlineDotClass: "bg-success",
+    activeOrderId: "#SPD-10296",
+    completed: 275,
+    filterStatus: "approved",
+  },
+  {
+    id: "#DLP-4112",
+    name: "Deepak Sharma",
+    initials: "DS",
+    avatarClass: "bg-surface-muted text-text-muted",
+    phone: "+91 98412 55390",
+    email: "deepak.sharma@speed24.in",
+    city: "Chennai",
+    state: "Tamil Nadu",
+    vehicleType: "Electric Scooter",
+    vehiclePlate: "TN-01-XX-5401",
+    registrationDate: "28 Dec 2026",
+    verificationLabel: "Draft",
+    verificationClass: "bg-surface-muted text-text-muted",
+    accountLabel: "Active",
+    accountClass: "bg-primary-tint text-on-success-container",
+    onlineLabel: "Offline",
+    onlineClass: "text-text-muted",
+    onlineDotClass: "bg-outline-strong",
+    completed: 0,
+    filterStatus: "draft",
+  },
+  {
+    id: "#DLP-3988",
+    name: "Rahul Verma",
+    initials: "RV",
+    avatarClass: "bg-surface-muted text-text-muted",
+    phone: "+91 98952 44019",
+    email: "rahul.verma@speed24.in",
+    city: "Kozhikode",
+    state: "Kerala",
+    vehicleType: "Two-Wheeler",
+    vehiclePlate: "KL-11-XX-9023",
+    registrationDate: "18 Jun 2026",
+    verificationLabel: "Approved",
+    verificationClass: "bg-success-container text-on-success-container",
+    accountLabel: "Disabled",
+    accountClass: "bg-surface-muted text-text-muted",
+    onlineLabel: "Offline",
+    onlineClass: "text-text-muted",
+    onlineDotClass: "bg-outline-strong",
+    completed: 154,
+    filterStatus: "disabled",
+    accountDisabled: true,
+  },
+];
+
+export const partnerStatusTabs = [
+  { id: "all", label: "All Partners", count: "186" },
+  {
+    id: "approved",
+    label: "Approved",
+    count: "142",
+    badgeInactive: "bg-success-container text-on-success-container",
+  },
+  {
+    id: "pending",
+    label: "Pending Review",
+    count: "18",
+    badgeInactive: "bg-warning-container text-on-warning-container",
+  },
+  {
+    id: "rejected",
+    label: "Rejected",
+    count: "10",
+    badgeInactive: "bg-danger-container text-on-danger-container",
+  },
+  {
+    id: "draft",
+    label: "Draft",
+    count: "8",
+    badgeInactive: "bg-surface-muted text-text-muted",
+  },
+  {
+    id: "disabled",
+    label: "Disabled",
+    count: "8",
+    badgeInactive: "bg-surface-muted text-text-muted",
+  },
+] as const;
+
+export function partnerIdToDetailSlug(id: string): string {
+  if (id === "#DLP-4012") return "arjun-kumar";
+  return id.replace(/^#DLP-/, "dlp-").toLowerCase();
+}

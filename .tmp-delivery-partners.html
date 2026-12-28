@@ -1,0 +1,1372 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Delivery Partners — Speed24 Healthcare Admin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="3b7daa314234c501===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#004D4D',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#003737',
+        'primary-tint': '#E9F3F2',
+        'secondary': '#006B68',
+        'on-secondary': '#FFFFFF',
+        'accent': '#36C9A5',
+        'on-accent': '#002018',
+        'accent-tint': '#E6FAF5',
+        'background': '#F5F8F8',
+        'on-background': '#172B2B',
+        'surface': '#FFFFFF',
+        'on-surface': '#172B2B',
+        'surface-subtle': '#F9FBFB',
+        'surface-muted': '#EFF1F0',
+        'text-secondary': '#718181',
+        'text-muted': '#576060',
+        'outline': '#E1E7E7',
+        'outline-strong': '#CBD5D5',
+        'success': '#15803D',
+        'success-container': '#ECFDF5',
+        'on-success-container': '#065F46',
+        'warning': '#B45309',
+        'warning-container': '#FFFBEB',
+        'on-warning-container': '#92400E',
+        'danger': '#DC2626',
+        'danger-container': '#FEF2F2',
+        'on-danger-container': '#991B1B',
+        'info': '#1D4ED8',
+        'info-container': '#EFF6FF',
+        'on-info-container': '#1E40AF',
+        'confirmed': '#6D28D9',
+        'confirmed-container': '#F5F3FF',
+        'on-confirmed-container': '#5B21B6',
+        'sidebar-text': '#CBE2E2',
+        'sidebar-muted': '#8BB5B5',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '24px',
+        'sidebar': '250px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+    .card-shadow {
+      box-shadow: 0 1px 3px rgba(23, 43, 43, 0.04), 0 1px 2px rgba(23, 43, 43, 0.03);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+
+  <div class="min-h-screen flex bg-background">
+
+    <!-- Left Sidebar (250px fixed width, Dark Teal #004D4D — exact shell parity) -->
+    <aside class="w-sidebar shrink-0 min-h-screen bg-primary text-on-primary flex flex-col justify-between border-r border-primary-hover">
+      <div>
+        <!-- Brand Header -->
+        <div class="px-gutter-lg py-gutter-lg border-b border-secondary/50 flex items-center gap-gutter-sm">
+          <div class="w-9 h-9 rounded bg-secondary flex items-center justify-center text-accent shrink-0">
+            <i data-lucide="heart-pulse" class="w-5 h-5" aria-hidden="true"></i>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-headline-md text-on-primary leading-none tracking-tight" data-design-text-token="headline-md">Speed24</span>
+            <span class="font-label text-label-sm text-sidebar-text uppercase tracking-widest mt-1" data-design-text-token="label-sm">ADMIN PANEL</span>
+          </div>
+        </div>
+
+        <!-- Navigation -->
+        <nav aria-label="Main navigation" class="px-gutter-md py-gutter-lg flex flex-col gap-gutter-lg">
+
+          <!-- OVERVIEW -->
+          <div class="flex flex-col gap-1">
+            <span class="px-gutter-sm pb-1 font-label text-label-sm text-sidebar-text uppercase tracking-wider" data-design-text-token="label-sm">OVERVIEW</span>
+            <a href="../dashboard/Dashboard.html" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-sidebar-text hover:bg-secondary/60 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+              <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg">Dashboard</span>
+            </a>
+            <a href="../analytics/Analytics.html" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-sidebar-text hover:bg-secondary/60 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+              <i data-lucide="bar-chart-3" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg">Analytics</span>
+            </a>
+          </div>
+
+          <!-- MANAGEMENT -->
+          <div class="flex flex-col gap-1">
+            <span class="px-gutter-sm pb-1 font-label text-label-sm text-sidebar-text uppercase tracking-wider" data-design-text-token="label-sm">MANAGEMENT</span>
+            <a href="../customers/Customers.html" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-sidebar-text hover:bg-secondary/60 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+              <i data-lucide="users" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg">Customers</span>
+            </a>
+            <a href="../medicine-orders/MedicineOrders.html" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-sidebar-text hover:bg-secondary/60 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+              <i data-lucide="package" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg">Medicine Orders</span>
+            </a>
+            <a href="../pharmacies/Pharmacies.html" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-sidebar-text hover:bg-secondary/60 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+              <i data-lucide="store" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg">Pharmacies</span>
+            </a>
+            <a href="../doctors/Doctors.html" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-sidebar-text hover:bg-secondary/60 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+              <i data-lucide="stethoscope" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg">Doctors</span>
+            </a>
+            <a href="#delivery-partners" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded bg-secondary text-on-primary font-label text-label-lg transition-colors duration-state-change">
+              <i data-lucide="bike" class="w-4 h-4 text-accent shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg">Delivery Partners</span>
+            </a>
+            <a href="#appointments" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-sidebar-text hover:bg-secondary/60 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+              <i data-lucide="calendar-check" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg">Appointments</span>
+            </a>
+          </div>
+
+          <!-- OPERATIONS -->
+          <div class="flex flex-col gap-1">
+            <span class="px-gutter-sm pb-1 font-label text-label-sm text-sidebar-text uppercase tracking-wider" data-design-text-token="label-sm">OPERATIONS</span>
+            <a href="#verification-center" class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-2 rounded text-sidebar-text hover:bg-secondary/60 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <i data-lucide="shield-check" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+                <span data-design-text-token="label-lg">Verification Center</span>
+              </span>
+              <span class="px-1.5 py-0.5 rounded-full bg-accent text-on-accent font-label text-label-sm tabular-nums" data-design-text-token="label-sm">23</span>
+            </a>
+            <a href="#support-tickets" class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-2 rounded text-sidebar-text hover:bg-secondary/60 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <i data-lucide="headset" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+                <span data-design-text-token="label-lg">Support Tickets</span>
+              </span>
+              <span class="px-1.5 py-0.5 rounded-full bg-secondary text-sidebar-text font-label text-label-sm tabular-nums" data-design-text-token="label-sm">12</span>
+            </a>
+          </div>
+
+          <!-- CONFIGURATION -->
+          <div class="flex flex-col gap-1">
+            <span class="px-gutter-sm pb-1 font-label text-label-sm text-sidebar-text uppercase tracking-wider" data-design-text-token="label-sm">CONFIGURATION</span>
+            <a href="#settings" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-sidebar-text hover:bg-secondary/60 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+              <i data-lucide="settings" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg">Settings</span>
+            </a>
+            <a href="#admin-users" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-sidebar-text hover:bg-secondary/60 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+              <i data-lucide="user-cog" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg">Admin Users</span>
+            </a>
+          </div>
+
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer: Admin Profile -->
+      <div class="p-gutter-md border-t border-secondary/50 flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <div class="w-9 h-9 rounded-full bg-secondary border border-accent/40 flex items-center justify-center text-on-primary font-label text-label-md shrink-0">
+            <span data-design-text-token="label-md">SA</span>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-title text-title-md text-on-primary truncate" data-design-text-token="title-md">Super Admin</span>
+            <span class="font-label text-label-md text-sidebar-text truncate" data-design-text-token="label-md">admin@speed24.in</span>
+          </div>
+        </div>
+        <button type="button" aria-label="Log out" class="p-1.5 rounded text-sidebar-text hover:text-on-primary hover:bg-secondary/60 transition-colors duration-state-change shrink-0">
+          <i data-lucide="log-out" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Header (Exact shell parity) -->
+      <header class="bg-surface border-b border-outline px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-lg sticky top-0 z-20">
+        <!-- Left: Breadcrumb & Heading -->
+        <div class="flex flex-col">
+          <div class="flex items-center gap-1.5 font-label text-label-md text-text-muted">
+            <span data-design-text-token="label-md">Management</span>
+            <span aria-hidden="true">/</span>
+            <span class="text-primary font-medium" data-design-text-token="label-md">Delivery Partners</span>
+          </div>
+          <h1 class="font-headline text-headline-md text-on-surface mt-0.5" data-design-text-token="headline-md">Delivery Partners</h1>
+        </div>
+
+        <!-- Right: Search, Date, Notification, Profile -->
+        <div class="flex items-center gap-gutter-md">
+          <div class="relative w-64">
+            <i data-lucide="search" class="w-4 h-4 text-text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"></i>
+            <input type="search" aria-label="Global search" placeholder="Search orders, pharmacies..." class="w-full pl-9 pr-3 py-1.5 rounded border border-outline bg-surface-subtle text-body-sm text-on-surface placeholder:text-text-secondary focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+          </div>
+
+          <div class="hidden xl:flex items-center gap-1.5 px-3 py-1.5 rounded bg-surface-subtle border border-outline text-text-muted font-label text-label-md">
+            <i data-lucide="calendar" class="w-4 h-4 text-primary" aria-hidden="true"></i>
+            <span data-design-text-token="label-md">Mon, 28 Dec 2026</span>
+          </div>
+
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications (4 unread)" class="relative inline-flex items-center justify-center w-9 h-9 rounded bg-surface border border-outline text-text-muted hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+            <i data-lucide="bell" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute -top-1.5 -right-1.5 inline-flex items-center justify-center min-w-5 h-5 px-1 rounded-full bg-danger text-on-primary font-label text-label-sm tabular-nums">
+              <span data-design-text-token="label-sm">4</span>
+            </span>
+          </button>
+
+          <button type="button" class="flex items-center gap-gutter-sm pl-2 pr-2.5 py-1 rounded border border-outline bg-surface hover:bg-surface-subtle transition-colors duration-state-change">
+            <div class="w-7 h-7 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md">
+              <span data-design-text-token="label-md">SA</span>
+            </div>
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Super Admin</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-text-muted" aria-hidden="true"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Delivery Partners Content -->
+      <main class="p-page-margin flex flex-col gap-gutter-lg">
+
+        <!-- 2. Subtitle & Right-side Actions -->
+        <section aria-label="Page actions" class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <p class="font-body text-body-md text-text-muted" data-design-text-token="body-md">Manage delivery personnel, review registrations and monitor delivery operations.</p>
+
+          <div class="flex items-center gap-gutter-sm">
+            <button id="refresh-partners-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Refresh delivery partners" class="inline-flex items-center justify-center w-9 h-9 rounded bg-surface border border-outline text-text-muted hover:bg-surface-subtle hover:text-primary transition-colors duration-state-change card-shadow">
+              <i data-lucide="refresh-cw" class="w-4 h-4" aria-hidden="true"></i>
+            </button>
+
+            <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors duration-state-change card-shadow whitespace-nowrap">
+              <i data-lucide="download" class="w-4 h-4" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg">Export Partners</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 3. Delivery Partner Statistics (5 KPI cards in one horizontal row) -->
+        <section aria-label="Delivery Partner Statistics" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-md items-stretch">
+
+          <!-- Card 1: Total Partners -->
+          <article class="bg-surface rounded-md border border-outline p-gutter-md card-shadow flex flex-col justify-between h-full">
+            <div class="flex items-start justify-between gap-2">
+              <p class="font-label text-label-md text-text-muted" data-design-text-token="label-md">Total Partners</p>
+              <div class="w-8 h-8 rounded bg-primary-tint text-primary flex items-center justify-center shrink-0">
+                <i data-lucide="bike" class="w-4 h-4" aria-hidden="true"></i>
+              </div>
+            </div>
+            <p class="font-headline text-headline-lg text-on-surface tabular-nums mt-2" data-design-text-token="headline-lg">186</p>
+            <span class="inline-flex items-center gap-1 font-label text-label-md text-success mt-2">
+              <i data-lucide="trending-up" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="label-md">+14 this month</span>
+            </span>
+          </article>
+
+          <!-- Card 2: Approved Partners -->
+          <article class="bg-surface rounded-md border border-outline p-gutter-md card-shadow flex flex-col justify-between h-full">
+            <div class="flex items-start justify-between gap-2">
+              <p class="font-label text-label-md text-text-muted" data-design-text-token="label-md">Approved Partners</p>
+              <div class="w-8 h-8 rounded bg-success-container text-on-success-container flex items-center justify-center shrink-0">
+                <i data-lucide="badge-check" class="w-4 h-4" aria-hidden="true"></i>
+              </div>
+            </div>
+            <p class="font-headline text-headline-lg text-on-surface tabular-nums mt-2" data-design-text-token="headline-lg">142</p>
+            <span class="inline-flex items-center gap-1.5 font-label text-label-md text-success mt-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-success shrink-0"></span>
+              <span data-design-text-token="label-md">76.3% verified</span>
+            </span>
+          </article>
+
+          <!-- Card 3: Pending Verification -->
+          <article class="bg-surface rounded-md border border-outline p-gutter-md card-shadow flex flex-col justify-between h-full">
+            <div class="flex items-start justify-between gap-2">
+              <p class="font-label text-label-md text-text-muted" data-design-text-token="label-md">Pending Verification</p>
+              <div class="w-8 h-8 rounded bg-warning-container text-on-warning-container flex items-center justify-center shrink-0">
+                <i data-lucide="clock" class="w-4 h-4" aria-hidden="true"></i>
+              </div>
+            </div>
+            <p class="font-headline text-headline-lg text-on-surface tabular-nums mt-2" data-design-text-token="headline-lg">18</p>
+            <span class="inline-flex items-center gap-1.5 font-label text-label-md text-warning mt-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-warning shrink-0"></span>
+              <span data-design-text-token="label-md">Awaiting KYC</span>
+            </span>
+          </article>
+
+          <!-- Card 4: Currently Online -->
+          <article class="bg-surface rounded-md border border-outline p-gutter-md card-shadow flex flex-col justify-between h-full">
+            <div class="flex items-start justify-between gap-2">
+              <p class="font-label text-label-md text-text-muted" data-design-text-token="label-md">Currently Online</p>
+              <div class="w-8 h-8 rounded bg-accent-tint text-secondary flex items-center justify-center shrink-0">
+                <i data-lucide="radio" class="w-4 h-4" aria-hidden="true"></i>
+              </div>
+            </div>
+            <p class="font-headline text-headline-lg text-on-surface tabular-nums mt-2" data-design-text-token="headline-lg">48</p>
+            <span class="inline-flex items-center gap-1.5 font-label text-label-md text-secondary mt-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-accent shrink-0"></span>
+              <span data-design-text-token="label-md">Active shift</span>
+            </span>
+          </article>
+
+          <!-- Card 5: Currently Delivering -->
+          <article class="bg-surface rounded-md border border-outline p-gutter-md card-shadow flex flex-col justify-between h-full">
+            <div class="flex items-start justify-between gap-2">
+              <p class="font-label text-label-md text-text-muted" data-design-text-token="label-md">Currently Delivering</p>
+              <div class="w-8 h-8 rounded bg-info-container text-on-info-container flex items-center justify-center shrink-0">
+                <i data-lucide="navigation" class="w-4 h-4" aria-hidden="true"></i>
+              </div>
+            </div>
+            <p class="font-headline text-headline-lg text-on-surface tabular-nums mt-2" data-design-text-token="headline-lg">32</p>
+            <span class="inline-flex items-center gap-1.5 font-label text-label-md text-info mt-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-info shrink-0"></span>
+              <span data-design-text-token="label-md">66.7% utilization</span>
+            </span>
+          </article>
+
+        </section>
+
+        <!-- 9. Live Operations Summary: Delivery Operations -->
+        <section aria-label="Delivery Operations" class="bg-surface rounded-md border border-outline p-gutter-md card-shadow flex flex-col gap-gutter-sm">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <div class="w-8 h-8 rounded bg-primary-tint text-primary flex items-center justify-center shrink-0">
+                <i data-lucide="activity" class="w-4 h-4" aria-hidden="true"></i>
+              </div>
+              <div>
+                <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Delivery Operations</h2>
+                <p class="font-body text-body-sm text-text-muted" data-design-text-token="body-sm">Live fleet distribution across 142 approved delivery partners</p>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-lg">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-primary shrink-0"></span>
+                <span class="font-label text-label-md text-text-muted" data-design-text-token="label-md">Online Partners:</span>
+                <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">48</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-secondary shrink-0"></span>
+                <span class="font-label text-label-md text-text-muted" data-design-text-token="label-md">Currently Delivering:</span>
+                <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">32</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-accent shrink-0"></span>
+                <span class="font-label text-label-md text-text-muted" data-design-text-token="label-md">Available Partners:</span>
+                <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">16</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-outline-strong shrink-0"></span>
+                <span class="font-label text-label-md text-text-muted" data-design-text-token="label-md">Offline Partners:</span>
+                <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">94</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Horizontal Segmented Fleet Bar -->
+          <div class="w-full h-3 rounded-full bg-surface-muted overflow-hidden flex" role="img" aria-label="Fleet status: 32 delivering, 16 available online, 94 offline">
+            <div class="h-full bg-primary" style="width: 22.5%;" title="Currently Delivering: 32 (22.5%)"></div>
+            <div class="h-full bg-accent" style="width: 11.3%;" title="Available Online: 16 (11.3%)"></div>
+            <div class="h-full bg-outline-strong" style="width: 66.2%;" title="Offline Partners: 94 (66.2%)"></div>
+          </div>
+        </section>
+
+        <!-- 4. Partner Status Tabs (Dark teal underline for active tab) -->
+        <section aria-label="Partner status filter tabs" class="bg-surface rounded-md border border-outline px-gutter-md pt-1 card-shadow overflow-x-auto">
+          <div role="tablist" aria-label="Filter delivery partners by registration status" class="flex items-center gap-gutter-lg min-w-max border-b border-outline">
+            <button type="button" role="tab" aria-selected="true" data-status-tab="all" class="status-tab-btn inline-flex items-center gap-2 py-3 border-b-2 border-primary text-primary font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">All Partners</span>
+              <span class="px-2 py-0.5 rounded-full bg-primary-tint text-primary font-label text-label-sm tabular-nums" data-design-text-token="label-sm">186</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-status-tab="approved" class="status-tab-btn inline-flex items-center gap-2 py-3 border-b-2 border-transparent text-text-muted hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Approved</span>
+              <span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">142</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-status-tab="pending" class="status-tab-btn inline-flex items-center gap-2 py-3 border-b-2 border-transparent text-text-muted hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Pending Review</span>
+              <span class="px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">18</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-status-tab="rejected" class="status-tab-btn inline-flex items-center gap-2 py-3 border-b-2 border-transparent text-text-muted hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Rejected</span>
+              <span class="px-2 py-0.5 rounded-full bg-danger-container text-on-danger-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">10</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-status-tab="draft" class="status-tab-btn inline-flex items-center gap-2 py-3 border-b-2 border-transparent text-text-muted hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Draft</span>
+              <span class="px-2 py-0.5 rounded-full bg-surface-muted text-text-muted font-label text-label-sm tabular-nums" data-design-text-token="label-sm">8</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-status-tab="disabled" class="status-tab-btn inline-flex items-center gap-2 py-3 border-b-2 border-transparent text-text-muted hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Disabled</span>
+              <span class="px-2 py-0.5 rounded-full bg-surface-muted text-text-muted font-label text-label-sm tabular-nums" data-design-text-token="label-sm">8</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 5. Search & Filter Toolbar -->
+        <section aria-label="Search and filter delivery partners" class="bg-surface rounded-md border border-outline p-gutter-md card-shadow flex flex-col gap-gutter-sm">
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-gutter-sm items-end">
+
+            <!-- Search Input -->
+            <div class="lg:col-span-4 flex flex-col gap-1">
+              <label for="partner-search" class="font-label text-label-md text-text-muted" data-design-text-token="label-md">Search</label>
+              <div class="relative">
+                <i data-lucide="search" class="w-4 h-4 text-text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"></i>
+                <input id="partner-search" type="search" placeholder="Search by partner name, phone number or partner ID..." class="w-full pl-9 pr-3 py-2 rounded border border-outline bg-surface-subtle text-body-sm text-on-surface placeholder:text-text-secondary focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+              </div>
+            </div>
+
+            <!-- Registration Status -->
+            <div class="lg:col-span-2 flex flex-col gap-1">
+              <label for="filter-reg-status" class="font-label text-label-md text-text-muted" data-design-text-token="label-md">Registration Status</label>
+              <select id="filter-reg-status" class="w-full py-2 pl-3 pr-8 rounded border border-outline bg-surface-subtle text-body-sm text-on-surface focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+                <option value="all" selected>All Statuses</option>
+                <option value="approved">Approved</option>
+                <option value="pending">Pending Review</option>
+                <option value="rejected">Rejected</option>
+                <option value="draft">Draft</option>
+              </select>
+            </div>
+
+            <!-- Online Status -->
+            <div class="lg:col-span-2 flex flex-col gap-1">
+              <label for="filter-online-status" class="font-label text-label-md text-text-muted" data-design-text-token="label-md">Online Status</label>
+              <select id="filter-online-status" class="w-full py-2 pl-3 pr-8 rounded border border-outline bg-surface-subtle text-body-sm text-on-surface focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+                <option value="all" selected>All</option>
+                <option value="online">Online</option>
+                <option value="offline">Offline</option>
+              </select>
+            </div>
+
+            <!-- Account Status -->
+            <div class="lg:col-span-2 flex flex-col gap-1">
+              <label for="filter-account-status" class="font-label text-label-md text-text-muted" data-design-text-token="label-md">Account Status</label>
+              <select id="filter-account-status" class="w-full py-2 pl-3 pr-8 rounded border border-outline bg-surface-subtle text-body-sm text-on-surface focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+                <option value="all" selected>All</option>
+                <option value="active">Active</option>
+                <option value="disabled">Disabled</option>
+              </select>
+            </div>
+
+            <!-- City -->
+            <div class="lg:col-span-2 flex flex-col gap-1">
+              <label for="filter-partner-city" class="font-label text-label-md text-text-muted" data-design-text-token="label-md">City</label>
+              <select id="filter-partner-city" class="w-full py-2 pl-3 pr-8 rounded border border-outline bg-surface-subtle text-body-sm text-on-surface focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+                <option value="all" selected>All Cities</option>
+                <option value="Kochi">Kochi</option>
+                <option value="Bengaluru">Bengaluru</option>
+                <option value="Chennai">Chennai</option>
+                <option value="Kozhikode">Kozhikode</option>
+                <option value="Hyderabad">Hyderabad</option>
+              </select>
+            </div>
+
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-2 border-t border-outline">
+            <div class="flex flex-wrap items-center gap-gutter-md">
+              <div class="flex items-center gap-2">
+                <label for="filter-vehicle-type" class="font-label text-label-md text-text-muted" data-design-text-token="label-md">Vehicle Type:</label>
+                <select id="filter-vehicle-type" class="py-1.5 pl-3 pr-8 rounded border border-outline bg-surface-subtle text-body-sm text-on-surface focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+                  <option value="all" selected>All Vehicles</option>
+                  <option value="Two-Wheeler">Two-Wheeler</option>
+                  <option value="Electric Scooter">Electric Scooter</option>
+                  <option value="Scooter">Scooter</option>
+                </select>
+              </div>
+              <div class="flex items-center gap-2">
+                <label for="filter-reg-date" class="font-label text-label-md text-text-muted" data-design-text-token="label-md">Registration Date:</label>
+                <select id="filter-reg-date" class="py-1.5 pl-3 pr-8 rounded border border-outline bg-surface-subtle text-body-sm text-on-surface focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+                  <option value="all" selected>All Time</option>
+                  <option value="today">Today</option>
+                  <option value="week">This Week</option>
+                  <option value="month">This Month</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-gutter-sm">
+              <button id="reset-partner-filters-btn" type="button" class="px-gutter-md py-1.5 rounded border border-outline bg-surface text-text-muted hover:bg-surface-subtle hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Reset</span>
+              </button>
+              <button id="apply-partner-filters-btn" type="button" class="px-gutter-md py-1.5 rounded bg-secondary text-on-secondary hover:bg-primary font-label text-label-md transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Apply Filters</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. Delivery Partners Data Table -->
+        <section aria-label="All Delivery Partners" class="bg-surface rounded-md border border-outline card-shadow overflow-hidden">
+
+          <div class="px-gutter-lg py-gutter-md border-b border-outline flex flex-wrap items-center justify-between gap-gutter-md">
+            <div>
+              <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">All Delivery Partners</h2>
+              <p class="font-body text-body-sm text-text-muted mt-0.5" data-design-text-token="body-sm">Verified delivery riders, KYC status, live shift availability and active order assignments.</p>
+            </div>
+          </div>
+
+          <!-- Table Wrapper -->
+          <div id="partners-table-wrap" class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-surface-subtle border-b border-outline">
+                  <th scope="col" class="pl-gutter-lg pr-2.5 py-3 font-label text-label-md text-text-muted whitespace-nowrap"><span data-design-text-token="label-md">Partner</span></th>
+                  <th scope="col" class="px-2.5 py-3 font-label text-label-md text-text-muted whitespace-nowrap"><span data-design-text-token="label-md">Contact</span></th>
+                  <th scope="col" class="px-2.5 py-3 font-label text-label-md text-text-muted whitespace-nowrap"><span data-design-text-token="label-md">Location</span></th>
+                  <th scope="col" class="px-2.5 py-3 font-label text-label-md text-text-muted whitespace-nowrap"><span data-design-text-token="label-md">Vehicle</span></th>
+                  <th scope="col" class="px-2.5 py-3 font-label text-label-md text-text-muted whitespace-nowrap"><span data-design-text-token="label-md">Registration Date</span></th>
+                  <th scope="col" class="px-2.5 py-3 font-label text-label-md text-text-muted whitespace-nowrap"><span data-design-text-token="label-md">Verification Status</span></th>
+                  <th scope="col" class="px-2.5 py-3 font-label text-label-md text-text-muted whitespace-nowrap"><span data-design-text-token="label-md">Account</span></th>
+                  <th scope="col" class="px-2.5 py-3 font-label text-label-md text-text-muted whitespace-nowrap"><span data-design-text-token="label-md">Availability</span></th>
+                  <th scope="col" class="px-2.5 py-3 font-label text-label-md text-text-muted whitespace-nowrap"><span data-design-text-token="label-md">Active Delivery</span></th>
+                  <th scope="col" class="px-2.5 py-3 font-label text-label-md text-text-muted text-right whitespace-nowrap"><span data-design-text-token="label-md">Completed</span></th>
+                  <th scope="col" class="pl-2.5 pr-gutter-lg py-3 font-label text-label-md text-text-muted text-right whitespace-nowrap"><span data-design-text-token="label-md">Actions</span></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline">
+
+                <!-- Row 1: Arjun Nair (Approved, Active, Online, Delivering) -->
+                <tr class="partner-row hover:bg-surface-subtle transition-colors duration-state-change" data-status="approved" data-account="active" data-online="online" data-city="Kochi" data-vehicle="Two-Wheeler" data-date="month">
+                  <td class="pl-gutter-lg pr-2.5 py-3">
+                    <div class="flex items-center gap-2.5">
+                      <div class="w-9 h-9 rounded-full bg-primary-tint text-primary font-label text-label-md flex items-center justify-center shrink-0 border border-outline">AN</div>
+                      <div class="flex flex-col">
+                        <span class="font-title text-title-md text-on-surface whitespace-nowrap" data-design-text-token="title-md">Arjun Nair</span>
+                        <span class="font-label text-label-md text-primary tabular-nums whitespace-nowrap" data-design-text-token="label-md">#DLP-4012</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-2.5 py-3">
+                    <div class="flex flex-col">
+                      <span class="font-body text-body-sm text-on-surface tabular-nums whitespace-nowrap" data-design-text-token="body-sm">+91 98472 31044</span>
+                      <span class="font-label text-label-md text-text-muted whitespace-nowrap" data-design-text-token="label-md">arjun.nair@speed24.in</span>
+                    </div>
+                  </td>
+                  <td class="px-2.5 py-3">
+                    <div class="flex flex-col">
+                      <span class="font-body text-body-sm text-on-surface whitespace-nowrap" data-design-text-token="body-sm">Kochi</span>
+                      <span class="font-label text-label-md text-text-muted whitespace-nowrap" data-design-text-token="label-md">Kerala</span>
+                    </div>
+                  </td>
+                  <td class="px-2.5 py-3">
+                    <div class="flex flex-col">
+                      <span class="font-body text-body-sm text-on-surface whitespace-nowrap" data-design-text-token="body-sm">Two-Wheeler</span>
+                      <span class="font-label text-label-md text-text-muted tabular-nums whitespace-nowrap" data-design-text-token="label-md">KL-07-XX-4821</span>
+                    </div>
+                  </td>
+                  <td class="px-2.5 py-3 font-body text-body-sm text-on-surface tabular-nums whitespace-nowrap"><span data-design-text-token="body-sm">14 Aug 2026</span></td>
+                  <td class="px-2.5 py-3 whitespace-nowrap">
+                    <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md whitespace-nowrap"><span data-design-text-token="label-md">Approved</span></span>
+                  </td>
+                  <td class="px-2.5 py-3 whitespace-nowrap">
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-primary-tint text-on-success-container font-label text-label-sm whitespace-nowrap"><span data-design-text-token="label-sm">Active</span></span>
+                  </td>
+                  <td class="px-2.5 py-3 whitespace-nowrap">
+                    <span class="inline-flex items-center gap-1.5 font-label text-label-md text-success"><span class="w-2 h-2 rounded-full bg-success"></span><span data-design-text-token="label-md">Online</span></span>
+                  </td>
+                  <td class="px-2.5 py-3 whitespace-nowrap">
+                    <a href="../medicine-order-details/MedicineOrderDetails.html" class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-info-container text-on-info-container font-label text-label-sm tabular-nums hover:underline whitespace-nowrap">
+                      <span data-design-text-token="label-sm">#SPD-10284</span>
+                    </a>
+                  </td>
+                  <td class="px-2.5 py-3 font-title text-title-md text-on-surface text-right tabular-nums whitespace-nowrap"><span data-design-text-token="title-md">642</span></td>
+                  <td class="pl-2.5 pr-gutter-lg py-3 text-right whitespace-nowrap">
+                    <div class="inline-flex items-center gap-1 relative">
+                      <button type="button" class="px-2 py-1 rounded text-primary hover:bg-primary-tint font-label text-label-md" data-design-text-token="label-md">View Details</button>
+                      <button type="button" aria-label="More actions for Arjun Nair" aria-expanded="false" class="row-menu-btn w-7 h-7 rounded text-text-muted hover:bg-surface-muted inline-flex items-center justify-center"><i data-lucide="more-vertical" class="w-4 h-4"></i></button>
+                      <div hidden class="row-menu-dropdown absolute right-0 top-9 z-30 w-52 bg-surface rounded-md border border-outline card-shadow py-1 text-left">
+                        <button type="button" class="w-full px-3 py-1.5 text-left font-body text-body-sm text-on-surface hover:bg-surface-subtle">View Partner Details</button>
+                        <button type="button" class="w-full px-3 py-1.5 text-left font-body text-body-sm text-on-surface hover:bg-surface-subtle">Review Documents</button>
+                        <button type="button" class="w-full px-3 py-1.5 text-left font-body text-body-sm text-on-surface hover:bg-surface-subtle">View Delivery History</button>
+                        <button type="button" class="w-full px-3 py-1.5 text-left font-body text-body-sm text-on-surface hover:bg-surface-subtle">Disable Partner</button>
+                        <button type="button" data-action-label="Suspend Arjun Nair" class="confirm-action-trigger w-full px-3 py-1.5 text-left font-body text-body-sm text-danger hover:bg-danger-container/60">Suspend Partner</button>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 2: Karthik Raj (Approved, Active, Online, Idle) -->
+                <tr class="partner-row hover:bg-surface-subtle transition-colors duration-state-change" data-status="approved" data-account="active" data-online="online" data-city="Bengaluru" data-vehicle="Electric Scooter" data-date="month">
+                  <td class="pl-gutter-lg pr-2.5 py-3">
+                    <div class="flex items-center gap-2.5">
+                      <div class="w-9 h-9 rounded-full bg-accent-tint text-secondary font-label text-label-md flex items-center justify-center shrink-0 border border-outline">KR</div>
+                      <div class="flex flex-col">
+                        <span class="font-title text-title-md text-on-surface whitespace-nowrap" data-design-text-token="title-md">Karthik Raj</span>
+                        <span class="font-label text-label-md text-primary tabular-nums whitespace-nowrap" data-design-text-token="label-md">#DLP-4019</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-2.5 py-3">
+                    <div class="flex flex-col">
+                      <span class="font-body text-body-sm text-on-surface tabular-nums whitespace-nowrap" data-design-text-token="body-sm">+91 99001 48215</span>
+                      <span class="font-label text-label-md text-text-muted whitespace-nowrap" data-design-text-token="label-md">karthik.raj@speed24.in</span>
+                    </div>
+                  </td>
+                  <td class="px-2.5 py-3">
+                    <div class="flex flex-col">
+                      <span class="font-body text-body-sm text-on-surface whitespace-nowrap" data-design-text-token="body-sm">Bengaluru</span>
+                      <span class="font-label text-label-md text-text-muted whitespace-nowrap" data-design-text-token="label-md">Karnataka</span>
+                    </div>
+                  </td>
+                  <td class="px-2.5 py-3">
+                    <div class="flex flex-col">
+                      <span class="font-body text-body-sm text-on-surface whitespace-nowrap" data-design-text-token="body-sm">Electric Scooter</span>
+                      <span class="font-label text-label-md text-text-muted tabular-nums whitespace-nowrap" data-design-text-token="label-md">KA-03-XX-9104</span>
+                    </div>
+                  </td>
+                  <td class="px-2.5 py-3 font-body text-body-sm text-on-surface tabular-nums whitespace-nowrap"><span data-design-text-token="body-sm">02 Sep 2026</span></td>
+                  <td class="px-2.5 py-3 whitespace-nowrap">
+                    <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md whitespace-nowrap"><span data-design-text-token="label-md">Approved</span></span>
+                  </td>
+                  <td class="px-2.5 py-3 whitespace-nowrap">
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-primary-tint text-on-success-container font-label text-label-sm whitespace-nowrap"><span data-design-text-token="label-sm">Active</span></span>
+                  </td>
+                  <td class="px-2.5 py-3 whitespace-nowrap">
+                    <span class="inline-flex items-center gap-1.5 font-label text-label-md text-success"><span class="w-2 h-2 rounded-full bg-success"></span><span data-design-text-token="label-md">Online</span></span>
+                  </td>
+                  <td class="px-2.5 py-3 whitespace-nowrap">
+                    <span class="font-body text-body-sm text-text-muted whitespace-nowrap" data-design-text-token="body-sm">No Active Delivery</span>
+                  </td>
+                  <td class="px-2.5 py-3 font-title text-title-md text-on-surface text-right tabular-nums whitespace-nowrap"><span data-design-text-token="title-md">418</span></td>
+                  <td class="pl-2.5 pr-gutter-lg py-3 text-right whitespace-nowrap">
+                    <div class="inline-flex items-center gap-1 relative">
+                      <button type="button" class="px-2 py-1 rounded text-primary hover:bg-primary-tint font-label text-label-md" data-design-text-token="label-md">View Details</button>
+                      <button type="button" aria-label="More actions for Karthik Raj" aria-expanded="false" class="row-menu-btn w-7 h-7 rounded text-text-muted hover:bg-surface-muted inline-flex items-center justify-center"><i data-lucide="more-vertical" class="w-4 h-4"></i></button>
+                      <div hidden class="row-menu-dropdown absolute right-0 top-9 z-30 w-52 bg-surface rounded-md border border-outline card-shadow py-1 text-left">
+                        <button type="button" class="w-full px-3 py-1.5 text-left font-body text-body-sm text-on-surface hover:bg-surface-subtle">View Partner Details</button>
+                        <button type="button" class="w-full px-3 py-1.5 text-left font-body text-body-sm text-on-surface hover:bg-surface-subtle">Review Documents</button>
+                        <button type="button" class="w-full px-3 py-1.5 text-left font-body text-body-sm text-on-surface hover:bg-surface-subtle">View Delivery History</button>
+                        <button type="button" class="w-full px-3 py-1.5 text-left font-body text-body-sm text-on-surface hover:bg-surface-subtle">Disable Partner</button>
+                        <button type="button" data-action-label="Suspend Karthik Raj" class="confirm-action-trigger w-full px-3 py-1.5 text-left font-body text-body-sm text-danger hover:bg-danger-container/60">Suspend Partner</button>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 3: Salman Faris (Pending Review, Active, Offline) -->
+                <tr class="partner-row hover:bg-surface-subtle transition-colors duration-state-change" data-status="pending" data-account="active" data-online="offline" data-city="Kozhikode" data-vehicle="Scooter" data-date="today">
+                  <td class="pl-gutter-lg pr-2.5 py-3">
+                    <div class="flex items-center gap-2.5">
+                      <div class="w-9 h-9 rounded-full bg-warning-container text-on-warning-container font-label text-label-md flex items-center justify-center shrink-0 border border-outline">SF</div>
+                      <div class="flex flex-col">
+                        <span class="font-title text-title-md text-on-surface whitespace-nowrap" data-design-text-token="title-md">Salman Faris</span>
+                        <span class="font-label text-label-md text-primary tabular-nums whitespace-nowrap" data-design-text-token="label-md">#DLP-4098</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-2.5 py-3">
+                    <div class="flex flex-col">
+                      <span class="font-body text-body-sm text-on-surface tabular-nums whitespace-nowrap" data-design-text-token="body-sm">+91 97450 61209</span>
+                      <span class="font-label text-label-md text-text-muted whitespace-nowrap" data-design-text-token="label-md">salman.faris@speed24.in</span>
+                    </div>
+                  </td>
+                  <td class="px-2.5 py-3">
+                    <div class="flex flex-col">
+                      <span class="font-body text-body-sm text-on-surface whitespace-nowrap" data-design-text-token="body-sm">Kozhikode</span>
+                      <span class="font-label text-label-md text-text-muted whitespace-nowrap" data-design-text-token="label-md">Kerala</span>
+                    </div>
+                  </td>
+                  <td class="px-2.5 py-3">
+                    <div class="flex flex-col">
+                      <span class="font-body text-body-sm text-on-surface whitespace-nowrap" data-design-text-token="body-sm">Scooter</span>
+                      <span class="font-label text-label-md text-text-muted tabular-nums whitespace-nowrap" data-design-text-token="label-md">KL-11-XX-3318</span>
+                    </div>
+                  </td>
+                  <td class="px-2.5 py-3 font-body text-body-sm text-on-surface tabular-nums whitespace-nowrap"><span data-design-text-token="body-sm">28 Dec 2026</span></td>
+                  <td class="px-2.5 py-3 whitespace-nowrap">
+                    <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-md whitespace-nowrap"><span data-design-text-token="label-md">Pending Review</span></span>
+                  </td>
+                  <td class="px-2.5 py-3 whitespace-nowrap">
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-primary-tint text-on-success-container font-label text-label-sm whitespace-nowrap"><span data-design-text-token="label-sm">Active</span></span>
+                  </td>
+                  <td class="px-2.5 py-3 whitespace-nowrap">
+                    <span class="inline-flex items-center gap-1.5 font-label text-label-md text-text-muted"><span class="w-2 h-2 rounded-full bg-outline-strong"></span><span data-design-text-token="label-md">Offline</span></span>
+                  </td>
+                  <td class="px-2.5 py-3 whitespace-nowrap">
+                    <span class="font-body text-body-sm text-text-muted whitespace-nowrap" data-design-text-token="body-sm">No Active Delivery</span>
+                  </td>
+                  <td class="px-2.5 py-3 font-title text-title-md text-on-surface text-right tabular-nums whitespace-nowrap"><span data-design-text-token="title-md">0</span></td>
+                  <td class="pl-2.5 pr-gutter-lg py-3 text-right whitespace-nowrap">
+                    <div class="inline-flex items-center gap-1 relative">
+                      <button type="button" class="px-2 py-1 rounded text-primary hover:bg-primary-tint font-label text-label-md" data-design-text-token="label-md">View Details</button>
+                      <button type="button" aria-label="More actions for Salman Faris" aria-expanded="false" class="row-menu-btn w-7 h-7 rounded text-text-muted hover:bg-surface-muted inline-flex items-center justify-center"><i data-lucide="more-vertical" class="w-4 h-4"></i></button>
+                      <div hidden class="row-menu-dropdown absolute right-0 top-9 z-30 w-52 bg-surface rounded-md border border-outline card-shadow py-1 text-left">
+                        <button type="button" class="w-full px-3 py-1.5 text-left font-body text-body-sm text-on-surface hover:bg-surface-subtle">Review Application</button>
+                        <button type="button" class="w-full px-3 py-1.5 text-left font-body text-body-sm text-success hover:bg-success-container/60">Approve</button>
+                        <button type="button" data-action-label="Reject Salman Faris" class="confirm-action-trigger w-full px-3 py-1.5 text-left font-body text-body-sm text-danger hover:bg-danger-container/60">Reject</button>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 4: Vignesh Kumar (Approved, Active, Online, Delivering) -->
+                <tr class="partner-row hover:bg-surface-subtle transition-colors duration-state-change" data-status="approved" data-account="active" data-online="online" data-city="Chennai" data-vehicle="Two-Wheeler" data-date="month">
+                  <td class="pl-gutter-lg pr-2.5 py-3">
+                    <div class="flex items-center gap-2.5">
+                      <div class="w-9 h-9 rounded-full bg-primary-tint text-primary font-label text-label-md flex items-center justify-center shrink-0 border border-outline">VK</div>
+                      <div class="flex flex-col">
+                        <span class="font-title text-title-md text-on-surface whitespace-nowrap" data-design-text-token="title-md">Vignesh Kumar</span>
+                        <span class="font-label text-label-md text-primary tabular-nums whitespace-nowrap" data-design-text-token="label-md">#DLP-4027</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-2.5 py-3">
+                    <div class="flex flex-col">
+                      <span class="font-body text-body-sm text-on-surface tabular-nums whitespace-nowrap" data-design-text-token="body-sm">+91 98401 77420</span>
+                      <span class="font-label text-label-md text-text-muted whitespace-nowrap" data-design-text-token="label-md">vignesh.k@speed24.in</span>
+                    </div>
+                  </td>
+                  <td class="px-2.5 py-3">
+                    <div class="flex flex-col">
+                      <span class="font-body text-body-sm text-on-surface whitespace-nowrap" data-design-text-token="body-sm">Chennai</span>
+                      <span class="font-label text-label-md text-text-muted whitespace-nowrap" data-design-text-token="label-md">Tamil Nadu</span>
+                    </div>
+                  </td>
+                  <td class="px-2.5 py-3">
+                    <div class="flex flex-col">
+                      <span class="font-body text-body-sm text-on-surface whitespace-nowrap" data-design-text-token="body-sm">Two-Wheeler</span>
+                      <span class="font-label text-label-md text-text-muted tabular-nums whitespace-nowrap" data-design-text-token="label-md">TN-09-XX-7712</span>
+                    </div>
+                  </td>
+                  <td class="px-2.5 py-3 font-body text-body-sm text-on-surface tabular-nums whitespace-nowrap"><span data-design-text-token="body-sm">19 Jul 2026</span></td>
+                  <td class="px-2.5 py-3 whitespace-nowrap">
+                    <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md whitespace-nowrap"><span data-design-text-token="label-md">Approved</span></span>
+                  </td>
+                  <td class="px-2.5 py-3 whitespace-nowrap">
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-primary-tint text-on-success-container font-label text-label-sm whitespace-nowrap"><span data-design-text-token="label-sm">Active</span></span>
+                  </td>
+                  <td class="px-2.5 py-3 whitespace-nowrap">
+                    <span class="inline-flex items-center gap-1.5 font-label text-label-md text-success"><span class="w-2 h-2 rounded-full bg-success"></span><span data-design-text-token="label-md">Online</span></span>
+                  </td>
+                  <td class="px-2.5 py-3 whitespace-nowrap">
+                    <a href="../medicine-order-details/MedicineOrderDetails.html" class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-info-container text-on-info-container font-label text-label-sm tabular-nums hover:underline whitespace-nowrap">
+                      <span data-design-text-token="label-sm">#SPD-10291</span>
+                    </a>
+                  </td>
+                  <td class="px-2.5 py-3 font-title text-title-md text-on-surface text-right tabular-nums whitespace-nowrap"><span data-design-text-token="title-md">819</span></td>
+                  <td class="pl-2.5 pr-gutter-lg py-3 text-right whitespace-nowrap">
+                    <div class="inline-flex items-center gap-1 relative">
+                      <button type="button" class="px-2 py-1 rounded text-primary hover:bg-primary-tint font-label text-label-md" data-design-text-token="label-md">View Details</button>
+                      <button type="button" aria-label="More actions for Vignesh Kumar" aria-expanded="false" class="row-menu-btn w-7 h-7 rounded text-text-muted hover:bg-surface-muted inline-flex items-center justify-center"><i data-lucide="more-vertical" class="w-4 h-4"></i></button>
+                      <div hidden class="row-menu-dropdown absolute right-0 top-9 z-30 w-52 bg-surface rounded-md border border-outline card-shadow py-1 text-left">
+                        <button type="button" class="w-full px-3 py-1.5 text-left font-body text-body-sm text-on-surface hover:bg-surface-subtle">View Partner Details</button>
+                        <button type="button" class="w-full px-3 py-1.5 text-left font-body text-body-sm text-on-surface hover:bg-surface-subtle">Review Documents</button>
+                        <button type="button" class="w-full px-3 py-1.5 text-left font-body text-body-sm text-on-surface hover:bg-surface-subtle">View Delivery History</button>
+                        <button type="button" class="w-full px-3 py-1.5 text-left font-body text-body-sm text-on-surface hover:bg-surface-subtle">Disable Partner</button>
+                        <button type="button" data-action-label="Suspend Vignesh Kumar" class="confirm-action-trigger w-full px-3 py-1.5 text-left font-body text-body-sm text-danger hover:bg-danger-container/60">Suspend Partner</button>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 5: Mohammed Riyaz (Approved, Active, Offline) -->
+                <tr class="partner-row hover:bg-surface-subtle transition-colors duration-state-change" data-status="approved" data-account="active" data-online="offline" data-city="Hyderabad" data-vehicle="Electric Scooter" data-date="month">
+                  <td class="pl-gutter-lg pr-2.5 py-3">
+                    <div class="flex items-center gap-2.5">
+                      <div class="w-9 h-9 rounded-full bg-accent-tint text-secondary font-label text-label-md flex items-center justify-center shrink-0 border border-outline">MR</div>
+                      <div class="flex flex-col">
+                        <span class="font-title text-title-md text-on-surface whitespace-nowrap" data-design-text-token="title-md">Mohammed Riyaz</span>
+                        <span class="font-label text-label-md text-primary tabular-nums whitespace-nowrap" data-design-text-token="label-md">#DLP-4034</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-2.5 py-3">
+                    <div class="flex flex-col">
+                      <span class="font-body text-body-sm text-on-surface tabular-nums whitespace-nowrap" data-design-text-token="body-sm">+91 90004 51982</span>
+                      <span class="font-label text-label-md text-text-muted whitespace-nowrap" data-design-text-token="label-md">riyaz.m@speed24.in</span>
+                    </div>
+                  </td>
+                  <td class="px-2.5 py-3">
+                    <div class="flex flex-col">
+                      <span class="font-body text-body-sm text-on-surface whitespace-nowrap" data-design-text-token="body-sm">Hyderabad</span>
+                      <span class="font-label text-label-md text-text-muted whitespace-nowrap" data-design-text-token="label-md">Telangana</span>
+                    </div>
+                  </td>
+                  <td class="px-2.5 py-3">
+                    <div class="flex flex-col">
+                      <span class="font-body text-body-sm text-on-surface whitespace-nowrap" data-design-text-token="body-sm">Electric Scooter</span>
+                      <span class="font-label text-label-md text-text-muted tabular-nums whitespace-nowrap" data-design-text-token="label-md">TS-09-XX-6052</span>
+                    </div>
+                  </td>
+                  <td class="px-2.5 py-3 font-body text-body-sm text-on-surface tabular-nums whitespace-nowrap"><span data-design-text-token="body-sm">11 Oct 2026</span></td>
+                  <td class="px-2.5 py-3 whitespace-nowrap">
+                    <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md whitespace-nowrap"><span data-design-text-token="label-md">Approved</span></span>
+                  </td>
+                  <td class="px-2.5 py-3 whitespace-nowrap">
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-primary-tint text-on-success-container font-label text-label-sm whitespace-nowrap"><span data-design-text-token="label-sm">Active</span></span>
+                  </td>
+                  <td class="px-2.5 py-3 whitespace-nowrap">
+                    <span class="inline-flex items-center gap-1.5 font-label text-label-md text-text-muted"><span class="w-2 h-2 rounded-full bg-outline-strong"></span><span data-design-text-token="label-md">Offline</span></span>
+                  </td>
+                  <td class="px-2.5 py-3 whitespace-nowrap">
+                    <span class="font-body text-body-sm text-text-muted whitespace-nowrap" data-design-text-token="body-sm">No Active Delivery</span>
+                  </td>
+                  <td class="px-2.5 py-3 font-title text-title-md text-on-surface text-right tabular-nums whitespace-nowrap"><span data-design-text-token="title-md">312</span></td>
+                  <td class="pl-2.5 pr-gutter-lg py-3 text-right whitespace-nowrap">
+                    <div class="inline-flex items-center gap-1 relative">
+                      <button type="button" class="px-2 py-1 rounded text-primary hover:bg-primary-tint font-label text-label-md" data-design-text-token="label-md">View Details</button>
+                      <button type="button" aria-label="More actions for Mohammed Riyaz" aria-expanded="false" class="row-menu-btn w-7 h-7 rounded text-text-muted hover:bg-surface-muted inline-flex items-center justify-center"><i data-lucide="more-vertical" class="w-4 h-4"></i></button>
+                      <div hidden class="row-menu-dropdown absolute right-0 top-9 z-30 w-52 bg-surface rounded-md border border-outline card-shadow py-1 text-left">
+                        <button type="button" class="w-full px-3 py-1.5 text-left font-body text-body-sm text-on-surface hover:bg-surface-subtle">View Partner Details</button>
+                        <button type="button" class="w-full px-3 py-1.5 text-left font-body text-body-sm text-on-surface hover:bg-surface-subtle">Review Documents</button>
+                        <button type="button" class="w-full px-3 py-1.5 text-left font-body text-body-sm text-on-surface hover:bg-surface-subtle">View Delivery History</button>
+                        <button type="button" class="w-full px-3 py-1.5 text-left font-body text-body-sm text-on-surface hover:bg-surface-subtle">Disable Partner</button>
+                        <button type="button" data-action-label="Suspend Mohammed Riyaz" class="confirm-action-trigger w-full px-3 py-1.5 text-left font-body text-body-sm text-danger hover:bg-danger-container/60">Suspend Partner</button>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 6: Praveen Gowda (Pending Review, Active, Offline) -->
+                <tr class="partner-row hover:bg-surface-subtle transition-colors duration-state-change" data-status="pending" data-account="active" data-online="offline" data-city="Bengaluru" data-vehicle="Two-Wheeler" data-date="week">
+                  <td class="pl-gutter-lg pr-2.5 py-3">
+                    <div class="flex items-center gap-2.5">
+                      <div class="w-9 h-9 rounded-full bg-warning-container text-on-warning-container font-label text-label-md flex items-center justify-center shrink-0 border border-outline">PG</div>
+                      <div class="flex flex-col">
+                        <span class="font-title text-title-md text-on-surface whitespace-nowrap" data-design-text-token="title-md">Praveen Gowda</span>
+                        <span class="font-label text-label-md text-primary tabular-nums whitespace-nowrap" data-design-text-token="label-md">#DLP-4105</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-2.5 py-3">
+                    <div class="flex flex-col">
+                      <span class="font-body text-body-sm text-on-surface tabular-nums whitespace-nowrap" data-design-text-token="body-sm">+91 96112 83047</span>
+                      <span class="font-label text-label-md text-text-muted whitespace-nowrap" data-design-text-token="label-md">praveen.gowda@speed24.in</span>
+                    </div>
+                  </td>
+                  <td class="px-2.5 py-3">
+                    <div class="flex flex-col">
+                      <span class="font-body text-body-sm text-on-surface whitespace-nowrap" data-design-text-token="body-sm">Bengaluru</span>
+                      <span class="font-label text-label-md text-text-muted whitespace-nowrap" data-design-text-token="label-md">Karnataka</span>
+                    </div>
+                  </td>
+                  <td class="px-2.5 py-3">
+                    <div class="flex flex-col">
+                      <span class="font-body text-body-sm text-on-surface whitespace-nowrap" data-design-text-token="body-sm">Two-Wheeler</span>
+                      <span class="font-label text-label-md text-text-muted tabular-nums whitespace-nowrap" data-design-text-token="label-md">KA-05-XX-2190</span>
+                    </div>
+                  </td>
+                  <td class="px-2.5 py-3 font-body text-body-sm text-on-surface tabular-nums whitespace-nowrap"><span data-design-text-token="body-sm">24 Dec 2026</span></td>
+                  <td class="px-2.5 py-3 whitespace-nowrap">
+                    <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-md whitespace-nowrap"><span data-design-text-token="label-md">Pending Review</span></span>
+                  </td>
+                  <td class="px-2.5 py-3 whitespace-nowrap">
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-primary-tint text-on-success-container font-label text-label-sm whitespace-nowrap"><span data-design-text-token="label-sm">Active</span></span>
+                  </td>
+                  <td class="px-2.5 py-3 whitespace-nowrap">
+                    <span class="inline-flex items-center gap-1.5 font-label text-label-md text-text-muted"><span class="w-2 h-2 rounded-full bg-outline-strong"></span><span data-design-text-token="label-md">Offline</span></span>
+                  </td>
+                  <td class="px-2.5 py-3 whitespace-nowrap">
+                    <span class="font-body text-body-sm text-text-muted whitespace-nowrap" data-design-text-token="body-sm">No Active Delivery</span>
+                  </td>
+                  <td class="px-2.5 py-3 font-title text-title-md text-on-surface text-right tabular-nums whitespace-nowrap"><span data-design-text-token="title-md">0</span></td>
+                  <td class="pl-2.5 pr-gutter-lg py-3 text-right whitespace-nowrap">
+                    <div class="inline-flex items-center gap-1 relative">
+                      <button type="button" class="px-2 py-1 rounded text-primary hover:bg-primary-tint font-label text-label-md" data-design-text-token="label-md">View Details</button>
+                      <button type="button" aria-label="More actions for Praveen Gowda" aria-expanded="false" class="row-menu-btn w-7 h-7 rounded text-text-muted hover:bg-surface-muted inline-flex items-center justify-center"><i data-lucide="more-vertical" class="w-4 h-4"></i></button>
+                      <div hidden class="row-menu-dropdown absolute right-0 top-9 z-30 w-52 bg-surface rounded-md border border-outline card-shadow py-1 text-left">
+                        <button type="button" class="w-full px-3 py-1.5 text-left font-body text-body-sm text-on-surface hover:bg-surface-subtle">Review Application</button>
+                        <button type="button" class="w-full px-3 py-1.5 text-left font-body text-body-sm text-success hover:bg-success-container/60">Approve</button>
+                        <button type="button" data-action-label="Reject Praveen Gowda" class="confirm-action-trigger w-full px-3 py-1.5 text-left font-body text-body-sm text-danger hover:bg-danger-container/60">Reject</button>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 7: Sreejith Menon (Rejected, Disabled, Offline) -->
+                <tr class="partner-row hover:bg-surface-subtle transition-colors duration-state-change" data-status="rejected" data-account="disabled" data-online="offline" data-city="Kochi" data-vehicle="Scooter" data-date="month">
+                  <td class="pl-gutter-lg pr-2.5 py-3">
+                    <div class="flex items-center gap-2.5">
+                      <div class="w-9 h-9 rounded-full bg-danger-container text-on-danger-container font-label text-label-md flex items-center justify-center shrink-0 border border-outline">SM</div>
+                      <div class="flex flex-col">
+                        <span class="font-title text-title-md text-on-surface whitespace-nowrap" data-design-text-token="title-md">Sreejith Menon</span>
+                        <span class="font-label text-label-md text-primary tabular-nums whitespace-nowrap" data-design-text-token="label-md">#DLP-4076</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-2.5 py-3">
+                    <div class="flex flex-col">
+                      <span class="font-body text-body-sm text-on-surface tabular-nums whitespace-nowrap" data-design-text-token="body-sm">+91 94471 09341</span>
+                      <span class="font-label text-label-md text-text-muted whitespace-nowrap" data-design-text-token="label-md">sreejith.m@speed24.in</span>
+                    </div>
+                  </td>
+                  <td class="px-2.5 py-3">
+                    <div class="flex flex-col">
+                      <span class="font-body text-body-sm text-on-surface whitespace-nowrap" data-design-text-token="body-sm">Kochi</span>
+                      <span class="font-label text-label-md text-text-muted whitespace-nowrap" data-design-text-token="label-md">Kerala</span>
+                    </div>
+                  </td>
+                  <td class="px-2.5 py-3">
+                    <div class="flex flex-col">
+                      <span class="font-body text-body-sm text-on-surface whitespace-nowrap" data-design-text-token="body-sm">Scooter</span>
+                      <span class="font-label text-label-md text-text-muted tabular-nums whitespace-nowrap" data-design-text-token="label-md">KL-07-XX-1145</span>
+                    </div>
+                  </td>
+                  <td class="px-2.5 py-3 font-body text-body-sm text-on-surface tabular-nums whitespace-nowrap"><span data-design-text-token="body-sm">05 Dec 2026</span></td>
+                  <td class="px-2.5 py-3 whitespace-nowrap">
+                    <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-danger-container text-on-danger-container font-label text-label-md whitespace-nowrap"><span data-design-text-token="label-md">Rejected</span></span>
+                  </td>
+                  <td class="px-2.5 py-3 whitespace-nowrap">
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-surface-muted text-text-muted font-label text-label-sm whitespace-nowrap"><span data-design-text-token="label-sm">Disabled</span></span>
+                  </td>
+                  <td class="px-2.5 py-3 whitespace-nowrap">
+                    <span class="inline-flex items-center gap-1.5 font-label text-label-md text-text-muted"><span class="w-2 h-2 rounded-full bg-outline-strong"></span><span data-design-text-token="label-md">Offline</span></span>
+                  </td>
+                  <td class="px-2.5 py-3 whitespace-nowrap">
+                    <span class="font-body text-body-sm text-text-muted whitespace-nowrap" data-design-text-token="body-sm">No Active Delivery</span>
+                  </td>
+                  <td class="px-2.5 py-3 font-title text-title-md text-on-surface text-right tabular-nums whitespace-nowrap"><span data-design-text-token="title-md">0</span></td>
+                  <td class="pl-2.5 pr-gutter-lg py-3 text-right whitespace-nowrap">
+                    <div class="inline-flex items-center gap-1 relative">
+                      <button type="button" class="px-2 py-1 rounded text-primary hover:bg-primary-tint font-label text-label-md" data-design-text-token="label-md">View Details</button>
+                      <button type="button" aria-label="More actions for Sreejith Menon" aria-expanded="false" class="row-menu-btn w-7 h-7 rounded text-text-muted hover:bg-surface-muted inline-flex items-center justify-center"><i data-lucide="more-vertical" class="w-4 h-4"></i></button>
+                      <div hidden class="row-menu-dropdown absolute right-0 top-9 z-30 w-52 bg-surface rounded-md border border-outline card-shadow py-1 text-left">
+                        <button type="button" class="w-full px-3 py-1.5 text-left font-body text-body-sm text-on-surface hover:bg-surface-subtle">View Partner Details</button>
+                        <button type="button" class="w-full px-3 py-1.5 text-left font-body text-body-sm text-on-surface hover:bg-surface-subtle">Review Documents</button>
+                        <button type="button" class="w-full px-3 py-1.5 text-left font-body text-body-sm text-on-surface hover:bg-surface-subtle">Enable Partner</button>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 8: Naveen Reddy (Approved, Active, Online, Delivering) -->
+                <tr class="partner-row hover:bg-surface-subtle transition-colors duration-state-change" data-status="approved" data-account="active" data-online="online" data-city="Hyderabad" data-vehicle="Two-Wheeler" data-date="month">
+                  <td class="pl-gutter-lg pr-2.5 py-3">
+                    <div class="flex items-center gap-2.5">
+                      <div class="w-9 h-9 rounded-full bg-primary-tint text-primary font-label text-label-md flex items-center justify-center shrink-0 border border-outline">NR</div>
+                      <div class="flex flex-col">
+                        <span class="font-title text-title-md text-on-surface whitespace-nowrap" data-design-text-token="title-md">Naveen Reddy</span>
+                        <span class="font-label text-label-md text-primary tabular-nums whitespace-nowrap" data-design-text-token="label-md">#DLP-4041</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-2.5 py-3">
+                    <div class="flex flex-col">
+                      <span class="font-body text-body-sm text-on-surface tabular-nums whitespace-nowrap" data-design-text-token="body-sm">+91 98490 22784</span>
+                      <span class="font-label text-label-md text-text-muted whitespace-nowrap" data-design-text-token="label-md">naveen.r@speed24.in</span>
+                    </div>
+                  </td>
+                  <td class="px-2.5 py-3">
+                    <div class="flex flex-col">
+                      <span class="font-body text-body-sm text-on-surface whitespace-nowrap" data-design-text-token="body-sm">Hyderabad</span>
+                      <span class="font-label text-label-md text-text-muted whitespace-nowrap" data-design-text-token="label-md">Telangana</span>
+                    </div>
+                  </td>
+                  <td class="px-2.5 py-3">
+                    <div class="flex flex-col">
+                      <span class="font-body text-body-sm text-on-surface whitespace-nowrap" data-design-text-token="body-sm">Two-Wheeler</span>
+                      <span class="font-label text-label-md text-text-muted tabular-nums whitespace-nowrap" data-design-text-token="label-md">TS-07-XX-8834</span>
+                    </div>
+                  </td>
+                  <td class="px-2.5 py-3 font-body text-body-sm text-on-surface tabular-nums whitespace-nowrap"><span data-design-text-token="body-sm">22 Nov 2026</span></td>
+                  <td class="px-2.5 py-3 whitespace-nowrap">
+                    <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md whitespace-nowrap"><span data-design-text-token="label-md">Approved</span></span>
+                  </td>
+                  <td class="px-2.5 py-3 whitespace-nowrap">
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-primary-tint text-on-success-container font-label text-label-sm whitespace-nowrap"><span data-design-text-token="label-sm">Active</span></span>
+                  </td>
+                  <td class="px-2.5 py-3 whitespace-nowrap">
+                    <span class="inline-flex items-center gap-1.5 font-label text-label-md text-success"><span class="w-2 h-2 rounded-full bg-success"></span><span data-design-text-token="label-md">Online</span></span>
+                  </td>
+                  <td class="px-2.5 py-3 whitespace-nowrap">
+                    <a href="../medicine-order-details/MedicineOrderDetails.html" class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-info-container text-on-info-container font-label text-label-sm tabular-nums hover:underline whitespace-nowrap">
+                      <span data-design-text-token="label-sm">#SPD-10296</span>
+                    </a>
+                  </td>
+                  <td class="px-2.5 py-3 font-title text-title-md text-on-surface text-right tabular-nums whitespace-nowrap"><span data-design-text-token="title-md">275</span></td>
+                  <td class="pl-2.5 pr-gutter-lg py-3 text-right whitespace-nowrap">
+                    <div class="inline-flex items-center gap-1 relative">
+                      <button type="button" class="px-2 py-1 rounded text-primary hover:bg-primary-tint font-label text-label-md" data-design-text-token="label-md">View Details</button>
+                      <button type="button" aria-label="More actions for Naveen Reddy" aria-expanded="false" class="row-menu-btn w-7 h-7 rounded text-text-muted hover:bg-surface-muted inline-flex items-center justify-center"><i data-lucide="more-vertical" class="w-4 h-4"></i></button>
+                      <div hidden class="row-menu-dropdown absolute right-0 top-9 z-30 w-52 bg-surface rounded-md border border-outline card-shadow py-1 text-left">
+                        <button type="button" class="w-full px-3 py-1.5 text-left font-body text-body-sm text-on-surface hover:bg-surface-subtle">View Partner Details</button>
+                        <button type="button" class="w-full px-3 py-1.5 text-left font-body text-body-sm text-on-surface hover:bg-surface-subtle">Review Documents</button>
+                        <button type="button" class="w-full px-3 py-1.5 text-left font-body text-body-sm text-on-surface hover:bg-surface-subtle">View Delivery History</button>
+                        <button type="button" class="w-full px-3 py-1.5 text-left font-body text-body-sm text-on-surface hover:bg-surface-subtle">Disable Partner</button>
+                        <button type="button" data-action-label="Suspend Naveen Reddy" class="confirm-action-trigger w-full px-3 py-1.5 text-left font-body text-body-sm text-danger hover:bg-danger-container/60">Suspend Partner</button>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 9: Deepak Sharma (Draft, Active, Offline) -->
+                <tr class="partner-row hover:bg-surface-subtle transition-colors duration-state-change" data-status="draft" data-account="active" data-online="offline" data-city="Chennai" data-vehicle="Electric Scooter" data-date="today">
+                  <td class="pl-gutter-lg pr-2.5 py-3">
+                    <div class="flex items-center gap-2.5">
+                      <div class="w-9 h-9 rounded-full bg-surface-muted text-text-muted font-label text-label-md flex items-center justify-center shrink-0 border border-outline">DS</div>
+                      <div class="flex flex-col">
+                        <span class="font-title text-title-md text-on-surface whitespace-nowrap" data-design-text-token="title-md">Deepak Sharma</span>
+                        <span class="font-label text-label-md text-primary tabular-nums whitespace-nowrap" data-design-text-token="label-md">#DLP-4112</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-2.5 py-3">
+                    <div class="flex flex-col">
+                      <span class="font-body text-body-sm text-on-surface tabular-nums whitespace-nowrap" data-design-text-token="body-sm">+91 98412 55390</span>
+                      <span class="font-label text-label-md text-text-muted whitespace-nowrap" data-design-text-token="label-md">deepak.sharma@speed24.in</span>
+                    </div>
+                  </td>
+                  <td class="px-2.5 py-3">
+                    <div class="flex flex-col">
+                      <span class="font-body text-body-sm text-on-surface whitespace-nowrap" data-design-text-token="body-sm">Chennai</span>
+                      <span class="font-label text-label-md text-text-muted whitespace-nowrap" data-design-text-token="label-md">Tamil Nadu</span>
+                    </div>
+                  </td>
+                  <td class="px-2.5 py-3">
+                    <div class="flex flex-col">
+                      <span class="font-body text-body-sm text-on-surface whitespace-nowrap" data-design-text-token="body-sm">Electric Scooter</span>
+                      <span class="font-label text-label-md text-text-muted tabular-nums whitespace-nowrap" data-design-text-token="label-md">TN-01-XX-5401</span>
+                    </div>
+                  </td>
+                  <td class="px-2.5 py-3 font-body text-body-sm text-on-surface tabular-nums whitespace-nowrap"><span data-design-text-token="body-sm">28 Dec 2026</span></td>
+                  <td class="px-2.5 py-3 whitespace-nowrap">
+                    <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-surface-muted text-text-muted font-label text-label-md whitespace-nowrap"><span data-design-text-token="label-md">Draft</span></span>
+                  </td>
+                  <td class="px-2.5 py-3 whitespace-nowrap">
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-primary-tint text-on-success-container font-label text-label-sm whitespace-nowrap"><span data-design-text-token="label-sm">Active</span></span>
+                  </td>
+                  <td class="px-2.5 py-3 whitespace-nowrap">
+                    <span class="inline-flex items-center gap-1.5 font-label text-label-md text-text-muted"><span class="w-2 h-2 rounded-full bg-outline-strong"></span><span data-design-text-token="label-md">Offline</span></span>
+                  </td>
+                  <td class="px-2.5 py-3 whitespace-nowrap">
+                    <span class="font-body text-body-sm text-text-muted whitespace-nowrap" data-design-text-token="body-sm">No Active Delivery</span>
+                  </td>
+                  <td class="px-2.5 py-3 font-title text-title-md text-on-surface text-right tabular-nums whitespace-nowrap"><span data-design-text-token="title-md">0</span></td>
+                  <td class="pl-2.5 pr-gutter-lg py-3 text-right whitespace-nowrap">
+                    <div class="inline-flex items-center gap-1 relative">
+                      <button type="button" class="px-2 py-1 rounded text-primary hover:bg-primary-tint font-label text-label-md" data-design-text-token="label-md">View Details</button>
+                      <button type="button" aria-label="More actions for Deepak Sharma" aria-expanded="false" class="row-menu-btn w-7 h-7 rounded text-text-muted hover:bg-surface-muted inline-flex items-center justify-center"><i data-lucide="more-vertical" class="w-4 h-4"></i></button>
+                      <div hidden class="row-menu-dropdown absolute right-0 top-9 z-30 w-52 bg-surface rounded-md border border-outline card-shadow py-1 text-left">
+                        <button type="button" class="w-full px-3 py-1.5 text-left font-body text-body-sm text-on-surface hover:bg-surface-subtle">View Partner Details</button>
+                        <button type="button" class="w-full px-3 py-1.5 text-left font-body text-body-sm text-on-surface hover:bg-surface-subtle">Review Documents</button>
+                        <button type="button" class="w-full px-3 py-1.5 text-left font-body text-body-sm text-on-surface hover:bg-surface-subtle">Disable Partner</button>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 10: Rahul Verma (Approved, Disabled, Offline) -->
+                <tr class="partner-row hover:bg-surface-subtle transition-colors duration-state-change" data-status="approved" data-account="disabled" data-online="offline" data-city="Kozhikode" data-vehicle="Two-Wheeler" data-date="month">
+                  <td class="pl-gutter-lg pr-2.5 py-3">
+                    <div class="flex items-center gap-2.5">
+                      <div class="w-9 h-9 rounded-full bg-surface-muted text-text-muted font-label text-label-md flex items-center justify-center shrink-0 border border-outline">RV</div>
+                      <div class="flex flex-col">
+                        <span class="font-title text-title-md text-on-surface whitespace-nowrap" data-design-text-token="title-md">Rahul Verma</span>
+                        <span class="font-label text-label-md text-primary tabular-nums whitespace-nowrap" data-design-text-token="label-md">#DLP-3988</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-2.5 py-3">
+                    <div class="flex flex-col">
+                      <span class="font-body text-body-sm text-on-surface tabular-nums whitespace-nowrap" data-design-text-token="body-sm">+91 98952 44019</span>
+                      <span class="font-label text-label-md text-text-muted whitespace-nowrap" data-design-text-token="label-md">rahul.verma@speed24.in</span>
+                    </div>
+                  </td>
+                  <td class="px-2.5 py-3">
+                    <div class="flex flex-col">
+                      <span class="font-body text-body-sm text-on-surface whitespace-nowrap" data-design-text-token="body-sm">Kozhikode</span>
+                      <span class="font-label text-label-md text-text-muted whitespace-nowrap" data-design-text-token="label-md">Kerala</span>
+                    </div>
+                  </td>
+                  <td class="px-2.5 py-3">
+                    <div class="flex flex-col">
+                      <span class="font-body text-body-sm text-on-surface whitespace-nowrap" data-design-text-token="body-sm">Two-Wheeler</span>
+                      <span class="font-label text-label-md text-text-muted tabular-nums whitespace-nowrap" data-design-text-token="label-md">KL-11-XX-9023</span>
+                    </div>
+                  </td>
+                  <td class="px-2.5 py-3 font-body text-body-sm text-on-surface tabular-nums whitespace-nowrap"><span data-design-text-token="body-sm">18 Jun 2026</span></td>
+                  <td class="px-2.5 py-3 whitespace-nowrap">
+                    <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md whitespace-nowrap"><span data-design-text-token="label-md">Approved</span></span>
+                  </td>
+                  <td class="px-2.5 py-3 whitespace-nowrap">
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-surface-muted text-text-muted font-label text-label-sm whitespace-nowrap"><span data-design-text-token="label-sm">Disabled</span></span>
+                  </td>
+                  <td class="px-2.5 py-3 whitespace-nowrap">
+                    <span class="inline-flex items-center gap-1.5 font-label text-label-md text-text-muted"><span class="w-2 h-2 rounded-full bg-outline-strong"></span><span data-design-text-token="label-md">Offline</span></span>
+                  </td>
+                  <td class="px-2.5 py-3 whitespace-nowrap">
+                    <span class="font-body text-body-sm text-text-muted whitespace-nowrap" data-design-text-token="body-sm">No Active Delivery</span>
+                  </td>
+                  <td class="px-2.5 py-3 font-title text-title-md text-on-surface text-right tabular-nums whitespace-nowrap"><span data-design-text-token="title-md">154</span></td>
+                  <td class="pl-2.5 pr-gutter-lg py-3 text-right whitespace-nowrap">
+                    <div class="inline-flex items-center gap-1 relative">
+                      <button type="button" class="px-2 py-1 rounded text-primary hover:bg-primary-tint font-label text-label-md" data-design-text-token="label-md">View Details</button>
+                      <button type="button" aria-label="More actions for Rahul Verma" aria-expanded="false" class="row-menu-btn w-7 h-7 rounded text-text-muted hover:bg-surface-muted inline-flex items-center justify-center"><i data-lucide="more-vertical" class="w-4 h-4"></i></button>
+                      <div hidden class="row-menu-dropdown absolute right-0 top-9 z-30 w-52 bg-surface rounded-md border border-outline card-shadow py-1 text-left">
+                        <button type="button" class="w-full px-3 py-1.5 text-left font-body text-body-sm text-on-surface hover:bg-surface-subtle">View Partner Details</button>
+                        <button type="button" class="w-full px-3 py-1.5 text-left font-body text-body-sm text-on-surface hover:bg-surface-subtle">Review Documents</button>
+                        <button type="button" class="w-full px-3 py-1.5 text-left font-body text-body-sm text-on-surface hover:bg-surface-subtle">View Delivery History</button>
+                        <button type="button" class="w-full px-3 py-1.5 text-left font-body text-body-sm text-on-surface hover:bg-surface-subtle">Enable Partner</button>
+                        <button type="button" data-action-label="Suspend Rahul Verma" class="confirm-action-trigger w-full px-3 py-1.5 text-left font-body text-body-sm text-danger hover:bg-danger-container/60">Suspend Partner</button>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+
+              </tbody>
+            </table>
+          </div>
+
+          <!-- 11. Empty State (Shown when filters return 0 results) -->
+          <div id="partners-empty-state" hidden class="py-12 px-gutter-lg flex flex-col items-center justify-center text-center gap-3">
+            <!-- Delivery Bike Illustration -->
+            <div class="w-16 h-16 rounded-full bg-primary-tint flex items-center justify-center text-primary">
+              <svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="5.5" cy="17.5" r="3.5"></circle>
+                <circle cx="18.5" cy="17.5" r="3.5"></circle>
+                <path d="M15 6h3l2 5h-4l-2-5z"></path>
+                <path d="M5.5 17.5L9 9h4l2 8.5"></path>
+                <path d="M3 11h5v4H3z"></path>
+              </svg>
+            </div>
+            <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">No partners found</h3>
+            <p class="font-body text-body-sm text-text-muted max-w-sm" data-design-text-token="body-sm">Try adjusting your search or filters.</p>
+            <button id="empty-reset-btn" type="button" class="mt-1 px-gutter-md py-1.5 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Reset Filters</span>
+            </button>
+          </div>
+
+          <!-- 10. Pagination -->
+          <div class="px-gutter-lg py-gutter-md border-t border-outline flex flex-wrap items-center justify-between gap-gutter-md bg-surface-subtle">
+            <div class="flex items-center gap-gutter-md">
+              <p id="partners-pagination-info" class="font-body text-body-sm text-text-muted tabular-nums" data-design-text-token="body-sm">Showing 1–10 of 186 partners</p>
+              <div class="flex items-center gap-2">
+                <label for="rows-per-page" class="font-label text-label-md text-text-muted" data-design-text-token="label-md">Rows per page:</label>
+                <select id="rows-per-page" class="py-1 pl-2.5 pr-7 rounded border border-outline bg-surface text-body-sm text-on-surface focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+                  <option value="10" selected>10</option>
+                  <option value="25">25</option>
+                  <option value="50">50</option>
+                  <option value="100">100</option>
+                </select>
+              </div>
+            </div>
+
+            <nav aria-label="Pagination" class="flex items-center gap-1">
+              <button type="button" disabled class="px-2.5 py-1.5 rounded border border-outline bg-surface text-text-muted opacity-50 cursor-not-allowed font-label text-label-md" data-design-text-token="label-md">Previous</button>
+              <button type="button" aria-current="page" class="w-8 h-8 rounded bg-primary text-on-primary font-label text-label-md tabular-nums" data-design-text-token="label-md">1</button>
+              <button type="button" class="w-8 h-8 rounded border border-outline bg-surface text-on-surface hover:bg-surface-muted font-label text-label-md tabular-nums" data-design-text-token="label-md">2</button>
+              <button type="button" class="w-8 h-8 rounded border border-outline bg-surface text-on-surface hover:bg-surface-muted font-label text-label-md tabular-nums" data-design-text-token="label-md">3</button>
+              <span class="px-1.5 text-text-muted font-label text-label-md">...</span>
+              <button type="button" class="w-8 h-8 rounded border border-outline bg-surface text-on-surface hover:bg-surface-muted font-label text-label-md tabular-nums" data-design-text-token="label-md">19</button>
+              <button type="button" class="px-2.5 py-1.5 rounded border border-outline bg-surface text-on-surface hover:bg-surface-muted font-label text-label-md" data-design-text-token="label-md">Next</button>
+            </nav>
+          </div>
+
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal for Suspension / Rejection -->
+  <div id="confirm-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center bg-on-background/40 p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+    <div class="bg-surface rounded-md border border-outline card-shadow w-full max-w-md p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-full bg-danger-container text-on-danger-container flex items-center justify-center shrink-0">
+          <i data-lucide="alert-triangle" class="w-5 h-5" aria-hidden="true"></i>
+        </div>
+        <div class="flex flex-col gap-1">
+          <h3 id="confirm-modal-title" class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Confirm Action</h3>
+          <p id="confirm-modal-desc" class="font-body text-body-sm text-text-muted" data-design-text-token="body-sm">Are you sure you want to proceed with this action? This will immediately affect the partner&#39;s delivery access.</p>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-gutter-sm pt-2 border-t border-outline">
+        <button id="confirm-cancel-btn" type="button" class="px-gutter-md py-1.5 rounded border border-outline bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md">
+          <span data-design-text-token="label-md">Cancel</span>
+        </button>
+        <button id="confirm-proceed-btn" type="button" class="px-gutter-md py-1.5 rounded bg-danger text-on-primary hover:opacity-90 font-label text-label-md">
+          <span data-design-text-token="label-md">Confirm</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+
+      const tabButtons = document.querySelectorAll('.status-tab-btn');
+      const rows = Array.from(document.querySelectorAll('.partner-row'));
+      const searchInput = document.getElementById('partner-search');
+      const regStatusSelect = document.getElementById('filter-reg-status');
+      const onlineStatusSelect = document.getElementById('filter-online-status');
+      const accountStatusSelect = document.getElementById('filter-account-status');
+      const citySelect = document.getElementById('filter-partner-city');
+      const vehicleSelect = document.getElementById('filter-vehicle-type');
+      const dateSelect = document.getElementById('filter-reg-date');
+      const applyBtn = document.getElementById('apply-partner-filters-btn');
+      const resetBtn = document.getElementById('reset-partner-filters-btn');
+      const emptyResetBtn = document.getElementById('empty-reset-btn');
+      const tableWrap = document.getElementById('partners-table-wrap');
+      const emptyState = document.getElementById('partners-empty-state');
+      const paginationInfo = document.getElementById('partners-pagination-info');
+
+      let activeTab = 'all';
+
+      function applyFilters() {
+        const query = (searchInput.value || '').trim().toLowerCase();
+        const regFilter = regStatusSelect.value;
+        const onlineFilter = onlineStatusSelect.value;
+        const accountFilter = accountStatusSelect.value;
+        const cityFilter = citySelect.value;
+        const vehicleFilter = vehicleSelect.value;
+        const dateFilter = dateSelect.value;
+
+        let visibleCount = 0;
+
+        rows.forEach((row) => {
+          const rowStatus = row.dataset.status;
+          const rowAccount = row.dataset.account;
+          const rowOnline = row.dataset.online;
+          const rowCity = row.dataset.city;
+          const rowVehicle = row.dataset.vehicle;
+          const rowDate = row.dataset.date;
+          const rowText = row.textContent.toLowerCase();
+
+          let matchesTab = true;
+          if (activeTab === 'disabled') {
+            matchesTab = rowAccount === 'disabled';
+          } else if (activeTab !== 'all') {
+            matchesTab = rowStatus === activeTab;
+          }
+
+          const matchesSearch = !query || rowText.includes(query);
+          const matchesReg = regFilter === 'all' || rowStatus === regFilter;
+          const matchesOnline = onlineFilter === 'all' || rowOnline === onlineFilter;
+          const matchesAccount = accountFilter === 'all' || rowAccount === accountFilter;
+          const matchesCity = cityFilter === 'all' || rowCity === cityFilter;
+          const matchesVehicle = vehicleFilter === 'all' || rowVehicle === vehicleFilter;
+          const matchesDate = dateFilter === 'all' || rowDate === dateFilter;
+
+          const isVisible = matchesTab && matchesSearch && matchesReg && matchesOnline && matchesAccount && matchesCity && matchesVehicle && matchesDate;
+          row.hidden = !isVisible;
+          if (isVisible) visibleCount++;
+        });
+
+        if (visibleCount === 0) {
+          tableWrap.hidden = true;
+          emptyState.hidden = false;
+          paginationInfo.textContent = 'Showing 0 of 186 partners';
+        } else {
+          tableWrap.hidden = false;
+          emptyState.hidden = true;
+          paginationInfo.textContent = visibleCount === rows.length
+            ? 'Showing 1–10 of 186 partners'
+            : `Showing 1–${visibleCount} of ${visibleCount} matching partners`;
+        }
+      }
+
+      tabButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeTab = btn.dataset.statusTab;
+          tabButtons.forEach((b) => {
+            const selected = b === btn;
+            b.setAttribute('aria-selected', selected ? 'true' : 'false');
+            b.classList.toggle('border-primary', selected);
+            b.classList.toggle('text-primary', selected);
+            b.classList.toggle('border-transparent', !selected);
+            b.classList.toggle('text-text-muted', !selected);
+          });
+          applyFilters();
+        });
+      });
+
+      function resetAll() {
+        searchInput.value = '';
+        regStatusSelect.value = 'all';
+        onlineStatusSelect.value = 'all';
+        accountStatusSelect.value = 'all';
+        citySelect.value = 'all';
+        vehicleSelect.value = 'all';
+        dateSelect.value = 'all';
+        tabButtons[0].click();
+      }
+
+      applyBtn.addEventListener('click', applyFilters);
+      resetBtn.addEventListener('click', resetAll);
+      emptyResetBtn.addEventListener('click', resetAll);
+      searchInput.addEventListener('input', applyFilters);
+
+      // Row three-dot menus
+      document.addEventListener('click', (e) => {
+        const menuBtn = e.target.closest('.row-menu-btn');
+        document.querySelectorAll('.row-menu-dropdown').forEach((dd) => {
+          if (!menuBtn || dd !== menuBtn.nextElementSibling) {
+            dd.hidden = true;
+          }
+        });
+        document.querySelectorAll('.row-menu-btn').forEach((btn) => {
+          if (btn !== menuBtn) btn.setAttribute('aria-expanded', 'false');
+        });
+        if (menuBtn) {
+          const dropdown = menuBtn.nextElementSibling;
+          const opening = dropdown.hidden;
+          dropdown.hidden = !opening;
+          menuBtn.setAttribute('aria-expanded', opening ? 'true' : 'false');
+        }
+      });
+
+      // Confirmation modal for suspend / reject
+      const modal = document.getElementById('confirm-modal');
+      const modalTitle = document.getElementById('confirm-modal-title');
+      const modalCancel = document.getElementById('confirm-cancel-btn');
+      const modalProceed = document.getElementById('confirm-proceed-btn');
+
+      document.querySelectorAll('.confirm-action-trigger').forEach((trigger) => {
+        trigger.addEventListener('click', () => {
+          modalTitle.textContent = trigger.dataset.actionLabel || 'Confirm Action';
+          modal.hidden = false;
+        });
+      });
+
+      modalCancel.addEventListener('click', () => { modal.hidden = true; });
+      modalProceed.addEventListener('click', () => { modal.hidden = true; });
+    });
+  </script>
+
+
+</body></html>

@@ -43,6 +43,18 @@ export const adminHeaders = {
     title: "Doctors",
     searchAriaLabel: "Global search",
   },
+  deliveryPartners: {
+    breadcrumbParent: "Management",
+    breadcrumbCurrent: "Delivery Partners",
+    title: "Delivery Partners",
+    searchAriaLabel: "Global search",
+  },
+  appointments: {
+    breadcrumbParent: "Management",
+    breadcrumbCurrent: "Appointments",
+    title: "Appointments",
+    searchAriaLabel: "Global search",
+  },
   pharmacies: {
     breadcrumbParent: "Management",
     breadcrumbCurrent: "Pharmacies",
@@ -77,6 +89,26 @@ export const adminHeaders = {
       { label: "Management" },
       { label: "Doctors", href: "/doctors" },
       { label: "Doctor Details" },
+    ],
+  },
+  appointmentDetails: {
+    breadcrumbCurrent: "Appointment Details",
+    title: "Appointment Details",
+    searchAriaLabel: "Global search",
+    breadcrumbs: [
+      { label: "Management" },
+      { label: "Appointments", href: "/appointments" },
+      { label: "Appointment Details" },
+    ],
+  },
+  deliveryPartnerDetails: {
+    breadcrumbCurrent: "Partner Details",
+    title: "Partner Details",
+    searchAriaLabel: "Global search",
+    breadcrumbs: [
+      { label: "Management" },
+      { label: "Delivery Partners", href: "/delivery-partners" },
+      { label: "Partner Details" },
     ],
   },
 } as const satisfies Record<string, AdminHeaderConfig>;
