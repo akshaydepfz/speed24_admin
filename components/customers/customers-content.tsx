@@ -1,9 +1,8 @@
 "use client";
 
-import { customers } from "@/lib/customers-data";
+import type { CustomerRow } from "@/lib/customers/present";
 import {
   Ban,
-  CheckCircle2,
   ChevronLeft,
   ChevronRight,
   Download,
@@ -20,18 +19,50 @@ import {
 import Link from "next/link";
 import { useCallback, useMemo, useState } from "react";
 
-export function CustomersContent() {
+export type CustomersContentProps = {
+  customers: CustomerRow[];
+  stats: {
+    totalRegistered: number;
+    newThisMonth: number;
+    active: number;
+  };
+  pagination: { page: number; limit: number; total: number };
+  search?: string;
+  error?: string;
+};
+
+export function CustomersContent({
+  customers,
+  stats,
+  pagination,
+  search = "",
+  error,
+}: CustomersContentProps) {
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [openMenuId, setOpenMenuId] = useState<string | null>(null);
 
-  const allIds = useMemo(() => customers.map((c) => c.id), []);
-  const allSelected = selected.size > 0 && selected.size === customers.length;
+  const allIds = useMemo(() => customers.map((c) => c.id), [customers]);
+  const allSelected =
+    customers.length > 0 && selected.size > 0 && selected.size === customers.length;
 
   const toggleAll = useCallback(() => {
     setSelected((prev) =>
       prev.size === customers.length ? new Set() : new Set(allIds),
     );
-  }, [allIds]);
+  }, [allIds, customers.length]);
+
+  const rangeStart =
+    pagination.total === 0
+      ? 0
+      : (pagination.page - 1) * pagination.limit + 1;
+  const rangeEnd = Math.min(
+    pagination.page * pagination.limit,
+    pagination.total,
+  );
+  const totalPages = Math.max(
+    1,
+    Math.ceil(pagination.total / pagination.limit),
+  );
 
   const toggleOne = useCallback((id: string) => {
     setSelected((prev) => {
@@ -44,13 +75,21 @@ export function CustomersContent() {
 
   return (
     <>
+      {error ? (
+        <p
+          role="alert"
+          className="rounded border border-danger/30 bg-danger-container px-gutter-md py-3 font-body text-body-sm text-on-danger-container"
+        >
+          {error}
+        </p>
+      ) : null}
+
       <section
         aria-label="Page actions"
         className="flex flex-wrap items-center justify-between gap-gutter-md"
       >
         <p className="font-body text-body-md text-text-muted">
-          Manage registered customers, view account information and monitor
-          customer activity.
+          Registered Speed24 app customers (profile completed after sign-up).
         </p>
         <div className="flex items-center gap-gutter-sm">
           <button
@@ -76,24 +115,20 @@ export function CustomersContent() {
       >
         <StatCard
           label="Total Customers"
-          value="8,420"
+          value={stats.totalRegistered.toLocaleString("en-IN")}
           icon={<Users className="w-5 h-5" />}
           iconClass="bg-primary-tint text-primary"
           footer={
             <>
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md tabular-nums">
-                <TrendingUp className="w-3.5 h-3.5" aria-hidden />
-                +12.5%
-              </span>
               <span className="font-body text-body-sm text-text-muted">
-                this month
+                completed registration
               </span>
             </>
           }
         />
         <StatCard
           label="Active Customers"
-          value="7,856"
+          value={stats.active.toLocaleString("en-IN")}
           icon={<UserCheck className="w-5 h-5" />}
           iconClass="bg-accent-tint text-secondary"
           footer={
@@ -107,31 +142,27 @@ export function CustomersContent() {
         />
         <StatCard
           label="New This Month"
-          value="486"
+          value={stats.newThisMonth.toLocaleString("en-IN")}
           icon={<UserPlus className="w-5 h-5" />}
           iconClass="bg-primary-tint text-primary"
           footer={
             <>
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md tabular-nums">
-                <TrendingUp className="w-3.5 h-3.5" aria-hidden />
-                +8.4%
-              </span>
               <span className="font-body text-body-sm text-text-muted truncate">
-                compared to last month
+                new registrations this month
               </span>
             </>
           }
         />
         <StatCard
-          label="Inactive Customers"
-          value="564"
+          label="On This Page"
+          value={customers.length.toLocaleString("en-IN")}
           icon={<UserX className="w-5 h-5" />}
           iconClass="bg-surface-muted text-text-muted"
           footer={
             <>
               <span className="w-2 h-2 rounded-full bg-outline-strong" />
               <span className="font-body text-body-sm text-text-muted">
-                No recent activity
+                Page {pagination.page} of {totalPages}
               </span>
             </>
           }
@@ -142,7 +173,12 @@ export function CustomersContent() {
         aria-label="Search and Filters"
         className="bg-surface rounded-md border border-outline p-gutter-md card-shadow"
       >
-        <div className="flex flex-wrap items-center gap-gutter-sm">
+        <form
+          method="get"
+          action="/customers"
+          className="flex flex-wrap items-center gap-gutter-sm"
+        >
+          <input type="hidden" name="limit" value={pagination.limit} />
           <div className="relative flex-1 min-w-[260px]">
             <Search
               className="w-4 h-4 text-text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
@@ -150,6 +186,8 @@ export function CustomersContent() {
             />
             <input
               type="search"
+              name="search"
+              defaultValue={search}
               aria-label="Search by customer name, phone number or email"
               placeholder="Search by customer name, phone number or email..."
               className="w-full pl-9 pr-3 py-2 rounded border border-outline bg-surface-subtle text-body-sm text-on-surface placeholder:text-text-secondary focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
@@ -197,18 +235,18 @@ export function CustomersContent() {
             ]}
           />
           <button
-            type="button"
+            type="submit"
             className="px-gutter-md py-2 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md transition-colors duration-state-change whitespace-nowrap"
           >
-            Apply Filters
+            Search
           </button>
-          <button
-            type="button"
+          <Link
+            href="/customers"
             className="px-3 py-2 rounded text-text-muted hover:text-primary hover:bg-surface-subtle font-label text-label-md transition-colors duration-state-change whitespace-nowrap"
           >
-            Reset Filters
-          </button>
-        </div>
+            Reset
+          </Link>
+        </form>
       </section>
 
       <section
@@ -283,6 +321,17 @@ export function CustomersContent() {
               </tr>
             </thead>
             <tbody className="divide-y divide-outline">
+              {customers.length === 0 ? (
+                <tr>
+                  <td
+                    colSpan={10}
+                    className="px-gutter-lg py-12 text-center font-body text-body-md text-text-muted"
+                  >
+                    No registered customers found
+                    {search ? ` for “${search}”.` : " yet."}
+                  </td>
+                </tr>
+              ) : null}
               {customers.map((customer) => (
                 <tr
                   key={customer.id}
@@ -312,7 +361,7 @@ export function CustomersContent() {
                           {customer.name}
                         </Link>
                         <span className="font-label text-label-md text-text-muted tabular-nums">
-                          {customer.id}
+                          {customer.displayId}
                         </span>
                       </div>
                     </div>
@@ -333,7 +382,7 @@ export function CustomersContent() {
                         {customer.city}
                       </span>
                       <span className="font-label text-label-md text-text-muted">
-                        {customer.state}
+                        {customer.region}
                       </span>
                     </div>
                   </td>
@@ -375,23 +424,12 @@ export function CustomersContent() {
                         >
                           View Orders
                         </MenuButton>
-                        {customer.status === "disabled" ? (
-                          <MenuButton
-                            icon={
-                              <CheckCircle2 className="w-3.5 h-3.5 text-success" />
-                            }
-                            className="text-success hover:bg-success-container"
-                          >
-                            Enable Account
-                          </MenuButton>
-                        ) : (
-                          <MenuButton
-                            icon={<Ban className="w-3.5 h-3.5" />}
-                            className="text-danger hover:bg-danger-container"
-                          >
-                            Disable Account
-                          </MenuButton>
-                        )}
+                        <MenuButton
+                          icon={<Ban className="w-3.5 h-3.5" />}
+                          className="text-text-muted opacity-60 cursor-not-allowed"
+                        >
+                          Disable (soon)
+                        </MenuButton>
                       </div>
                     )}
                   </td>
@@ -404,7 +442,9 @@ export function CustomersContent() {
         <div className="px-gutter-lg py-gutter-md border-t border-outline flex flex-wrap items-center justify-between gap-gutter-md bg-surface-subtle">
           <div className="flex items-center gap-gutter-md">
             <p className="font-body text-body-sm text-text-muted tabular-nums">
-              Showing 1–10 of 8,420 customers.
+              {pagination.total === 0
+                ? "No customers to show."
+                : `Showing ${rangeStart}–${rangeEnd} of ${pagination.total.toLocaleString("en-IN")} customers.`}
             </p>
             <div className="flex items-center gap-1.5">
               <label
@@ -427,54 +467,67 @@ export function CustomersContent() {
           </div>
 
           <nav aria-label="Pagination" className="flex items-center gap-1">
-            <button
-              type="button"
-              disabled
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-outline bg-surface text-text-muted hover:text-on-surface font-label text-label-md disabled:opacity-50"
-            >
-              <ChevronLeft className="w-4 h-4" aria-hidden />
-              Previous
-            </button>
-            <button
-              type="button"
-              aria-current="page"
-              className="w-8 h-8 rounded bg-primary text-on-primary font-label text-label-md tabular-nums"
-            >
-              1
-            </button>
-            <button
-              type="button"
-              className="w-8 h-8 rounded border border-outline bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md tabular-nums"
-            >
-              2
-            </button>
-            <button
-              type="button"
-              className="w-8 h-8 rounded border border-outline bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md tabular-nums"
-            >
-              3
-            </button>
-            <span className="px-1.5 font-label text-label-md text-text-muted">
-              ...
+            {pagination.page > 1 ? (
+              <Link
+                href={customersPageHref({
+                  page: pagination.page - 1,
+                  limit: pagination.limit,
+                  search,
+                })}
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-outline bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md"
+              >
+                <ChevronLeft className="w-4 h-4" aria-hidden />
+                Previous
+              </Link>
+            ) : (
+              <span className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-outline bg-surface text-text-muted font-label text-label-md opacity-50">
+                <ChevronLeft className="w-4 h-4" aria-hidden />
+                Previous
+              </span>
+            )}
+            <span className="w-8 h-8 rounded bg-primary text-on-primary font-label text-label-md tabular-nums inline-flex items-center justify-center">
+              {pagination.page}
             </span>
-            <button
-              type="button"
-              className="w-10 h-8 rounded border border-outline bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md tabular-nums"
-            >
-              842
-            </button>
-            <button
-              type="button"
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-outline bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md"
-            >
-              Next
-              <ChevronRight className="w-4 h-4" aria-hidden />
-            </button>
+            {pagination.page < totalPages ? (
+              <Link
+                href={customersPageHref({
+                  page: pagination.page + 1,
+                  limit: pagination.limit,
+                  search,
+                })}
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-outline bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md"
+              >
+                Next
+                <ChevronRight className="w-4 h-4" aria-hidden />
+              </Link>
+            ) : (
+              <span className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-outline bg-surface text-text-muted font-label text-label-md opacity-50">
+                Next
+                <ChevronRight className="w-4 h-4" aria-hidden />
+              </span>
+            )}
           </nav>
         </div>
       </section>
     </>
   );
+}
+
+function customersPageHref({
+  page,
+  limit,
+  search,
+}: {
+  page: number;
+  limit: number;
+  search?: string;
+}) {
+  const q = new URLSearchParams();
+  q.set("page", String(page));
+  q.set("limit", String(limit));
+  if (search?.trim()) q.set("search", search.trim());
+  const qs = q.toString();
+  return qs ? `/customers?${qs}` : "/customers";
 }
 
 function StatCard({
