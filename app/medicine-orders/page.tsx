@@ -2,6 +2,7 @@ import { AdminShell } from "@/components/admin/admin-shell";
 import { adminHeaders } from "@/components/admin/admin-header";
 import { MedicineOrdersPageLoader } from "@/app/medicine-orders/medicine-orders-page-loader";
 import type { Metadata } from "next";
+import { ListPageShimmer } from "@/components/loading";
 import { Suspense } from "react";
 
 export const metadata: Metadata = {
@@ -21,11 +22,7 @@ export default function MedicineOrdersPage({ searchParams }: PageProps) {
   return (
     <AdminShell header={adminHeaders.medicineOrders}>
       <Suspense
-        fallback={
-          <div className="rounded border border-outline bg-surface-subtle px-gutter-lg py-12 text-center font-body text-body-md text-text-muted">
-            Loading medicine orders…
-          </div>
-        }
+        fallback={<ListPageShimmer statCards={5} />}
       >
         <MedicineOrdersPageLoader searchParams={searchParams} />
       </Suspense>

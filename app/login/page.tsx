@@ -1,5 +1,6 @@
 import { AdminLoginContent } from "@/components/auth/admin-login-content";
 import type { Metadata } from "next";
+import { LoginShimmer } from "@/components/loading";
 import { Suspense } from "react";
 
 export const metadata: Metadata = {
@@ -11,8 +12,8 @@ export default function LoginPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-dvh bg-surface flex items-center justify-center font-label text-label-md text-text-muted">
-          Loading sign in…
+        <div className="min-h-dvh bg-surface flex items-center justify-center px-gutter-lg">
+          <LoginShimmer />
         </div>
       }
     >

@@ -2,6 +2,7 @@ import { AdminShell } from "@/components/admin/admin-shell";
 import { adminHeaders } from "@/components/admin/admin-header";
 import { DeliveryPartnerDetailPageLoader } from "@/app/delivery-partners/[id]/delivery-partner-detail-page-loader";
 import type { Metadata } from "next";
+import { DetailPageShimmer } from "@/components/loading";
 import { Suspense } from "react";
 
 export const instant = false;
@@ -20,11 +21,7 @@ export default function DeliveryPartnerDetailPage({ params }: PageProps) {
   return (
     <AdminShell header={adminHeaders.deliveryPartnerDetails}>
       <Suspense
-        fallback={
-          <div className="rounded border border-outline bg-surface-subtle px-gutter-lg py-12 text-center font-body text-body-md text-text-muted">
-            Loading partner details…
-          </div>
-        }
+        fallback={<DetailPageShimmer />}
       >
         <DeliveryPartnerDetailPageLoader params={params} />
       </Suspense>

@@ -2,6 +2,7 @@ import { AdminShell } from "@/components/admin/admin-shell";
 import { adminHeaders } from "@/components/admin/admin-header";
 import { CustomerDetailPageLoader } from "@/app/customers/[id]/customer-detail-page-loader";
 import type { Metadata } from "next";
+import { DetailPageShimmer } from "@/components/loading";
 import { Suspense } from "react";
 
 /** Dynamic customer UUID — allow blocking render (sidebar uses usePathname). */
@@ -20,11 +21,7 @@ export default function CustomerDetailPage({ params }: PageProps) {
   return (
     <AdminShell header={adminHeaders.customerDetails}>
       <Suspense
-        fallback={
-          <div className="rounded border border-outline bg-surface-subtle px-gutter-lg py-12 text-center font-body text-body-md text-text-muted">
-            Loading customer details…
-          </div>
-        }
+        fallback={<DetailPageShimmer />}
       >
         <CustomerDetailPageLoader params={params} />
       </Suspense>
