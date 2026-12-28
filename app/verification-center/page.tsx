@@ -6,7 +6,7 @@ import { ListPageShimmer } from "@/components/loading";
 import { Suspense } from "react";
 
 export const metadata: Metadata = {
-  title: "Verification Center — Speed24 Healthcare Admin",
+  title: "Verification Center — Speed24/7 Healthcare Admin",
 };
 
 type PageProps = {

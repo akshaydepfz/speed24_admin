@@ -50,7 +50,7 @@ export function DashboardContent({ data }: DashboardContentProps) {
             Good morning, Admin!
           </h2>
           <p className="font-body text-body-md text-text-muted mt-0.5">
-            Here&apos;s what&apos;s happening across Speed24 for {period.toLowerCase()}.
+            Here&apos;s what&apos;s happening across Speed24/7 for {period.toLowerCase()}.
           </p>
         </div>
 

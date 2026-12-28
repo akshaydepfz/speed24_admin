@@ -107,7 +107,7 @@ export const orderTimelineEvents = [
   {
     title: "Delivery partner assigned",
     time: "28 Dec 2026 · 10:58 AM",
-    actor: "Actor: Speed24 Auto-Dispatch",
+    actor: "Actor: Speed24/7 Auto-Dispatch",
     icon: "user-check" as const,
   },
   {

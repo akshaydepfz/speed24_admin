@@ -516,7 +516,7 @@ function VcPageIntro() {
       </h2>
       <p className="font-body text-body-md text-text-muted mt-0.5">
         Review applications, verify submitted documents and manage partner
-        approvals across Speed24.
+        approvals across Speed24/7.
       </p>
     </div>
   );
@@ -1916,7 +1916,7 @@ function DocPreviewModal({
               {doc.name}
             </p>
             <p className="font-body text-body-sm text-text-muted">
-              Verified digital document preview for Speed24 partner onboarding
+              Verified digital document preview for Speed24/7 partner onboarding
               compliance.
             </p>
             <div className="grid grid-cols-2 gap-2 pt-2 border-t border-outline text-body-sm">

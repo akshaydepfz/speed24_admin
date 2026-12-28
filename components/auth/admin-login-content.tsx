@@ -71,7 +71,7 @@ export function AdminLoginContent() {
                 Welcome back!
               </h2>
               <p className="font-body text-body-md text-text-muted">
-                Sign in to your Speed24 admin dashboard.
+                Sign in to your Speed24/7 admin dashboard.
               </p>
             </div>
           </div>
@@ -104,7 +104,7 @@ export function AdminLoginContent() {
                 type="button"
                 onClick={() => {
                   setForgotInfo(
-                    "Contact your Speed24 Super Admin or IT security desk to reset admin credentials.",
+                    "Contact your Speed24/7 Super Admin or IT security desk to reset admin credentials.",
                   );
                 }}
                 className="font-label text-label-md text-primary hover:text-primary-hover hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded"
@@ -130,7 +130,7 @@ export function AdminLoginContent() {
             </button>
 
             <p className="font-label text-label-md text-text-muted text-center">
-              Use your Speed24 super admin account (8+ character password).
+              Use your Speed24/7 super admin account (8+ character password).
             </p>
           </form>
 
@@ -142,7 +142,7 @@ export function AdminLoginContent() {
           </div>
 
           <p className="block md:hidden text-center font-label text-label-md text-text-muted">
-            © 2026 Speed24. All rights reserved.
+            © 2026 Speed24/7. All rights reserved.
           </p>
         </div>
       </main>
@@ -227,7 +227,7 @@ function PasswordField({
 function LoginBrandAside() {
   return (
     <aside
-      aria-label="Speed24 brand showcase"
+      aria-label="Speed24/7 brand showcase"
       className="hidden md:flex min-h-dvh bg-primary text-on-primary p-8 lg:p-12 flex-col justify-between gap-8 border-r border-primary-hover"
     >
       <Speed24BrandLockup variant="on-primary" />
@@ -250,7 +250,7 @@ function LoginBrandAside() {
 
       <div className="pt-4 border-t border-secondary/40">
         <p className="font-label text-label-md text-sidebar-text">
-          © 2026 Speed24. All rights reserved.
+          © 2026 Speed24/7. All rights reserved.
         </p>
       </div>
     </aside>

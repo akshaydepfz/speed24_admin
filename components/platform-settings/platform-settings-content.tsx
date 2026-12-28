@@ -236,7 +236,7 @@ export function PlatformSettingsContent() {
             <input
               id="gen-platform-name"
               type="text"
-              defaultValue="Speed24 Healthcare"
+              defaultValue="Speed24/7 Healthcare"
               onChange={markDirty}
               className={inputClass}
             />
@@ -573,7 +573,7 @@ function PsSecIntroContent() {
         Platform Revenue Configuration
       </h3>
       <p className="font-body text-body-sm text-text-muted">
-        Configure charges collected by Speed24 for every successful transaction.
+        Configure charges collected by Speed24/7 for every successful transaction.
       </p>
     </div>
   );
@@ -1386,7 +1386,7 @@ function PsFeaturesSection({ markDirty }: { markDirty: () => void }) {
           Platform Feature Management
         </h3>
         <p className="font-body text-body-sm text-text-muted">
-          Enable or pause customer-facing modules across Speed24 apps.
+          Enable or pause customer-facing modules across Speed24/7 apps.
         </p>
       </div>
       <PsFeatureGrid markDirty={markDirty} />

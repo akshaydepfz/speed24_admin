@@ -89,7 +89,7 @@ export function CustomersContent({
         className="flex flex-wrap items-center justify-between gap-gutter-md"
       >
         <p className="font-body text-body-md text-text-muted">
-          Registered Speed24 app customers (profile completed after sign-up).
+          Registered Speed24/7 app customers (profile completed after sign-up).
         </p>
         <div className="flex items-center gap-gutter-sm">
           <button
@@ -259,7 +259,7 @@ export function CustomersContent({
               All Customers
             </h2>
             <p className="font-body text-body-sm text-text-muted mt-0.5">
-              Complete directory of registered Speed24 customers.
+              Complete directory of registered Speed24/7 customers.
             </p>
           </div>
           {selected.size > 0 && (

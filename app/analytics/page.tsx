@@ -6,7 +6,7 @@ import { AnalyticsShimmer } from "@/components/loading";
 import { Suspense } from "react";
 
 export const metadata: Metadata = {
-  title: "Analytics & Reports — Speed24 Healthcare Admin",
+  title: "Analytics & Reports — Speed24/7 Healthcare Admin",
 };
 
 type PageProps = {

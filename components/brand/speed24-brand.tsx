@@ -3,13 +3,16 @@ import Link from "next/link";
 
 const logoSrc = "/logo.png";
 
+/** User-facing product name (consumer app: Speed24/7). */
+export const BRAND_DISPLAY_NAME = "Speed24/7";
+
 type LogoProps = {
   size?: number;
   className?: string;
   priority?: boolean;
 };
 
-/** Speed24 mark from `public/logo.png`. */
+/** Brand mark from `public/logo.png`. */
 export function Speed24Logo({ size = 36, className = "", priority }: LogoProps) {
   return (
     <Image
@@ -50,7 +53,7 @@ export function Speed24BrandLockup({ variant, linkHome }: BrandLockupProps) {
       <Link
         href="/"
         className="rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-primary"
-        aria-label="Speed24 Admin — Dashboard"
+        aria-label={`${BRAND_DISPLAY_NAME} Admin — Dashboard`}
       >
         {inner}
       </Link>
@@ -68,7 +71,7 @@ function BrandText({ onPrimary }: { onPrimary: boolean }) {
           onPrimary ? "text-on-primary" : "text-primary"
         }`}
       >
-        Speed24
+        {BRAND_DISPLAY_NAME}
       </span>
       <span
         className={`font-label text-label-sm uppercase tracking-widest mt-1 ${

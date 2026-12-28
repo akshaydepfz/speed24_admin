@@ -4,8 +4,8 @@ import { LoginShimmer } from "@/components/loading";
 import { Suspense } from "react";
 
 export const metadata: Metadata = {
-  title: "Sign In — Speed24 Admin Panel",
-  description: "Sign in to the Speed24 healthcare admin dashboard.",
+  title: "Sign In — Speed24/7 Admin Panel",
+  description: "Sign in to the Speed24/7 healthcare admin dashboard.",
 };
 
 export default function LoginPage() {

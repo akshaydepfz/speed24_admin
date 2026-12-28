@@ -61,7 +61,7 @@ export function CustomerDetailContent({
                 {customer.name}
               </h3>
               <p className="font-body text-body-sm text-text-muted">
-                Speed24 consumer app · profile completed
+                Speed24/7 consumer app · profile completed
               </p>
               <p className="font-label text-label-md text-text-muted tabular-nums">
                 Firebase UID: {customer.firebaseUidShort}
@@ -159,7 +159,7 @@ export function CustomerDetailContent({
             Recent medicine orders
           </h3>
           <p className="font-body text-body-sm text-text-muted mt-0.5">
-            Latest orders placed by this customer in the Speed24 app.
+            Latest orders placed by this customer in the Speed24/7 app.
           </p>
         </div>
         <div className="w-full overflow-x-auto">

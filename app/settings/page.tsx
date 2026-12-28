@@ -6,7 +6,7 @@ import { SettingsShimmer } from "@/components/loading";
 import { Suspense } from "react";
 
 export const metadata: Metadata = {
-  title: "Platform Settings — Speed24 Healthcare Admin",
+  title: "Platform Settings — Speed24/7 Healthcare Admin",
 };
 
 export default function SettingsPage() {

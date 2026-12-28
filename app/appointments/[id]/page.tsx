@@ -12,7 +12,7 @@ type PageProps = { params: Promise<{ id: string }> };
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { id } = await params;
   return {
-    title: "Appointment — Speed24 Healthcare Admin",
+    title: "Appointment — Speed24/7 Healthcare Admin",
     description: `Appointment ${id.slice(0, 8)}…`,
   };
 }
