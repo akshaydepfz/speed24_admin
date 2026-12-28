@@ -1,0 +1,72 @@
+export type BreadcrumbSegment = {
+  label: string;
+  href?: string;
+};
+
+export type AdminHeaderConfig = {
+  breadcrumbParent?: string;
+  breadcrumbCurrent: string;
+  title: string;
+  searchAriaLabel?: string;
+  /** When set, renders multi-segment trail instead of parent / current. */
+  breadcrumbs?: BreadcrumbSegment[];
+};
+
+export const adminHeaders = {
+  dashboard: {
+    breadcrumbParent: "Overview",
+    breadcrumbCurrent: "Dashboard",
+    title: "Dashboard",
+    searchAriaLabel: "Search orders, pharmacies, or customers",
+  },
+  analytics: {
+    breadcrumbParent: "Overview",
+    breadcrumbCurrent: "Analytics",
+    title: "Analytics & Reports",
+    searchAriaLabel: "Search reports, pharmacies, or products",
+  },
+  customers: {
+    breadcrumbParent: "Management",
+    breadcrumbCurrent: "Customers",
+    title: "Customers",
+    searchAriaLabel: "Global search",
+  },
+  medicineOrders: {
+    breadcrumbParent: "Management",
+    breadcrumbCurrent: "Medicine Orders",
+    title: "Medicine Orders",
+    searchAriaLabel: "Global search",
+  },
+  doctors: {
+    breadcrumbParent: "Management",
+    breadcrumbCurrent: "Doctors",
+    title: "Doctors",
+    searchAriaLabel: "Global search",
+  },
+  pharmacies: {
+    breadcrumbParent: "Management",
+    breadcrumbCurrent: "Pharmacies",
+    title: "Pharmacies",
+    searchAriaLabel: "Global search",
+  },
+  pharmacyDetails: {
+    breadcrumbCurrent: "Pharmacy Details",
+    title: "Pharmacy Details",
+    searchAriaLabel: "Global search",
+    breadcrumbs: [
+      { label: "Management" },
+      { label: "Pharmacies", href: "/pharmacies" },
+      { label: "Pharmacy Details" },
+    ],
+  },
+  medicineOrderDetails: {
+    breadcrumbCurrent: "Order Details",
+    title: "Order Details",
+    searchAriaLabel: "Global search",
+    breadcrumbs: [
+      { label: "Management" },
+      { label: "Medicine Orders", href: "/medicine-orders" },
+      { label: "Order Details" },
+    ],
+  },
+} as const satisfies Record<string, AdminHeaderConfig>;

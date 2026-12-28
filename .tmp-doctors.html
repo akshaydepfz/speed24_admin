@@ -1,0 +1,1137 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doctors — Speed24 Healthcare Admin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="3b7daa314234c501===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#004D4D',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#003737',
+        'primary-tint': '#E9F3F2',
+        'secondary': '#006B68',
+        'on-secondary': '#FFFFFF',
+        'accent': '#36C9A5',
+        'on-accent': '#002018',
+        'accent-tint': '#E6FAF5',
+        'background': '#F5F8F8',
+        'on-background': '#172B2B',
+        'surface': '#FFFFFF',
+        'on-surface': '#172B2B',
+        'surface-subtle': '#F9FBFB',
+        'surface-muted': '#EFF1F0',
+        'text-secondary': '#718181',
+        'text-muted': '#576060',
+        'outline': '#E1E7E7',
+        'outline-strong': '#CBD5D5',
+        'success': '#15803D',
+        'success-container': '#ECFDF5',
+        'on-success-container': '#065F46',
+        'warning': '#B45309',
+        'warning-container': '#FFFBEB',
+        'on-warning-container': '#92400E',
+        'danger': '#DC2626',
+        'danger-container': '#FEF2F2',
+        'on-danger-container': '#991B1B',
+        'info': '#1D4ED8',
+        'info-container': '#EFF6FF',
+        'on-info-container': '#1E40AF',
+        'confirmed': '#6D28D9',
+        'confirmed-container': '#F5F3FF',
+        'on-confirmed-container': '#5B21B6',
+        'sidebar-text': '#CBE2E2',
+        'sidebar-muted': '#8BB5B5',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '24px',
+        'sidebar': '250px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+    .card-shadow {
+      box-shadow: 0 1px 3px rgba(23, 43, 43, 0.04), 0 1px 2px rgba(23, 43, 43, 0.03);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+
+  <div class="min-h-screen flex bg-background">
+
+    <!-- Left Sidebar (250px fixed width, Dark Teal #004D4D — exact shell parity) -->
+    <aside class="w-sidebar shrink-0 min-h-screen bg-primary text-on-primary flex flex-col justify-between border-r border-primary-hover">
+      <div>
+        <!-- Brand Header -->
+        <div class="px-gutter-lg py-gutter-lg border-b border-secondary/50 flex items-center gap-gutter-sm">
+          <div class="w-9 h-9 rounded bg-secondary flex items-center justify-center text-accent shrink-0">
+            <i data-lucide="heart-pulse" class="w-5 h-5" aria-hidden="true"></i>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-headline-md text-on-primary leading-none tracking-tight" data-design-text-token="headline-md">Speed24</span>
+            <span class="font-label text-label-sm text-sidebar-text uppercase tracking-widest mt-1" data-design-text-token="label-sm">ADMIN PANEL</span>
+          </div>
+        </div>
+
+        <!-- Navigation -->
+        <nav aria-label="Main navigation" class="px-gutter-md py-gutter-lg flex flex-col gap-gutter-lg">
+
+          <!-- OVERVIEW -->
+          <div class="flex flex-col gap-1">
+            <span class="px-gutter-sm pb-1 font-label text-label-sm text-sidebar-text uppercase tracking-wider" data-design-text-token="label-sm">OVERVIEW</span>
+            <a href="../dashboard/Dashboard.html" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-sidebar-text hover:bg-secondary/60 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+              <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg">Dashboard</span>
+            </a>
+            <a href="../analytics/Analytics.html" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-sidebar-text hover:bg-secondary/60 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+              <i data-lucide="bar-chart-3" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg">Analytics</span>
+            </a>
+          </div>
+
+          <!-- MANAGEMENT -->
+          <div class="flex flex-col gap-1">
+            <span class="px-gutter-sm pb-1 font-label text-label-sm text-sidebar-text uppercase tracking-wider" data-design-text-token="label-sm">MANAGEMENT</span>
+            <a href="../customers/Customers.html" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-sidebar-text hover:bg-secondary/60 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+              <i data-lucide="users" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg">Customers</span>
+            </a>
+            <a href="../medicine-orders/MedicineOrders.html" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-sidebar-text hover:bg-secondary/60 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+              <i data-lucide="package" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg">Medicine Orders</span>
+            </a>
+            <a href="../pharmacies/Pharmacies.html" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-sidebar-text hover:bg-secondary/60 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+              <i data-lucide="store" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg">Pharmacies</span>
+            </a>
+            <a href="#doctors" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded bg-secondary text-on-primary font-label text-label-lg transition-colors duration-state-change">
+              <i data-lucide="stethoscope" class="w-4 h-4 text-accent shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg">Doctors</span>
+            </a>
+            <a href="#delivery-partners" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-sidebar-text hover:bg-secondary/60 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+              <i data-lucide="bike" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg">Delivery Partners</span>
+            </a>
+            <a href="#appointments" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-sidebar-text hover:bg-secondary/60 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+              <i data-lucide="calendar-check" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg">Appointments</span>
+            </a>
+          </div>
+
+          <!-- OPERATIONS -->
+          <div class="flex flex-col gap-1">
+            <span class="px-gutter-sm pb-1 font-label text-label-sm text-sidebar-text uppercase tracking-wider" data-design-text-token="label-sm">OPERATIONS</span>
+            <a href="#verification-center" class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-2 rounded text-sidebar-text hover:bg-secondary/60 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <i data-lucide="shield-check" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+                <span data-design-text-token="label-lg">Verification Center</span>
+              </span>
+              <span class="px-1.5 py-0.5 rounded-full bg-accent text-on-accent font-label text-label-sm tabular-nums" data-design-text-token="label-sm">23</span>
+            </a>
+            <a href="#support-tickets" class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-2 rounded text-sidebar-text hover:bg-secondary/60 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <i data-lucide="headset" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+                <span data-design-text-token="label-lg">Support Tickets</span>
+              </span>
+              <span class="px-1.5 py-0.5 rounded-full bg-secondary text-sidebar-text font-label text-label-sm tabular-nums" data-design-text-token="label-sm">12</span>
+            </a>
+          </div>
+
+          <!-- CONFIGURATION -->
+          <div class="flex flex-col gap-1">
+            <span class="px-gutter-sm pb-1 font-label text-label-sm text-sidebar-text uppercase tracking-wider" data-design-text-token="label-sm">CONFIGURATION</span>
+            <a href="#settings" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-sidebar-text hover:bg-secondary/60 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+              <i data-lucide="settings" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg">Settings</span>
+            </a>
+            <a href="#admin-users" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-sidebar-text hover:bg-secondary/60 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+              <i data-lucide="user-cog" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg">Admin Users</span>
+            </a>
+          </div>
+
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer: Admin Profile -->
+      <div class="p-gutter-md border-t border-secondary/50 flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <div class="w-9 h-9 rounded-full bg-secondary border border-accent/40 flex items-center justify-center text-on-primary font-label text-label-md shrink-0">
+            <span data-design-text-token="label-md">SA</span>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-title text-title-md text-on-primary truncate" data-design-text-token="title-md">Super Admin</span>
+            <span class="font-label text-label-md text-sidebar-text truncate" data-design-text-token="label-md">admin@speed24.in</span>
+          </div>
+        </div>
+        <button type="button" aria-label="Log out" class="p-1.5 rounded text-sidebar-text hover:text-on-primary hover:bg-secondary/60 transition-colors duration-state-change shrink-0">
+          <i data-lucide="log-out" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Header (Exact shell parity) -->
+      <header class="bg-surface border-b border-outline px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-lg sticky top-0 z-20">
+        <!-- Left: Breadcrumb & Heading -->
+        <div class="flex flex-col">
+          <div class="flex items-center gap-1.5 font-label text-label-md text-text-muted">
+            <span data-design-text-token="label-md">Management</span>
+            <span aria-hidden="true">/</span>
+            <span class="text-primary font-medium" data-design-text-token="label-md">Doctors</span>
+          </div>
+          <h1 class="font-headline text-headline-md text-on-surface mt-0.5" data-design-text-token="headline-md">Doctors</h1>
+        </div>
+
+        <!-- Right: Search, Date, Notification, Profile -->
+        <div class="flex items-center gap-gutter-md">
+          <div class="relative w-64">
+            <i data-lucide="search" class="w-4 h-4 text-text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"></i>
+            <input type="search" aria-label="Global search" placeholder="Search orders, pharmacies..." class="w-full pl-9 pr-3 py-1.5 rounded border border-outline bg-surface-subtle text-body-sm text-on-surface placeholder:text-text-secondary focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+          </div>
+
+          <div class="hidden xl:flex items-center gap-1.5 px-3 py-1.5 rounded bg-surface-subtle border border-outline text-text-muted font-label text-label-md">
+            <i data-lucide="calendar" class="w-4 h-4 text-primary" aria-hidden="true"></i>
+            <span data-design-text-token="label-md">Mon, 28 Dec 2026</span>
+          </div>
+
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications (4 unread)" class="relative inline-flex items-center justify-center w-9 h-9 rounded bg-surface border border-outline text-text-muted hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+            <i data-lucide="bell" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute -top-1.5 -right-1.5 inline-flex items-center justify-center min-w-5 h-5 px-1 rounded-full bg-danger text-on-primary font-label text-label-sm tabular-nums">
+              <span data-design-text-token="label-sm">4</span>
+            </span>
+          </button>
+
+          <button type="button" class="flex items-center gap-gutter-sm pl-2 pr-2.5 py-1 rounded border border-outline bg-surface hover:bg-surface-subtle transition-colors duration-state-change">
+            <div class="w-7 h-7 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md">
+              <span data-design-text-token="label-md">SA</span>
+            </div>
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Super Admin</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-text-muted" aria-hidden="true"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Doctors Content -->
+      <main class="p-page-margin flex flex-col gap-gutter-lg">
+
+        <!-- 2. Subtitle & Right-side Actions -->
+        <section aria-label="Page actions" class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <p class="font-body text-body-md text-text-muted" data-design-text-token="body-md">Manage registered doctors, verify medical credentials and monitor consultation services.</p>
+
+          <div class="flex items-center gap-gutter-sm">
+            <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Refresh doctors" class="inline-flex items-center justify-center w-9 h-9 rounded bg-surface border border-outline text-text-muted hover:bg-surface-subtle hover:text-primary transition-colors duration-state-change card-shadow">
+              <i data-lucide="refresh-cw" class="w-4 h-4" aria-hidden="true"></i>
+            </button>
+
+            <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors duration-state-change card-shadow whitespace-nowrap">
+              <i data-lucide="download" class="w-4 h-4" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg">Export Doctors</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 3. Doctor Statistics (5 KPI cards in one horizontal row) -->
+        <section aria-label="Doctor Statistics" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-md items-stretch">
+
+          <!-- Card 1: Total Doctors -->
+          <article class="bg-surface rounded-md border border-outline p-gutter-md card-shadow flex flex-col justify-between h-full">
+            <div class="flex items-start justify-between gap-2">
+              <p class="font-label text-label-md text-text-muted" data-design-text-token="label-md">Total Doctors</p>
+              <div class="w-8 h-8 rounded bg-primary-tint text-primary flex items-center justify-center shrink-0">
+                <i data-lucide="stethoscope" class="w-4 h-4" aria-hidden="true"></i>
+              </div>
+            </div>
+            <p class="font-headline text-headline-lg text-on-surface tabular-nums mt-2" data-design-text-token="headline-lg">186</p>
+            <span class="inline-flex items-center gap-1 font-label text-label-md text-success mt-2">
+              <i data-lucide="trending-up" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="label-md">+9 this month</span>
+            </span>
+          </article>
+
+          <!-- Card 2: Approved Doctors -->
+          <article class="bg-surface rounded-md border border-outline p-gutter-md card-shadow flex flex-col justify-between h-full">
+            <div class="flex items-start justify-between gap-2">
+              <p class="font-label text-label-md text-text-muted" data-design-text-token="label-md">Approved Doctors</p>
+              <div class="w-8 h-8 rounded bg-success-container text-success flex items-center justify-center shrink-0">
+                <i data-lucide="badge-check" class="w-4 h-4" aria-hidden="true"></i>
+              </div>
+            </div>
+            <p class="font-headline text-headline-lg text-on-surface tabular-nums mt-2" data-design-text-token="headline-lg">142</p>
+            <span class="inline-flex items-center gap-1.5 font-label text-label-md text-success mt-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-success shrink-0"></span>
+              <span data-design-text-token="label-md">76.3% verified</span>
+            </span>
+          </article>
+
+          <!-- Card 3: Pending Verification -->
+          <article class="bg-surface rounded-md border border-outline p-gutter-md card-shadow flex flex-col justify-between h-full">
+            <div class="flex items-start justify-between gap-2">
+              <p class="font-label text-label-md text-text-muted" data-design-text-token="label-md">Pending Review</p>
+              <div class="w-8 h-8 rounded bg-warning-container text-warning flex items-center justify-center shrink-0">
+                <i data-lucide="clock" class="w-4 h-4" aria-hidden="true"></i>
+              </div>
+            </div>
+            <p class="font-headline text-headline-lg text-on-surface tabular-nums mt-2" data-design-text-token="headline-lg">24</p>
+            <span class="inline-flex items-center gap-1.5 font-label text-label-md text-warning mt-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-warning shrink-0"></span>
+              <span data-design-text-token="label-md">Needs review</span>
+            </span>
+          </article>
+
+          <!-- Card 4: Rejected Applications -->
+          <article class="bg-surface rounded-md border border-outline p-gutter-md card-shadow flex flex-col justify-between h-full">
+            <div class="flex items-start justify-between gap-2">
+              <p class="font-label text-label-md text-text-muted" data-design-text-token="label-md">Rejected</p>
+              <div class="w-8 h-8 rounded bg-danger-container text-danger flex items-center justify-center shrink-0">
+                <i data-lucide="x-circle" class="w-4 h-4" aria-hidden="true"></i>
+              </div>
+            </div>
+            <p class="font-headline text-headline-lg text-on-surface tabular-nums mt-2" data-design-text-token="headline-lg">8</p>
+            <span class="inline-flex items-center gap-1.5 font-label text-label-md text-text-muted mt-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-danger shrink-0"></span>
+              <span data-design-text-token="label-md">4.3% of total</span>
+            </span>
+          </article>
+
+          <!-- Card 5: Currently Active -->
+          <article class="bg-surface rounded-md border border-outline p-gutter-md card-shadow flex flex-col justify-between h-full">
+            <div class="flex items-start justify-between gap-2">
+              <p class="font-label text-label-md text-text-muted" data-design-text-token="label-md">Currently Active</p>
+              <div class="w-8 h-8 rounded bg-accent-tint text-secondary flex items-center justify-center shrink-0">
+                <i data-lucide="activity" class="w-4 h-4" aria-hidden="true"></i>
+              </div>
+            </div>
+            <p class="font-headline text-headline-lg text-on-surface tabular-nums mt-2" data-design-text-token="headline-lg">118</p>
+            <span class="inline-flex items-center gap-1.5 font-label text-label-md text-secondary mt-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-accent shrink-0"></span>
+              <span data-design-text-token="label-md">Accepting consults</span>
+            </span>
+          </article>
+
+        </section>
+
+        <!-- 4. Doctor Status Tabs -->
+        <section aria-label="Doctor status filter tabs" class="bg-surface rounded-md border border-outline p-1.5 card-shadow overflow-x-auto">
+          <div role="tablist" aria-label="Filter doctors by registration status" class="flex items-center gap-1 min-w-max">
+            <button type="button" role="tab" aria-selected="true" data-status-tab="all" class="status-tab-btn inline-flex items-center gap-1.5 px-3 py-2 rounded bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change">
+              <span data-design-text-token="label-md">All Doctors</span>
+              <span class="px-1.5 py-0.5 rounded-full bg-on-primary/20 font-label text-label-sm tabular-nums" data-design-text-token="label-sm">186</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-status-tab="approved" class="status-tab-btn inline-flex items-center gap-1.5 px-3 py-2 rounded text-text-muted hover:bg-surface-subtle hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Approved</span>
+              <span class="px-1.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">142</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-status-tab="pending" class="status-tab-btn inline-flex items-center gap-1.5 px-3 py-2 rounded text-text-muted hover:bg-surface-subtle hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Pending Verification</span>
+              <span class="px-1.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">24</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-status-tab="rejected" class="status-tab-btn inline-flex items-center gap-1.5 px-3 py-2 rounded text-text-muted hover:bg-surface-subtle hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Rejected</span>
+              <span class="px-1.5 py-0.5 rounded-full bg-danger-container text-on-danger-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">8</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-status-tab="draft" class="status-tab-btn inline-flex items-center gap-1.5 px-3 py-2 rounded text-text-muted hover:bg-surface-subtle hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Draft</span>
+              <span class="px-1.5 py-0.5 rounded-full bg-surface-muted text-text-muted font-label text-label-sm tabular-nums" data-design-text-token="label-sm">7</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-status-tab="disabled" class="status-tab-btn inline-flex items-center gap-1.5 px-3 py-2 rounded text-text-muted hover:bg-surface-subtle hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Disabled</span>
+              <span class="px-1.5 py-0.5 rounded-full bg-surface-muted text-text-muted font-label text-label-sm tabular-nums" data-design-text-token="label-sm">5</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 5. Search & Filter Toolbar -->
+        <section aria-label="Search and filter doctors" class="bg-surface rounded-md border border-outline p-gutter-md card-shadow flex flex-col gap-gutter-sm">
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-gutter-sm items-end">
+
+            <!-- Search Input -->
+            <div class="lg:col-span-4 flex flex-col gap-1">
+              <label for="doctor-search" class="font-label text-label-md text-text-muted" data-design-text-token="label-md">Search</label>
+              <div class="relative">
+                <i data-lucide="search" class="w-4 h-4 text-text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"></i>
+                <input id="doctor-search" type="search" placeholder="Search doctor name, phone number, email or registration number..." class="w-full pl-9 pr-3 py-2 rounded border border-outline bg-surface-subtle text-body-sm text-on-surface placeholder:text-text-secondary focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+              </div>
+            </div>
+
+            <!-- Registration Status -->
+            <div class="lg:col-span-2 flex flex-col gap-1">
+              <label for="filter-doc-status" class="font-label text-label-md text-text-muted" data-design-text-token="label-md">Registration Status</label>
+              <select id="filter-doc-status" class="w-full py-2 pl-3 pr-8 rounded border border-outline bg-surface-subtle text-body-sm text-on-surface focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+                <option value="all" selected>All Statuses</option>
+                <option value="approved">Approved</option>
+                <option value="pending">Pending Verification</option>
+                <option value="rejected">Rejected</option>
+                <option value="draft">Draft</option>
+              </select>
+            </div>
+
+            <!-- Medical Specialty -->
+            <div class="lg:col-span-2 flex flex-col gap-1">
+              <label for="filter-specialty" class="font-label text-label-md text-text-muted" data-design-text-token="label-md">Medical Specialty</label>
+              <select id="filter-specialty" class="w-full py-2 pl-3 pr-8 rounded border border-outline bg-surface-subtle text-body-sm text-on-surface focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+                <option value="all" selected>All Specialties</option>
+                <option value="Cardiology">Cardiology</option>
+                <option value="General Medicine">General Medicine</option>
+                <option value="Pediatrics">Pediatrics</option>
+                <option value="Dermatology">Dermatology</option>
+                <option value="Orthopedics">Orthopedics</option>
+              </select>
+            </div>
+
+            <!-- City -->
+            <div class="lg:col-span-2 flex flex-col gap-1">
+              <label for="filter-doc-city" class="font-label text-label-md text-text-muted" data-design-text-token="label-md">City</label>
+              <select id="filter-doc-city" class="w-full py-2 pl-3 pr-8 rounded border border-outline bg-surface-subtle text-body-sm text-on-surface focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+                <option value="all" selected>All Cities</option>
+                <option value="Kochi">Kochi</option>
+                <option value="Bengaluru">Bengaluru</option>
+                <option value="Chennai">Chennai</option>
+                <option value="Kozhikode">Kozhikode</option>
+                <option value="Hyderabad">Hyderabad</option>
+              </select>
+            </div>
+
+            <!-- Consultation Type -->
+            <div class="lg:col-span-2 flex flex-col gap-1">
+              <label for="filter-consult-type" class="font-label text-label-md text-text-muted" data-design-text-token="label-md">Consultation Type</label>
+              <select id="filter-consult-type" class="w-full py-2 pl-3 pr-8 rounded border border-outline bg-surface-subtle text-body-sm text-on-surface focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+                <option value="all" selected>All Types</option>
+                <option value="In-Clinic">In-Clinic</option>
+                <option value="Video">Video</option>
+                <option value="Both">Both</option>
+              </select>
+            </div>
+
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-2 border-t border-outline">
+            <div class="flex flex-wrap items-center gap-gutter-md">
+              <div class="flex items-center gap-2">
+                <label for="filter-availability" class="font-label text-label-md text-text-muted" data-design-text-token="label-md">Availability:</label>
+                <select id="filter-availability" class="py-1.5 pl-3 pr-8 rounded border border-outline bg-surface-subtle text-body-sm text-on-surface focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+                  <option value="all" selected>All</option>
+                  <option value="active">Available</option>
+                  <option value="disabled">Unavailable</option>
+                </select>
+              </div>
+              <div class="flex items-center gap-2">
+                <label for="filter-doc-date" class="font-label text-label-md text-text-muted" data-design-text-token="label-md">Registration Date:</label>
+                <select id="filter-doc-date" class="py-1.5 pl-3 pr-8 rounded border border-outline bg-surface-subtle text-body-sm text-on-surface focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+                  <option value="all" selected>All Time</option>
+                  <option value="today">Today</option>
+                  <option value="week">This Week</option>
+                  <option value="month">This Month</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-gutter-sm">
+              <button id="reset-doc-filters-btn" type="button" class="px-gutter-md py-1.5 rounded border border-outline bg-surface text-text-muted hover:bg-surface-subtle hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Reset</span>
+              </button>
+              <button id="apply-doc-filters-btn" type="button" class="px-gutter-md py-1.5 rounded bg-secondary text-on-secondary hover:bg-primary font-label text-label-md transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Apply Filters</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. Doctors Directory Table -->
+        <section aria-label="All Registered Doctors" class="bg-surface rounded-md border border-outline card-shadow overflow-hidden">
+
+          <div class="px-gutter-lg py-gutter-md border-b border-outline flex flex-wrap items-center justify-between gap-gutter-md">
+            <div>
+              <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">All Registered Doctors</h2>
+              <p class="font-body text-body-sm text-text-muted mt-0.5" data-design-text-token="body-sm">Verified medical practitioners, council registrations and consultation availability.</p>
+            </div>
+          </div>
+
+          <!-- Table Wrapper -->
+          <div id="doctors-table-wrap" class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-surface-subtle border-b border-outline">
+                  <th scope="col" class="pl-gutter-lg pr-2.5 py-3 font-label text-label-md text-text-muted whitespace-nowrap"><span data-design-text-token="label-md">Doctor</span></th>
+                  <th scope="col" class="px-2.5 py-3 font-label text-label-md text-text-muted whitespace-nowrap"><span data-design-text-token="label-md">Specialty</span></th>
+                  <th scope="col" class="px-2.5 py-3 font-label text-label-md text-text-muted whitespace-nowrap"><span data-design-text-token="label-md">Medical Registration</span></th>
+                  <th scope="col" class="px-2.5 py-3 font-label text-label-md text-text-muted whitespace-nowrap"><span data-design-text-token="label-md">Contact</span></th>
+                  <th scope="col" class="px-2.5 py-3 font-label text-label-md text-text-muted whitespace-nowrap"><span data-design-text-token="label-md">Location</span></th>
+                  <th scope="col" class="px-2.5 py-3 font-label text-label-md text-text-muted whitespace-nowrap"><span data-design-text-token="label-md">Fee</span></th>
+                  <th scope="col" class="px-2.5 py-3 font-label text-label-md text-text-muted whitespace-nowrap"><span data-design-text-token="label-md">Consult Type</span></th>
+                  <th scope="col" class="px-2.5 py-3 font-label text-label-md text-text-muted whitespace-nowrap"><span data-design-text-token="label-md">Registration</span></th>
+                  <th scope="col" class="px-2.5 py-3 font-label text-label-md text-text-muted whitespace-nowrap"><span data-design-text-token="label-md">Account</span></th>
+                  <th scope="col" class="pl-2.5 pr-gutter-lg py-3 font-label text-label-md text-text-muted text-right whitespace-nowrap"><span data-design-text-token="label-md">Actions</span></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline">
+
+                <!-- Row 1: Dr. Anjali Menon (Approved, Active) -->
+                <tr class="doctor-row hover:bg-surface-subtle transition-colors duration-state-change" data-status="approved" data-account="active" data-specialty="Cardiology" data-city="Kochi" data-consult="Both">
+                  <td class="pl-gutter-lg pr-2.5 py-3">
+                    <div class="flex items-center gap-2.5">
+                      <div class="w-9 h-9 rounded-full bg-primary-tint text-primary font-label text-label-md flex items-center justify-center shrink-0 border border-outline">AM</div>
+                      <div class="flex flex-col">
+                        <span class="font-title text-title-md text-on-surface whitespace-nowrap" data-design-text-token="title-md">Dr. Anjali Menon</span>
+                        <span class="font-label text-label-md text-primary tabular-nums whitespace-nowrap" data-design-text-token="label-md">#DOC-3018</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-2.5 py-3 font-body text-body-sm text-on-surface whitespace-nowrap"><span data-design-text-token="body-sm">Cardiology</span></td>
+                  <td class="px-2.5 py-3">
+                    <div class="flex flex-col">
+                      <span class="font-body text-body-sm text-on-surface tabular-nums whitespace-nowrap" data-design-text-token="body-sm">TCMC-48210</span>
+                      <span class="font-label text-label-md text-text-muted whitespace-nowrap" data-design-text-token="label-md">Kerala Medical Council</span>
+                    </div>
+                  </td>
+                  <td class="px-2.5 py-3">
+                    <div class="flex flex-col">
+                      <span class="font-body text-body-sm text-on-surface tabular-nums whitespace-nowrap" data-design-text-token="body-sm">+91 98471 20411</span>
+                      <span class="font-label text-label-md text-text-muted whitespace-nowrap" data-design-text-token="label-md">anjali.menon@speed24.in</span>
+                    </div>
+                  </td>
+                  <td class="px-2.5 py-3">
+                    <div class="flex flex-col">
+                      <span class="font-body text-body-sm text-on-surface whitespace-nowrap" data-design-text-token="body-sm">Kochi</span>
+                      <span class="font-label text-label-md text-text-muted whitespace-nowrap" data-design-text-token="label-md">Kerala</span>
+                    </div>
+                  </td>
+                  <td class="px-2.5 py-3 font-title text-title-md text-on-surface tabular-nums whitespace-nowrap"><span data-design-text-token="title-md">₹600</span></td>
+                  <td class="px-2.5 py-3 font-body text-body-sm text-on-surface whitespace-nowrap"><span data-design-text-token="body-sm">Both</span></td>
+                  <td class="px-2.5 py-3 whitespace-nowrap">
+                    <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md whitespace-nowrap"><span data-design-text-token="label-md">Approved</span></span>
+                  </td>
+                  <td class="px-2.5 py-3 whitespace-nowrap">
+                    <span class="inline-flex items-center gap-1.5 font-label text-label-md text-success"><span class="w-2 h-2 rounded-full bg-success"></span><span data-design-text-token="label-md">Active</span></span>
+                  </td>
+                  <td class="pl-2.5 pr-gutter-lg py-3 text-right whitespace-nowrap">
+                    <div class="inline-flex items-center gap-1 relative">
+                      <button type="button" class="px-2 py-1 rounded text-primary hover:bg-primary-tint font-label text-label-md" data-design-text-token="label-md">View Details</button>
+                      <button type="button" aria-label="More actions for Dr. Anjali Menon" aria-expanded="false" class="row-menu-btn w-7 h-7 rounded text-text-muted hover:bg-surface-muted inline-flex items-center justify-center"><i data-lucide="more-vertical" class="w-4 h-4"></i></button>
+                      <div hidden class="row-menu-dropdown absolute right-0 top-9 z-30 w-52 bg-surface rounded-md border border-outline card-shadow py-1 text-left">
+                        <button type="button" class="w-full px-3 py-1.5 text-left font-body text-body-sm text-on-surface hover:bg-surface-subtle">View Doctor Details</button>
+                        <button type="button" class="w-full px-3 py-1.5 text-left font-body text-body-sm text-on-surface hover:bg-surface-subtle">Review Documents</button>
+                        <button type="button" class="w-full px-3 py-1.5 text-left font-body text-body-sm text-on-surface hover:bg-surface-subtle">View Appointments</button>
+                        <button type="button" data-action-label="Disable Dr. Anjali Menon" class="confirm-action-trigger w-full px-3 py-1.5 text-left font-body text-body-sm text-danger hover:bg-danger-container/60">Disable Account</button>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 2: Dr. Rahul Nair (Approved, Active) -->
+                <tr class="doctor-row hover:bg-surface-subtle transition-colors duration-state-change" data-status="approved" data-account="active" data-specialty="General Medicine" data-city="Bengaluru" data-consult="Video">
+                  <td class="pl-gutter-lg pr-2.5 py-3">
+                    <div class="flex items-center gap-2.5">
+                      <div class="w-9 h-9 rounded-full bg-accent-tint text-secondary font-label text-label-md flex items-center justify-center shrink-0 border border-outline">RN</div>
+                      <div class="flex flex-col">
+                        <span class="font-title text-title-md text-on-surface whitespace-nowrap" data-design-text-token="title-md">Dr. Rahul Nair</span>
+                        <span class="font-label text-label-md text-primary tabular-nums whitespace-nowrap" data-design-text-token="label-md">#DOC-3017</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-2.5 py-3 font-body text-body-sm text-on-surface whitespace-nowrap"><span data-design-text-token="body-sm">General Medicine</span></td>
+                  <td class="px-2.5 py-3">
+                    <div class="flex flex-col">
+                      <span class="font-body text-body-sm text-on-surface tabular-nums whitespace-nowrap" data-design-text-token="body-sm">KMC-91042</span>
+                      <span class="font-label text-label-md text-text-muted whitespace-nowrap" data-design-text-token="label-md">Karnataka Medical Council</span>
+                    </div>
+                  </td>
+                  <td class="px-2.5 py-3">
+                    <div class="flex flex-col">
+                      <span class="font-body text-body-sm text-on-surface tabular-nums whitespace-nowrap" data-design-text-token="body-sm">+91 99004 82310</span>
+                      <span class="font-label text-label-md text-text-muted whitespace-nowrap" data-design-text-token="label-md">rahul.nair@speed24.in</span>
+                    </div>
+                  </td>
+                  <td class="px-2.5 py-3">
+                    <div class="flex flex-col">
+                      <span class="font-body text-body-sm text-on-surface whitespace-nowrap" data-design-text-token="body-sm">Bengaluru</span>
+                      <span class="font-label text-label-md text-text-muted whitespace-nowrap" data-design-text-token="label-md">Karnataka</span>
+                    </div>
+                  </td>
+                  <td class="px-2.5 py-3 font-title text-title-md text-on-surface tabular-nums whitespace-nowrap"><span data-design-text-token="title-md">₹400</span></td>
+                  <td class="px-2.5 py-3 font-body text-body-sm text-on-surface whitespace-nowrap"><span data-design-text-token="body-sm">Video</span></td>
+                  <td class="px-2.5 py-3 whitespace-nowrap">
+                    <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md whitespace-nowrap"><span data-design-text-token="label-md">Approved</span></span>
+                  </td>
+                  <td class="px-2.5 py-3 whitespace-nowrap">
+                    <span class="inline-flex items-center gap-1.5 font-label text-label-md text-success"><span class="w-2 h-2 rounded-full bg-success"></span><span data-design-text-token="label-md">Active</span></span>
+                  </td>
+                  <td class="pl-2.5 pr-gutter-lg py-3 text-right whitespace-nowrap">
+                    <div class="inline-flex items-center gap-1 relative">
+                      <button type="button" class="px-2 py-1 rounded text-primary hover:bg-primary-tint font-label text-label-md" data-design-text-token="label-md">View Details</button>
+                      <button type="button" aria-label="More actions for Dr. Rahul Nair" aria-expanded="false" class="row-menu-btn w-7 h-7 rounded text-text-muted hover:bg-surface-muted inline-flex items-center justify-center"><i data-lucide="more-vertical" class="w-4 h-4"></i></button>
+                      <div hidden class="row-menu-dropdown absolute right-0 top-9 z-30 w-52 bg-surface rounded-md border border-outline card-shadow py-1 text-left">
+                        <button type="button" class="w-full px-3 py-1.5 text-left font-body text-body-sm text-on-surface hover:bg-surface-subtle">View Doctor Details</button>
+                        <button type="button" class="w-full px-3 py-1.5 text-left font-body text-body-sm text-on-surface hover:bg-surface-subtle">Review Documents</button>
+                        <button type="button" class="w-full px-3 py-1.5 text-left font-body text-body-sm text-on-surface hover:bg-surface-subtle">View Appointments</button>
+                        <button type="button" data-action-label="Disable Dr. Rahul Nair" class="confirm-action-trigger w-full px-3 py-1.5 text-left font-body text-body-sm text-danger hover:bg-danger-container/60">Disable Account</button>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 3: Dr. Mohammed Faisal (Pending Verification — includes Review Application, Approve, Reject) -->
+                <tr class="doctor-row hover:bg-surface-subtle transition-colors duration-state-change" data-status="pending" data-account="active" data-specialty="Pediatrics" data-city="Kozhikode" data-consult="In-Clinic">
+                  <td class="pl-gutter-lg pr-2.5 py-3">
+                    <div class="flex items-center gap-2.5">
+                      <div class="w-9 h-9 rounded-full bg-warning-container text-on-warning-container font-label text-label-md flex items-center justify-center shrink-0 border border-outline">MF</div>
+                      <div class="flex flex-col">
+                        <span class="font-title text-title-md text-on-surface whitespace-nowrap" data-design-text-token="title-md">Dr. Mohammed Faisal</span>
+                        <span class="font-label text-label-md text-primary tabular-nums whitespace-nowrap" data-design-text-token="label-md">#DOC-3016</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-2.5 py-3 font-body text-body-sm text-on-surface whitespace-nowrap"><span data-design-text-token="body-sm">Pediatrics</span></td>
+                  <td class="px-2.5 py-3">
+                    <div class="flex flex-col">
+                      <span class="font-body text-body-sm text-on-surface tabular-nums whitespace-nowrap" data-design-text-token="body-sm">TCMC-55109</span>
+                      <span class="font-label text-label-md text-text-muted whitespace-nowrap" data-design-text-token="label-md">Kerala Medical Council</span>
+                    </div>
+                  </td>
+                  <td class="px-2.5 py-3">
+                    <div class="flex flex-col">
+                      <span class="font-body text-body-sm text-on-surface tabular-nums whitespace-nowrap" data-design-text-token="body-sm">+91 94473 61902</span>
+                      <span class="font-label text-label-md text-text-muted whitespace-nowrap" data-design-text-token="label-md">faisal.md@gmail.com</span>
+                    </div>
+                  </td>
+                  <td class="px-2.5 py-3">
+                    <div class="flex flex-col">
+                      <span class="font-body text-body-sm text-on-surface whitespace-nowrap" data-design-text-token="body-sm">Kozhikode</span>
+                      <span class="font-label text-label-md text-text-muted whitespace-nowrap" data-design-text-token="label-md">Kerala</span>
+                    </div>
+                  </td>
+                  <td class="px-2.5 py-3 font-title text-title-md text-on-surface tabular-nums whitespace-nowrap"><span data-design-text-token="title-md">₹450</span></td>
+                  <td class="px-2.5 py-3 font-body text-body-sm text-on-surface whitespace-nowrap"><span data-design-text-token="body-sm">In-Clinic</span></td>
+                  <td class="px-2.5 py-3 whitespace-nowrap">
+                    <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-md whitespace-nowrap"><span data-design-text-token="label-md">Pending</span></span>
+                  </td>
+                  <td class="px-2.5 py-3 whitespace-nowrap">
+                    <span class="inline-flex items-center gap-1.5 font-label text-label-md text-success"><span class="w-2 h-2 rounded-full bg-success"></span><span data-design-text-token="label-md">Active</span></span>
+                  </td>
+                  <td class="pl-2.5 pr-gutter-lg py-3 text-right whitespace-nowrap">
+                    <div class="inline-flex items-center gap-1 relative">
+                      <button type="button" class="px-2 py-1 rounded text-primary hover:bg-primary-tint font-label text-label-md" data-design-text-token="label-md">View Details</button>
+                      <button type="button" aria-label="More actions for Dr. Mohammed Faisal" aria-expanded="false" class="row-menu-btn w-7 h-7 rounded text-text-muted hover:bg-surface-muted inline-flex items-center justify-center"><i data-lucide="more-vertical" class="w-4 h-4"></i></button>
+                      <div hidden class="row-menu-dropdown absolute right-0 top-9 z-30 w-52 bg-surface rounded-md border border-outline card-shadow py-1 text-left">
+                        <button type="button" class="w-full px-3 py-1.5 text-left font-label text-label-md text-primary bg-primary-tint/50 hover:bg-primary-tint">Review Application</button>
+                        <button type="button" class="w-full px-3 py-1.5 text-left font-body text-body-sm text-success hover:bg-success-container/60">Approve</button>
+                        <button type="button" data-action-label="Reject Dr. Mohammed Faisal" class="confirm-action-trigger w-full px-3 py-1.5 text-left font-body text-body-sm text-danger hover:bg-danger-container/60">Reject</button>
+                        <div class="my-1 border-t border-outline"></div>
+                        <button type="button" class="w-full px-3 py-1.5 text-left font-body text-body-sm text-on-surface hover:bg-surface-subtle">View Doctor Details</button>
+                        <button type="button" class="w-full px-3 py-1.5 text-left font-body text-body-sm text-on-surface hover:bg-surface-subtle">Review Documents</button>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 4: Dr. Sneha Thomas (Approved, Active) -->
+                <tr class="doctor-row hover:bg-surface-subtle transition-colors duration-state-change" data-status="approved" data-account="active" data-specialty="Dermatology" data-city="Chennai" data-consult="Both">
+                  <td class="pl-gutter-lg pr-2.5 py-3">
+                    <div class="flex items-center gap-2.5">
+                      <div class="w-9 h-9 rounded-full bg-primary-tint text-primary font-label text-label-md flex items-center justify-center shrink-0 border border-outline">ST</div>
+                      <div class="flex flex-col">
+                        <span class="font-title text-title-md text-on-surface whitespace-nowrap" data-design-text-token="title-md">Dr. Sneha Thomas</span>
+                        <span class="font-label text-label-md text-primary tabular-nums whitespace-nowrap" data-design-text-token="label-md">#DOC-3015</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-2.5 py-3 font-body text-body-sm text-on-surface whitespace-nowrap"><span data-design-text-token="body-sm">Dermatology</span></td>
+                  <td class="px-2.5 py-3">
+                    <div class="flex flex-col">
+                      <span class="font-body text-body-sm text-on-surface tabular-nums whitespace-nowrap" data-design-text-token="body-sm">TNMC-33814</span>
+                      <span class="font-label text-label-md text-text-muted whitespace-nowrap" data-design-text-token="label-md">Tamil Nadu Medical Council</span>
+                    </div>
+                  </td>
+                  <td class="px-2.5 py-3">
+                    <div class="flex flex-col">
+                      <span class="font-body text-body-sm text-on-surface tabular-nums whitespace-nowrap" data-design-text-token="body-sm">+91 98409 44120</span>
+                      <span class="font-label text-label-md text-text-muted whitespace-nowrap" data-design-text-token="label-md">sneha.thomas@speed24.in</span>
+                    </div>
+                  </td>
+                  <td class="px-2.5 py-3">
+                    <div class="flex flex-col">
+                      <span class="font-body text-body-sm text-on-surface whitespace-nowrap" data-design-text-token="body-sm">Chennai</span>
+                      <span class="font-label text-label-md text-text-muted whitespace-nowrap" data-design-text-token="label-md">Tamil Nadu</span>
+                    </div>
+                  </td>
+                  <td class="px-2.5 py-3 font-title text-title-md text-on-surface tabular-nums whitespace-nowrap"><span data-design-text-token="title-md">₹550</span></td>
+                  <td class="px-2.5 py-3 font-body text-body-sm text-on-surface whitespace-nowrap"><span data-design-text-token="body-sm">Both</span></td>
+                  <td class="px-2.5 py-3 whitespace-nowrap">
+                    <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md whitespace-nowrap"><span data-design-text-token="label-md">Approved</span></span>
+                  </td>
+                  <td class="px-2.5 py-3 whitespace-nowrap">
+                    <span class="inline-flex items-center gap-1.5 font-label text-label-md text-success"><span class="w-2 h-2 rounded-full bg-success"></span><span data-design-text-token="label-md">Active</span></span>
+                  </td>
+                  <td class="pl-2.5 pr-gutter-lg py-3 text-right whitespace-nowrap">
+                    <div class="inline-flex items-center gap-1 relative">
+                      <button type="button" class="px-2 py-1 rounded text-primary hover:bg-primary-tint font-label text-label-md" data-design-text-token="label-md">View Details</button>
+                      <button type="button" aria-label="More actions for Dr. Sneha Thomas" aria-expanded="false" class="row-menu-btn w-7 h-7 rounded text-text-muted hover:bg-surface-muted inline-flex items-center justify-center"><i data-lucide="more-vertical" class="w-4 h-4"></i></button>
+                      <div hidden class="row-menu-dropdown absolute right-0 top-9 z-30 w-52 bg-surface rounded-md border border-outline card-shadow py-1 text-left">
+                        <button type="button" class="w-full px-3 py-1.5 text-left font-body text-body-sm text-on-surface hover:bg-surface-subtle">View Doctor Details</button>
+                        <button type="button" class="w-full px-3 py-1.5 text-left font-body text-body-sm text-on-surface hover:bg-surface-subtle">Review Documents</button>
+                        <button type="button" class="w-full px-3 py-1.5 text-left font-body text-body-sm text-on-surface hover:bg-surface-subtle">View Appointments</button>
+                        <button type="button" data-action-label="Disable Dr. Sneha Thomas" class="confirm-action-trigger w-full px-3 py-1.5 text-left font-body text-body-sm text-danger hover:bg-danger-container/60">Disable Account</button>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 5: Dr. Arjun Kumar (Pending Verification) -->
+                <tr class="doctor-row hover:bg-surface-subtle transition-colors duration-state-change" data-status="pending" data-account="active" data-specialty="Orthopedics" data-city="Bengaluru" data-consult="In-Clinic">
+                  <td class="pl-gutter-lg pr-2.5 py-3">
+                    <div class="flex items-center gap-2.5">
+                      <div class="w-9 h-9 rounded-full bg-warning-container text-on-warning-container font-label text-label-md flex items-center justify-center shrink-0 border border-outline">AK</div>
+                      <div class="flex flex-col">
+                        <span class="font-title text-title-md text-on-surface whitespace-nowrap" data-design-text-token="title-md">Dr. Arjun Kumar</span>
+                        <span class="font-label text-label-md text-primary tabular-nums whitespace-nowrap" data-design-text-token="label-md">#DOC-3014</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-2.5 py-3 font-body text-body-sm text-on-surface whitespace-nowrap"><span data-design-text-token="body-sm">Orthopedics</span></td>
+                  <td class="px-2.5 py-3">
+                    <div class="flex flex-col">
+                      <span class="font-body text-body-sm text-on-surface tabular-nums whitespace-nowrap" data-design-text-token="body-sm">KMC-77412</span>
+                      <span class="font-label text-label-md text-text-muted whitespace-nowrap" data-design-text-token="label-md">Karnataka Medical Council</span>
+                    </div>
+                  </td>
+                  <td class="px-2.5 py-3">
+                    <div class="flex flex-col">
+                      <span class="font-body text-body-sm text-on-surface tabular-nums whitespace-nowrap" data-design-text-token="body-sm">+91 96118 33049</span>
+                      <span class="font-label text-label-md text-text-muted whitespace-nowrap" data-design-text-token="label-md">dr.arjunkumar@gmail.com</span>
+                    </div>
+                  </td>
+                  <td class="px-2.5 py-3">
+                    <div class="flex flex-col">
+                      <span class="font-body text-body-sm text-on-surface whitespace-nowrap" data-design-text-token="body-sm">Bengaluru</span>
+                      <span class="font-label text-label-md text-text-muted whitespace-nowrap" data-design-text-token="label-md">Karnataka</span>
+                    </div>
+                  </td>
+                  <td class="px-2.5 py-3 font-title text-title-md text-on-surface tabular-nums whitespace-nowrap"><span data-design-text-token="title-md">₹700</span></td>
+                  <td class="px-2.5 py-3 font-body text-body-sm text-on-surface whitespace-nowrap"><span data-design-text-token="body-sm">In-Clinic</span></td>
+                  <td class="px-2.5 py-3 whitespace-nowrap">
+                    <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-md whitespace-nowrap"><span data-design-text-token="label-md">Pending</span></span>
+                  </td>
+                  <td class="px-2.5 py-3 whitespace-nowrap">
+                    <span class="inline-flex items-center gap-1.5 font-label text-label-md text-success"><span class="w-2 h-2 rounded-full bg-success"></span><span data-design-text-token="label-md">Active</span></span>
+                  </td>
+                  <td class="pl-2.5 pr-gutter-lg py-3 text-right whitespace-nowrap">
+                    <div class="inline-flex items-center gap-1 relative">
+                      <button type="button" class="px-2 py-1 rounded text-primary hover:bg-primary-tint font-label text-label-md" data-design-text-token="label-md">View Details</button>
+                      <button type="button" aria-label="More actions for Dr. Arjun Kumar" aria-expanded="false" class="row-menu-btn w-7 h-7 rounded text-text-muted hover:bg-surface-muted inline-flex items-center justify-center"><i data-lucide="more-vertical" class="w-4 h-4"></i></button>
+                      <div hidden class="row-menu-dropdown absolute right-0 top-9 z-30 w-52 bg-surface rounded-md border border-outline card-shadow py-1 text-left">
+                        <button type="button" class="w-full px-3 py-1.5 text-left font-label text-label-md text-primary bg-primary-tint/50 hover:bg-primary-tint">Review Application</button>
+                        <button type="button" class="w-full px-3 py-1.5 text-left font-body text-body-sm text-success hover:bg-success-container/60">Approve</button>
+                        <button type="button" data-action-label="Reject Dr. Arjun Kumar" class="confirm-action-trigger w-full px-3 py-1.5 text-left font-body text-body-sm text-danger hover:bg-danger-container/60">Reject</button>
+                        <div class="my-1 border-t border-outline"></div>
+                        <button type="button" class="w-full px-3 py-1.5 text-left font-body text-body-sm text-on-surface hover:bg-surface-subtle">View Doctor Details</button>
+                        <button type="button" class="w-full px-3 py-1.5 text-left font-body text-body-sm text-on-surface hover:bg-surface-subtle">Review Documents</button>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 6: Dr. Vivek Sharma (Rejected, Disabled) -->
+                <tr class="doctor-row hover:bg-surface-subtle transition-colors duration-state-change" data-status="rejected" data-account="disabled" data-specialty="General Medicine" data-city="Hyderabad" data-consult="Video">
+                  <td class="pl-gutter-lg pr-2.5 py-3">
+                    <div class="flex items-center gap-2.5">
+                      <div class="w-9 h-9 rounded-full bg-danger-container text-on-danger-container font-label text-label-md flex items-center justify-center shrink-0 border border-outline">VS</div>
+                      <div class="flex flex-col">
+                        <span class="font-title text-title-md text-on-surface whitespace-nowrap" data-design-text-token="title-md">Dr. Vivek Sharma</span>
+                        <span class="font-label text-label-md text-primary tabular-nums whitespace-nowrap" data-design-text-token="label-md">#DOC-3013</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-2.5 py-3 font-body text-body-sm text-on-surface whitespace-nowrap"><span data-design-text-token="body-sm">General Medicine</span></td>
+                  <td class="px-2.5 py-3">
+                    <div class="flex flex-col">
+                      <span class="font-body text-body-sm text-on-surface tabular-nums whitespace-nowrap" data-design-text-token="body-sm">TSMC-20491</span>
+                      <span class="font-label text-label-md text-text-muted whitespace-nowrap" data-design-text-token="label-md">Telangana Medical Council</span>
+                    </div>
+                  </td>
+                  <td class="px-2.5 py-3">
+                    <div class="flex flex-col">
+                      <span class="font-body text-body-sm text-on-surface tabular-nums whitespace-nowrap" data-design-text-token="body-sm">+91 98491 77201</span>
+                      <span class="font-label text-label-md text-text-muted whitespace-nowrap" data-design-text-token="label-md">vivek.sharma@gmail.com</span>
+                    </div>
+                  </td>
+                  <td class="px-2.5 py-3">
+                    <div class="flex flex-col">
+                      <span class="font-body text-body-sm text-on-surface whitespace-nowrap" data-design-text-token="body-sm">Hyderabad</span>
+                      <span class="font-label text-label-md text-text-muted whitespace-nowrap" data-design-text-token="label-md">Telangana</span>
+                    </div>
+                  </td>
+                  <td class="px-2.5 py-3 font-title text-title-md text-on-surface tabular-nums whitespace-nowrap"><span data-design-text-token="title-md">₹500</span></td>
+                  <td class="px-2.5 py-3 font-body text-body-sm text-on-surface whitespace-nowrap"><span data-design-text-token="body-sm">Video</span></td>
+                  <td class="px-2.5 py-3 whitespace-nowrap">
+                    <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-danger-container text-on-danger-container font-label text-label-md whitespace-nowrap"><span data-design-text-token="label-md">Rejected</span></span>
+                  </td>
+                  <td class="px-2.5 py-3 whitespace-nowrap">
+                    <span class="inline-flex items-center gap-1.5 font-label text-label-md text-text-muted"><span class="w-2 h-2 rounded-full bg-outline-strong"></span><span data-design-text-token="label-md">Disabled</span></span>
+                  </td>
+                  <td class="pl-2.5 pr-gutter-lg py-3 text-right whitespace-nowrap">
+                    <div class="inline-flex items-center gap-1 relative">
+                      <button type="button" class="px-2 py-1 rounded text-primary hover:bg-primary-tint font-label text-label-md" data-design-text-token="label-md">View Details</button>
+                      <button type="button" aria-label="More actions for Dr. Vivek Sharma" aria-expanded="false" class="row-menu-btn w-7 h-7 rounded text-text-muted hover:bg-surface-muted inline-flex items-center justify-center"><i data-lucide="more-vertical" class="w-4 h-4"></i></button>
+                      <div hidden class="row-menu-dropdown absolute right-0 top-9 z-30 w-52 bg-surface rounded-md border border-outline card-shadow py-1 text-left">
+                        <button type="button" class="w-full px-3 py-1.5 text-left font-body text-body-sm text-on-surface hover:bg-surface-subtle">View Doctor Details</button>
+                        <button type="button" class="w-full px-3 py-1.5 text-left font-body text-body-sm text-on-surface hover:bg-surface-subtle">Review Documents</button>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 7: Dr. Meera Subramanian (Approved, Disabled) -->
+                <tr class="doctor-row hover:bg-surface-subtle transition-colors duration-state-change" data-status="disabled" data-account="disabled" data-specialty="Dermatology" data-city="Chennai" data-consult="In-Clinic">
+                  <td class="pl-gutter-lg pr-2.5 py-3">
+                    <div class="flex items-center gap-2.5">
+                      <div class="w-9 h-9 rounded-full bg-surface-muted text-text-muted font-label text-label-md flex items-center justify-center shrink-0 border border-outline">MS</div>
+                      <div class="flex flex-col">
+                        <span class="font-title text-title-md text-on-surface whitespace-nowrap" data-design-text-token="title-md">Dr. Meera Subramanian</span>
+                        <span class="font-label text-label-md text-primary tabular-nums whitespace-nowrap" data-design-text-token="label-md">#DOC-3012</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-2.5 py-3 font-body text-body-sm text-on-surface whitespace-nowrap"><span data-design-text-token="body-sm">Dermatology</span></td>
+                  <td class="px-2.5 py-3">
+                    <div class="flex flex-col">
+                      <span class="font-body text-body-sm text-on-surface tabular-nums whitespace-nowrap" data-design-text-token="body-sm">TNMC-41902</span>
+                      <span class="font-label text-label-md text-text-muted whitespace-nowrap" data-design-text-token="label-md">Tamil Nadu Medical Council</span>
+                    </div>
+                  </td>
+                  <td class="px-2.5 py-3">
+                    <div class="flex flex-col">
+                      <span class="font-body text-body-sm text-on-surface tabular-nums whitespace-nowrap" data-design-text-token="body-sm">+91 98412 90821</span>
+                      <span class="font-label text-label-md text-text-muted whitespace-nowrap" data-design-text-token="label-md">meera.sub@speed24.in</span>
+                    </div>
+                  </td>
+                  <td class="px-2.5 py-3">
+                    <div class="flex flex-col">
+                      <span class="font-body text-body-sm text-on-surface whitespace-nowrap" data-design-text-token="body-sm">Chennai</span>
+                      <span class="font-label text-label-md text-text-muted whitespace-nowrap" data-design-text-token="label-md">Tamil Nadu</span>
+                    </div>
+                  </td>
+                  <td class="px-2.5 py-3 font-title text-title-md text-on-surface tabular-nums whitespace-nowrap"><span data-design-text-token="title-md">₹450</span></td>
+                  <td class="px-2.5 py-3 font-body text-body-sm text-on-surface whitespace-nowrap"><span data-design-text-token="body-sm">In-Clinic</span></td>
+                  <td class="px-2.5 py-3 whitespace-nowrap">
+                    <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md whitespace-nowrap"><span data-design-text-token="label-md">Approved</span></span>
+                  </td>
+                  <td class="px-2.5 py-3 whitespace-nowrap">
+                    <span class="inline-flex items-center gap-1.5 font-label text-label-md text-danger"><span class="w-2 h-2 rounded-full bg-danger"></span><span data-design-text-token="label-md">Disabled</span></span>
+                  </td>
+                  <td class="pl-2.5 pr-gutter-lg py-3 text-right whitespace-nowrap">
+                    <div class="inline-flex items-center gap-1 relative">
+                      <button type="button" class="px-2 py-1 rounded text-primary hover:bg-primary-tint font-label text-label-md" data-design-text-token="label-md">View Details</button>
+                      <button type="button" aria-label="More actions for Dr. Meera Subramanian" aria-expanded="false" class="row-menu-btn w-7 h-7 rounded text-text-muted hover:bg-surface-muted inline-flex items-center justify-center"><i data-lucide="more-vertical" class="w-4 h-4"></i></button>
+                      <div hidden class="row-menu-dropdown absolute right-0 top-9 z-30 w-52 bg-surface rounded-md border border-outline card-shadow py-1 text-left">
+                        <button type="button" class="w-full px-3 py-1.5 text-left font-body text-body-sm text-on-surface hover:bg-surface-subtle">View Doctor Details</button>
+                        <button type="button" class="w-full px-3 py-1.5 text-left font-body text-body-sm text-on-surface hover:bg-surface-subtle">Review Documents</button>
+                        <button type="button" class="w-full px-3 py-1.5 text-left font-body text-body-sm text-on-surface hover:bg-surface-subtle">View Appointments</button>
+                        <button type="button" class="w-full px-3 py-1.5 text-left font-body text-body-sm text-success hover:bg-success-container/60">Enable Account</button>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 8: Dr. Karthik Pillai (Draft) -->
+                <tr class="doctor-row hover:bg-surface-subtle transition-colors duration-state-change" data-status="draft" data-account="disabled" data-specialty="General Medicine" data-city="Kochi" data-consult="Video">
+                  <td class="pl-gutter-lg pr-2.5 py-3">
+                    <div class="flex items-center gap-2.5">
+                      <div class="w-9 h-9 rounded-full bg-surface-muted text-text-muted font-label text-label-md flex items-center justify-center shrink-0 border border-outline">KP</div>
+                      <div class="flex flex-col">
+                        <span class="font-title text-title-md text-on-surface whitespace-nowrap" data-design-text-token="title-md">Dr. Karthik Pillai</span>
+                        <span class="font-label text-label-md text-primary tabular-nums whitespace-nowrap" data-design-text-token="label-md">#DOC-3011</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-2.5 py-3 font-body text-body-sm text-on-surface whitespace-nowrap"><span data-design-text-token="body-sm">General Medicine</span></td>
+                  <td class="px-2.5 py-3">
+                    <div class="flex flex-col">
+                      <span class="font-body text-body-sm text-on-surface tabular-nums whitespace-nowrap" data-design-text-token="body-sm">TCMC-88310</span>
+                      <span class="font-label text-label-md text-text-muted whitespace-nowrap" data-design-text-token="label-md">Kerala Medical Council</span>
+                    </div>
+                  </td>
+                  <td class="px-2.5 py-3">
+                    <div class="flex flex-col">
+                      <span class="font-body text-body-sm text-on-surface tabular-nums whitespace-nowrap" data-design-text-token="body-sm">+91 94958 21004</span>
+                      <span class="font-label text-label-md text-text-muted whitespace-nowrap" data-design-text-token="label-md">karthik.pillai@gmail.com</span>
+                    </div>
+                  </td>
+                  <td class="px-2.5 py-3">
+                    <div class="flex flex-col">
+                      <span class="font-body text-body-sm text-on-surface whitespace-nowrap" data-design-text-token="body-sm">Kochi</span>
+                      <span class="font-label text-label-md text-text-muted whitespace-nowrap" data-design-text-token="label-md">Kerala</span>
+                    </div>
+                  </td>
+                  <td class="px-2.5 py-3 font-title text-title-md text-on-surface tabular-nums whitespace-nowrap"><span data-design-text-token="title-md">₹500</span></td>
+                  <td class="px-2.5 py-3 font-body text-body-sm text-on-surface whitespace-nowrap"><span data-design-text-token="body-sm">Video</span></td>
+                  <td class="px-2.5 py-3 whitespace-nowrap">
+                    <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-surface-muted text-text-muted font-label text-label-md whitespace-nowrap"><span data-design-text-token="label-md">Draft</span></span>
+                  </td>
+                  <td class="px-2.5 py-3 whitespace-nowrap">
+                    <span class="inline-flex items-center gap-1.5 font-label text-label-md text-text-muted"><span class="w-2 h-2 rounded-full bg-outline-strong"></span><span data-design-text-token="label-md">Disabled</span></span>
+                  </td>
+                  <td class="pl-2.5 pr-gutter-lg py-3 text-right whitespace-nowrap">
+                    <div class="inline-flex items-center gap-1 relative">
+                      <button type="button" class="px-2 py-1 rounded text-primary hover:bg-primary-tint font-label text-label-md" data-design-text-token="label-md">View Details</button>
+                      <button type="button" aria-label="More actions for Dr. Karthik Pillai" aria-expanded="false" class="row-menu-btn w-7 h-7 rounded text-text-muted hover:bg-surface-muted inline-flex items-center justify-center"><i data-lucide="more-vertical" class="w-4 h-4"></i></button>
+                      <div hidden class="row-menu-dropdown absolute right-0 bottom-9 z-30 w-52 bg-surface rounded-md border border-outline card-shadow py-1 text-left">
+                        <button type="button" class="w-full px-3 py-1.5 text-left font-body text-body-sm text-on-surface hover:bg-surface-subtle">View Doctor Details</button>
+                        <button type="button" class="w-full px-3 py-1.5 text-left font-body text-body-sm text-on-surface hover:bg-surface-subtle">Review Documents</button>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+
+              </tbody>
+            </table>
+          </div>
+
+          <!-- 9. Empty State -->
+          <div id="doctors-empty-state" hidden class="p-gutter-2xl flex flex-col items-center justify-center text-center">
+            <div class="w-14 h-14 rounded-full bg-primary-tint text-primary flex items-center justify-center mb-3">
+              <i data-lucide="stethoscope" class="w-7 h-7" aria-hidden="true"></i>
+            </div>
+            <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">No doctors found.</h3>
+            <p class="font-body text-body-sm text-text-muted mt-1" data-design-text-token="body-sm">Try changing your search or filters.</p>
+            <button id="empty-reset-btn" type="button" class="mt-4 px-gutter-md py-2 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Reset Filters</span>
+            </button>
+          </div>
+
+          <!-- 8. Pagination -->
+          <div class="px-gutter-lg py-gutter-md border-t border-outline flex flex-wrap items-center justify-between gap-gutter-md bg-surface-subtle">
+            <div class="flex items-center gap-gutter-md">
+              <p class="font-body text-body-sm text-text-muted tabular-nums" data-design-text-token="body-sm">Showing 1–10 of 186 doctors.</p>
+              <div class="flex items-center gap-1.5">
+                <label for="doctors-rows-per-page" class="font-label text-label-md text-text-muted" data-design-text-token="label-md">Rows:</label>
+                <select id="doctors-rows-per-page" class="py-1 pl-2 pr-7 rounded border border-outline bg-surface text-label-md text-on-surface focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+                  <option value="10" selected>10</option>
+                  <option value="25">25</option>
+                  <option value="50">50</option>
+                  <option value="100">100</option>
+                </select>
+              </div>
+            </div>
+
+            <nav aria-label="Pagination" class="flex items-center gap-1">
+              <button type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-outline bg-surface text-text-muted font-label text-label-md disabled:opacity-50" disabled>
+                <i data-lucide="chevron-left" class="w-4 h-4" aria-hidden="true"></i>
+                <span data-design-text-token="label-md">Previous</span>
+              </button>
+              <button type="button" aria-current="page" class="w-8 h-8 rounded bg-primary text-on-primary font-label text-label-md tabular-nums">1</button>
+              <button type="button" class="w-8 h-8 rounded border border-outline bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md tabular-nums">2</button>
+              <button type="button" class="w-8 h-8 rounded border border-outline bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md tabular-nums">3</button>
+              <span class="px-1.5 font-label text-label-md text-text-muted">...</span>
+              <button type="button" class="w-8 h-8 rounded border border-outline bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md tabular-nums">19</button>
+              <button type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-outline bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md">
+                <span data-design-text-token="label-md">Next</span>
+                <i data-lucide="chevron-right" class="w-4 h-4" aria-hidden="true"></i>
+              </button>
+            </nav>
+          </div>
+
+        </section>
+
+      </main>
+    </div>
+
+  </div>
+
+  <!-- Confirmation Modal (Reject / Disable Account) -->
+  <div id="confirm-doctor-action-modal" hidden role="dialog" aria-modal="true" aria-labelledby="doc-modal-title" class="fixed inset-0 z-50 bg-on-surface/40 flex items-center justify-center p-gutter-md">
+    <div class="bg-surface rounded-md border border-outline card-shadow max-w-md w-full p-gutter-lg">
+      <div class="flex items-start gap-gutter-sm">
+        <div class="w-10 h-10 rounded-full bg-danger-container text-danger flex items-center justify-center shrink-0">
+          <i data-lucide="alert-triangle" class="w-5 h-5" aria-hidden="true"></i>
+        </div>
+        <div>
+          <h3 id="doc-modal-title" class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Confirm action?</h3>
+          <p class="font-body text-body-sm text-text-muted mt-1" data-design-text-token="body-sm">This will update the doctor&#39;s registration or account access immediately and send an automated notification.</p>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-gutter-sm mt-gutter-lg">
+        <button id="doc-modal-close" type="button" class="px-gutter-md py-2 rounded border border-outline bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md">
+          <span data-design-text-token="label-md">Cancel</span>
+        </button>
+        <button id="doc-modal-confirm" type="button" class="px-gutter-md py-2 rounded bg-danger text-on-primary hover:opacity-90 font-label text-label-md">
+          <span data-design-text-token="label-md">Confirm</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+
+      var tabBtns = document.querySelectorAll('.status-tab-btn');
+      var doctorRows = document.querySelectorAll('.doctor-row');
+      var tableWrap = document.getElementById('doctors-table-wrap');
+      var emptyState = document.getElementById('doctors-empty-state');
+
+      function updateEmptyState() {
+        var visibleCount = 0;
+        doctorRows.forEach(function (r) { if (!r.hidden) visibleCount++; });
+        tableWrap.hidden = visibleCount === 0;
+        emptyState.hidden = visibleCount !== 0;
+      }
+
+      tabBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          tabBtns.forEach(function (b) {
+            b.setAttribute('aria-selected', 'false');
+            b.classList.remove('bg-primary', 'text-on-primary');
+            b.classList.add('text-text-muted');
+          });
+          btn.setAttribute('aria-selected', 'true');
+          btn.classList.add('bg-primary', 'text-on-primary');
+          btn.classList.remove('text-text-muted');
+
+          var targetStatus = btn.getAttribute('data-status-tab');
+          doctorRows.forEach(function (row) {
+            row.hidden = !(targetStatus === 'all' || row.getAttribute('data-status') === targetStatus);
+          });
+          updateEmptyState();
+        });
+      });
+
+      // Row Menus
+      document.querySelectorAll('.row-menu-btn').forEach(function (btn) {
+        btn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var dropdown = btn.nextElementSibling;
+          var isHidden = dropdown.hidden;
+          document.querySelectorAll('.row-menu-dropdown').forEach(function (d) { d.hidden = true; });
+          document.querySelectorAll('.row-menu-btn').forEach(function (b) { b.setAttribute('aria-expanded', 'false'); });
+          if (isHidden) {
+            dropdown.hidden = false;
+            btn.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+
+      document.addEventListener('click', function () {
+        document.querySelectorAll('.row-menu-dropdown').forEach(function (d) { d.hidden = true; });
+        document.querySelectorAll('.row-menu-btn').forEach(function (b) { b.setAttribute('aria-expanded', 'false'); });
+      });
+
+      // Confirmation Modal
+      var modal = document.getElementById('confirm-doctor-action-modal');
+      var modalTitle = document.getElementById('doc-modal-title');
+      document.querySelectorAll('.confirm-action-trigger').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          modalTitle.textContent = btn.getAttribute('data-action-label') + '?';
+          modal.hidden = false;
+        });
+      });
+      document.getElementById('doc-modal-close').addEventListener('click', function () { modal.hidden = true; });
+      document.getElementById('doc-modal-confirm').addEventListener('click', function () { modal.hidden = true; });
+
+      // Toolbar Filters
+      var searchInput = document.getElementById('doctor-search');
+      var statusSelect = document.getElementById('filter-doc-status');
+      var specialtySelect = document.getElementById('filter-specialty');
+      var citySelect = document.getElementById('filter-doc-city');
+      var consultSelect = document.getElementById('filter-consult-type');
+      var availSelect = document.getElementById('filter-availability');
+
+      function resetAll() {
+        searchInput.value = '';
+        statusSelect.value = 'all';
+        specialtySelect.value = 'all';
+        citySelect.value = 'all';
+        consultSelect.value = 'all';
+        availSelect.value = 'all';
+        document.getElementById('filter-doc-date').value = 'all';
+        doctorRows.forEach(function (row) { row.hidden = false; });
+        updateEmptyState();
+      }
+
+      document.getElementById('apply-doc-filters-btn').addEventListener('click', function () {
+        var q = (searchInput.value || '').toLowerCase().trim();
+        var sVal = statusSelect.value;
+        var spVal = specialtySelect.value;
+        var cVal = citySelect.value;
+        var ctVal = consultSelect.value;
+        var avVal = availSelect.value;
+
+        doctorRows.forEach(function (row) {
+          var text = row.textContent.toLowerCase();
+          var ok = (!q || text.indexOf(q) !== -1)
+            && (sVal === 'all' || row.getAttribute('data-status') === sVal)
+            && (spVal === 'all' || row.getAttribute('data-specialty') === spVal)
+            && (cVal === 'all' || row.getAttribute('data-city') === cVal)
+            && (ctVal === 'all' || row.getAttribute('data-consult') === ctVal)
+            && (avVal === 'all' || row.getAttribute('data-account') === avVal);
+          row.hidden = !ok;
+        });
+        updateEmptyState();
+      });
+
+      document.getElementById('reset-doc-filters-btn').addEventListener('click', resetAll);
+      document.getElementById('empty-reset-btn').addEventListener('click', resetAll);
+    });
+  </script>
+
+
+</body></html>

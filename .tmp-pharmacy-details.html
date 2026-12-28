@@ -1,0 +1,1130 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CityCare Pharmacy — Pharmacy Details — Speed24 Healthcare Admin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="3b7daa314234c501===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#004D4D',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#003737',
+        'primary-tint': '#E9F3F2',
+        'secondary': '#006B68',
+        'on-secondary': '#FFFFFF',
+        'accent': '#36C9A5',
+        'on-accent': '#002018',
+        'accent-tint': '#E6FAF5',
+        'background': '#F5F8F8',
+        'on-background': '#172B2B',
+        'surface': '#FFFFFF',
+        'on-surface': '#172B2B',
+        'surface-subtle': '#F9FBFB',
+        'surface-muted': '#EFF1F0',
+        'text-secondary': '#718181',
+        'text-muted': '#576060',
+        'outline': '#E1E7E7',
+        'outline-strong': '#CBD5D5',
+        'success': '#15803D',
+        'success-container': '#ECFDF5',
+        'on-success-container': '#065F46',
+        'warning': '#B45309',
+        'warning-container': '#FFFBEB',
+        'on-warning-container': '#92400E',
+        'danger': '#DC2626',
+        'danger-container': '#FEF2F2',
+        'on-danger-container': '#991B1B',
+        'info': '#1D4ED8',
+        'info-container': '#EFF6FF',
+        'on-info-container': '#1E40AF',
+        'confirmed': '#6D28D9',
+        'confirmed-container': '#F5F3FF',
+        'on-confirmed-container': '#5B21B6',
+        'sidebar-text': '#CBE2E2',
+        'sidebar-muted': '#8BB5B5',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '24px',
+        'sidebar': '250px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+    .card-shadow {
+      box-shadow: 0 1px 3px rgba(23, 43, 43, 0.04), 0 1px 2px rgba(23, 43, 43, 0.03);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+
+  <div class="min-h-screen flex bg-background">
+
+    <!-- Left Sidebar (250px fixed width, Dark Teal #004D4D — exact shell parity) -->
+    <aside class="w-sidebar shrink-0 min-h-screen bg-primary text-on-primary flex flex-col justify-between border-r border-primary-hover">
+      <div>
+        <!-- Brand Header -->
+        <div class="px-gutter-lg py-gutter-lg border-b border-secondary/50 flex items-center gap-gutter-sm">
+          <div class="w-9 h-9 rounded bg-secondary flex items-center justify-center text-accent shrink-0">
+            <i data-lucide="heart-pulse" class="w-5 h-5" aria-hidden="true"></i>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-headline-md text-on-primary leading-none tracking-tight" data-design-text-token="headline-md">Speed24</span>
+            <span class="font-label text-label-sm text-sidebar-text uppercase tracking-widest mt-1" data-design-text-token="label-sm">ADMIN PANEL</span>
+          </div>
+        </div>
+
+        <!-- Navigation -->
+        <nav aria-label="Main navigation" class="px-gutter-md py-gutter-lg flex flex-col gap-gutter-lg">
+
+          <!-- OVERVIEW -->
+          <div class="flex flex-col gap-1">
+            <span class="px-gutter-sm pb-1 font-label text-label-sm text-sidebar-text uppercase tracking-wider" data-design-text-token="label-sm">OVERVIEW</span>
+            <a href="../dashboard/Dashboard.html" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-sidebar-text hover:bg-secondary/60 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+              <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg">Dashboard</span>
+            </a>
+            <a href="../analytics/Analytics.html" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-sidebar-text hover:bg-secondary/60 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+              <i data-lucide="bar-chart-3" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg">Analytics</span>
+            </a>
+          </div>
+
+          <!-- MANAGEMENT -->
+          <div class="flex flex-col gap-1">
+            <span class="px-gutter-sm pb-1 font-label text-label-sm text-sidebar-text uppercase tracking-wider" data-design-text-token="label-sm">MANAGEMENT</span>
+            <a href="../customers/Customers.html" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-sidebar-text hover:bg-secondary/60 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+              <i data-lucide="users" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg">Customers</span>
+            </a>
+            <a href="../medicine-orders/MedicineOrders.html" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-sidebar-text hover:bg-secondary/60 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+              <i data-lucide="package" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg">Medicine Orders</span>
+            </a>
+            <a href="../pharmacies/Pharmacies.html" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded bg-secondary text-on-primary font-label text-label-lg transition-colors duration-state-change">
+              <i data-lucide="store" class="w-4 h-4 text-accent shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg">Pharmacies</span>
+            </a>
+            <a href="#doctors" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-sidebar-text hover:bg-secondary/60 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+              <i data-lucide="stethoscope" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg">Doctors</span>
+            </a>
+            <a href="#delivery-partners" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-sidebar-text hover:bg-secondary/60 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+              <i data-lucide="bike" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg">Delivery Partners</span>
+            </a>
+            <a href="#appointments" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-sidebar-text hover:bg-secondary/60 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+              <i data-lucide="calendar-check" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg">Appointments</span>
+            </a>
+          </div>
+
+          <!-- OPERATIONS -->
+          <div class="flex flex-col gap-1">
+            <span class="px-gutter-sm pb-1 font-label text-label-sm text-sidebar-text uppercase tracking-wider" data-design-text-token="label-sm">OPERATIONS</span>
+            <a href="#verification-center" class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-2 rounded text-sidebar-text hover:bg-secondary/60 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <i data-lucide="shield-check" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+                <span data-design-text-token="label-lg">Verification Center</span>
+              </span>
+              <span class="px-1.5 py-0.5 rounded-full bg-accent text-on-accent font-label text-label-sm tabular-nums" data-design-text-token="label-sm">23</span>
+            </a>
+            <a href="#support-tickets" class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-2 rounded text-sidebar-text hover:bg-secondary/60 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <i data-lucide="headset" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+                <span data-design-text-token="label-lg">Support Tickets</span>
+              </span>
+              <span class="px-1.5 py-0.5 rounded-full bg-secondary text-sidebar-text font-label text-label-sm tabular-nums" data-design-text-token="label-sm">12</span>
+            </a>
+          </div>
+
+          <!-- CONFIGURATION -->
+          <div class="flex flex-col gap-1">
+            <span class="px-gutter-sm pb-1 font-label text-label-sm text-sidebar-text uppercase tracking-wider" data-design-text-token="label-sm">CONFIGURATION</span>
+            <a href="#settings" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-sidebar-text hover:bg-secondary/60 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+              <i data-lucide="settings" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg">Settings</span>
+            </a>
+            <a href="#admin-users" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-sidebar-text hover:bg-secondary/60 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+              <i data-lucide="user-cog" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg">Admin Users</span>
+            </a>
+          </div>
+
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer: Admin Profile -->
+      <div class="p-gutter-md border-t border-secondary/50 flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <div class="w-9 h-9 rounded-full bg-secondary border border-accent/40 flex items-center justify-center text-on-primary font-label text-label-md shrink-0">
+            <span data-design-text-token="label-md">SA</span>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-title text-title-md text-on-primary truncate" data-design-text-token="title-md">Super Admin</span>
+            <span class="font-label text-label-md text-sidebar-text truncate" data-design-text-token="label-md">admin@speed24.in</span>
+          </div>
+        </div>
+        <button type="button" aria-label="Log out" class="p-1.5 rounded text-sidebar-text hover:text-on-primary hover:bg-secondary/60 transition-colors duration-state-change shrink-0">
+          <i data-lucide="log-out" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Header (Exact shell parity) -->
+      <header class="bg-surface border-b border-outline px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-lg sticky top-0 z-20">
+        <!-- Left: Breadcrumb & Heading -->
+        <div class="flex flex-col">
+          <div class="flex items-center gap-1.5 font-label text-label-md text-text-muted">
+            <span data-design-text-token="label-md">Management</span>
+            <span aria-hidden="true">/</span>
+            <a href="../pharmacies/Pharmacies.html" class="hover:text-primary transition-colors duration-state-change" data-design-text-token="label-md">Pharmacies</a>
+            <span aria-hidden="true">/</span>
+            <span class="text-primary font-medium" data-design-text-token="label-md">Pharmacy Details</span>
+          </div>
+          <h1 class="font-headline text-headline-md text-on-surface mt-0.5" data-design-text-token="headline-md">Pharmacy Details</h1>
+        </div>
+
+        <!-- Right: Search, Date, Notification, Profile -->
+        <div class="flex items-center gap-gutter-md">
+          <div class="relative w-64">
+            <i data-lucide="search" class="w-4 h-4 text-text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"></i>
+            <input type="search" aria-label="Global search" placeholder="Search orders, pharmacies..." class="w-full pl-9 pr-3 py-1.5 rounded border border-outline bg-surface-subtle text-body-sm text-on-surface placeholder:text-text-secondary focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+          </div>
+
+          <div class="hidden xl:flex items-center gap-1.5 px-3 py-1.5 rounded bg-surface-subtle border border-outline text-text-muted font-label text-label-md">
+            <i data-lucide="calendar" class="w-4 h-4 text-primary" aria-hidden="true"></i>
+            <span data-design-text-token="label-md">Mon, 28 Dec 2026</span>
+          </div>
+
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications (4 unread)" class="relative inline-flex items-center justify-center w-9 h-9 rounded bg-surface border border-outline text-text-muted hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+            <i data-lucide="bell" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute -top-1.5 -right-1.5 inline-flex items-center justify-center min-w-5 h-5 px-1 rounded-full bg-danger text-on-primary font-label text-label-sm tabular-nums">
+              <span data-design-text-token="label-sm">4</span>
+            </span>
+          </button>
+
+          <button type="button" class="flex items-center gap-gutter-sm pl-2 pr-2.5 py-1 rounded border border-outline bg-surface hover:bg-surface-subtle transition-colors duration-state-change">
+            <div class="w-7 h-7 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md">
+              <span data-design-text-token="label-md">SA</span>
+            </div>
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Super Admin</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-text-muted" aria-hidden="true"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Pharmacy Details Content -->
+      <main class="p-page-margin flex flex-col gap-gutter-lg">
+
+        <!-- 1. Page Subheader: Back button, Entity Summary & Actions -->
+        <section aria-label="Pharmacy header actions" class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <a href="../pharmacies/Pharmacies.html" class="inline-flex items-center gap-1.5 px-3 py-2 rounded bg-surface border border-outline text-on-surface hover:bg-surface-subtle font-label text-label-md transition-colors duration-state-change card-shadow">
+              <i data-lucide="arrow-left" class="w-4 h-4 text-text-muted" aria-hidden="true"></i>
+              <span data-design-text-token="label-md">Back to Pharmacies</span>
+            </a>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">CityCare Pharmacy</h2>
+              <span class="px-2 py-0.5 rounded bg-surface border border-outline font-label text-label-md text-primary tabular-nums" data-design-text-token="label-md">PHY-00124</span>
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md whitespace-nowrap">
+                <i data-lucide="badge-check" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                <span data-design-text-token="label-md">Approved</span>
+              </span>
+              <span id="header-store-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-accent-tint text-secondary font-label text-label-md whitespace-nowrap">
+                <span class="w-2 h-2 rounded-full bg-success"></span>
+                <span data-design-text-token="label-md">Open</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm relative">
+            <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors duration-state-change card-shadow whitespace-nowrap">
+              <i data-lucide="pencil" class="w-4 h-4" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg">Edit Pharmacy</span>
+            </button>
+
+            <button id="more-actions-btn" type="button" aria-label="More actions" aria-expanded="false" class="inline-flex items-center justify-center w-9 h-9 rounded bg-surface border border-outline text-on-surface hover:bg-surface-subtle transition-colors duration-state-change card-shadow">
+              <i data-lucide="more-vertical" class="w-4 h-4" aria-hidden="true"></i>
+            </button>
+
+            <!-- 11. More Actions Menu -->
+            <div id="more-actions-menu" hidden class="absolute right-0 top-11 z-30 w-56 bg-surface rounded-md border border-outline card-shadow py-1.5">
+              <button type="button" class="w-full px-3.5 py-2 text-left flex items-center gap-2 font-body text-body-sm text-on-surface hover:bg-surface-subtle">
+                <i data-lucide="pencil" class="w-4 h-4 text-text-muted" aria-hidden="true"></i>
+                <span data-design-text-token="body-sm">Edit Pharmacy</span>
+              </button>
+              <button type="button" class="w-full px-3.5 py-2 text-left flex items-center gap-2 font-body text-body-sm text-on-surface hover:bg-surface-subtle">
+                <i data-lucide="file-check" class="w-4 h-4 text-text-muted" aria-hidden="true"></i>
+                <span data-design-text-token="body-sm">Review Documents</span>
+              </button>
+              <a href="../medicine-orders/MedicineOrders.html" class="w-full px-3.5 py-2 text-left flex items-center gap-2 font-body text-body-sm text-on-surface hover:bg-surface-subtle">
+                <i data-lucide="package" class="w-4 h-4 text-text-muted" aria-hidden="true"></i>
+                <span data-design-text-token="body-sm">View All Orders</span>
+              </a>
+              <button type="button" class="w-full px-3.5 py-2 text-left flex items-center gap-2 font-body text-body-sm text-on-surface hover:bg-surface-subtle">
+                <i data-lucide="boxes" class="w-4 h-4 text-text-muted" aria-hidden="true"></i>
+                <span data-design-text-token="body-sm">View Inventory</span>
+              </button>
+              <div class="my-1 border-t border-outline"></div>
+              <button type="button" data-danger-action="Disable Pharmacy" class="danger-action-trigger w-full px-3.5 py-2 text-left flex items-center gap-2 font-body text-body-sm text-warning hover:bg-warning-container/50">
+                <i data-lucide="pause-circle" class="w-4 h-4" aria-hidden="true"></i>
+                <span data-design-text-token="body-sm">Disable Pharmacy</span>
+              </button>
+              <button type="button" data-danger-action="Suspend Account" class="danger-action-trigger w-full px-3.5 py-2 text-left flex items-center gap-2 font-body text-body-sm text-danger hover:bg-danger-container/60">
+                <i data-lucide="ban" class="w-4 h-4" aria-hidden="true"></i>
+                <span data-design-text-token="body-sm">Suspend Account</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Pharmacy Profile Overview Card -->
+        <section aria-label="Pharmacy Profile Overview" class="bg-surface rounded-md border border-outline card-shadow overflow-hidden">
+          <!-- Subtle Light Teal Profile Header -->
+          <div class="bg-primary-tint px-gutter-lg py-gutter-lg border-b border-outline flex flex-wrap items-center justify-between gap-gutter-lg">
+
+            <!-- Left: Logo, Name, Owner, ID, Registered, Verified -->
+            <div class="flex items-center gap-gutter-md">
+              <div class="w-16 h-16 rounded-md bg-primary text-on-primary flex items-center justify-center font-headline text-headline-md shrink-0 border border-primary-hover">
+                <span data-design-text-token="headline-md">CC</span>
+              </div>
+              <div class="flex flex-col gap-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">CityCare Pharmacy</h2>
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md">
+                    <i data-lucide="shield-check" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                    <span data-design-text-token="label-md">Verified</span>
+                  </span>
+                </div>
+                <div class="flex flex-wrap items-center gap-x-4 gap-y-1 font-body text-body-sm text-text-muted">
+                  <span class="inline-flex items-center gap-1.5">
+                    <i data-lucide="user" class="w-3.5 h-3.5 text-primary" aria-hidden="true"></i>
+                    <span data-design-text-token="body-sm">Owner: <strong class="font-medium text-on-surface">Mohammed Shafi</strong></span>
+                  </span>
+                  <span class="inline-flex items-center gap-1.5 tabular-nums">
+                    <i data-lucide="hash" class="w-3.5 h-3.5 text-primary" aria-hidden="true"></i>
+                    <span data-design-text-token="body-sm">PHY-00124</span>
+                  </span>
+                  <span class="inline-flex items-center gap-1.5 tabular-nums">
+                    <i data-lucide="calendar" class="w-3.5 h-3.5 text-primary" aria-hidden="true"></i>
+                    <span data-design-text-token="body-sm">Registered: 12 December 2026</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Availability Toggle, Account Status, Location, Phone, Email -->
+            <div class="flex flex-wrap items-center gap-gutter-lg">
+              <div class="flex items-center gap-3 px-3.5 py-2 rounded bg-surface border border-outline">
+                <div class="flex flex-col">
+                  <span class="font-label text-label-sm text-text-muted uppercase tracking-wider" data-design-text-token="label-sm">Store Availability</span>
+                  <span id="profile-store-label" class="font-title text-title-md text-success" data-design-text-token="title-md">Open</span>
+                </div>
+                <button id="profile-store-toggle" type="button" role="switch" aria-checked="true" aria-label="Toggle store availability" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-primary transition-colors duration-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <span id="profile-store-knob" class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-surface shadow translate-x-5 transition-transform duration-state-change"></span>
+                </button>
+              </div>
+
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-label-sm text-text-muted uppercase tracking-wider" data-design-text-token="label-sm">Account Status</span>
+                <span class="inline-flex items-center gap-1.5 font-title text-title-md text-on-success-container">
+                  <span class="w-2 h-2 rounded-full bg-success"></span>
+                  <span data-design-text-token="title-md">Active</span>
+                </span>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Profile Contact & Location Strip -->
+          <div class="px-gutter-lg py-gutter-md bg-surface flex flex-wrap items-center gap-x-8 gap-y-2">
+            <div class="flex items-center gap-2 font-body text-body-sm text-on-surface">
+              <i data-lucide="map-pin" class="w-4 h-4 text-primary" aria-hidden="true"></i>
+              <span data-design-text-token="body-sm">Kozhikode, Kerala</span>
+            </div>
+            <div class="flex items-center gap-2 font-body text-body-sm text-on-surface tabular-nums">
+              <i data-lucide="phone" class="w-4 h-4 text-primary" aria-hidden="true"></i>
+              <span data-design-text-token="body-sm">+91 98472 51094</span>
+            </div>
+            <div class="flex items-center gap-2 font-body text-body-sm text-on-surface">
+              <i data-lucide="mail" class="w-4 h-4 text-primary" aria-hidden="true"></i>
+              <span data-design-text-token="body-sm">contact@citycarekozhikode.in</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Pharmacy Performance Metrics (4 KPI cards) -->
+        <section aria-label="Pharmacy Performance Metrics" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+
+          <!-- Total Orders -->
+          <article class="bg-surface rounded-md border border-outline p-gutter-md card-shadow flex flex-col justify-between h-full">
+            <div class="flex items-start justify-between gap-2">
+              <p class="font-label text-label-md text-text-muted" data-design-text-token="label-md">Total Orders</p>
+              <div class="w-9 h-9 rounded bg-primary-tint text-primary flex items-center justify-center shrink-0">
+                <i data-lucide="shopping-bag" class="w-4 h-4" aria-hidden="true"></i>
+              </div>
+            </div>
+            <p class="font-headline text-headline-lg text-on-surface tabular-nums mt-2" data-design-text-token="headline-lg">1,248</p>
+            <span class="inline-flex items-center gap-1 font-label text-label-md text-success mt-2">
+              <i data-lucide="trending-up" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              <span data-design-text-token="label-md">+11.4% this month</span>
+            </span>
+          </article>
+
+          <!-- Completed Orders -->
+          <article class="bg-surface rounded-md border border-outline p-gutter-md card-shadow flex flex-col justify-between h-full">
+            <div class="flex items-start justify-between gap-2">
+              <p class="font-label text-label-md text-text-muted" data-design-text-token="label-md">Completed Orders</p>
+              <div class="w-9 h-9 rounded bg-success-container text-success flex items-center justify-center shrink-0">
+                <i data-lucide="check-circle-2" class="w-4 h-4" aria-hidden="true"></i>
+              </div>
+            </div>
+            <p class="font-headline text-headline-lg text-on-surface tabular-nums mt-2" data-design-text-token="headline-lg">1,182</p>
+            <span class="inline-flex items-center gap-1.5 font-label text-label-md text-success mt-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-success"></span>
+              <span data-design-text-token="label-md">94.7% completion rate</span>
+            </span>
+          </article>
+
+          <!-- Total Revenue -->
+          <article class="bg-surface rounded-md border border-outline p-gutter-md card-shadow flex flex-col justify-between h-full">
+            <div class="flex items-start justify-between gap-2">
+              <p class="font-label text-label-md text-text-muted" data-design-text-token="label-md">Total Revenue</p>
+              <div class="w-9 h-9 rounded bg-accent-tint text-secondary flex items-center justify-center shrink-0">
+                <i data-lucide="wallet" class="w-4 h-4" aria-hidden="true"></i>
+              </div>
+            </div>
+            <p class="font-headline text-headline-lg text-on-surface tabular-nums mt-2" data-design-text-token="headline-lg">₹4,82,650</p>
+            <span class="inline-flex items-center gap-1 font-label text-label-md text-success mt-2">
+              <i data-lucide="trending-up" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              <span data-design-text-token="label-md">+14.2% vs last month</span>
+            </span>
+          </article>
+
+          <!-- Average Rating -->
+          <article class="bg-surface rounded-md border border-outline p-gutter-md card-shadow flex flex-col justify-between h-full">
+            <div class="flex items-start justify-between gap-2">
+              <p class="font-label text-label-md text-text-muted" data-design-text-token="label-md">Average Rating</p>
+              <div class="w-9 h-9 rounded bg-warning-container text-warning flex items-center justify-center shrink-0">
+                <i data-lucide="star" class="w-4 h-4" aria-hidden="true"></i>
+              </div>
+            </div>
+            <p class="font-headline text-headline-lg text-on-surface tabular-nums mt-2" data-design-text-token="headline-lg">4.8 / 5</p>
+            <span class="inline-flex items-center gap-1 font-label text-label-md text-text-muted mt-2">
+              <span data-design-text-token="label-md">312 verified reviews</span>
+            </span>
+          </article>
+
+        </section>
+
+        <!-- 4. Information Tabs -->
+        <section aria-label="Pharmacy information sections" class="bg-surface rounded-md border border-outline px-gutter-md card-shadow overflow-x-auto">
+          <div role="tablist" aria-label="Pharmacy profile tabs" class="flex items-center gap-gutter-md min-w-max">
+            <button type="button" role="tab" aria-selected="true" class="info-tab-btn py-3.5 border-b-2 border-primary text-primary font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Overview</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" class="info-tab-btn py-3.5 border-b-2 border-transparent text-text-muted hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Owner Information</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" class="info-tab-btn py-3.5 border-b-2 border-transparent text-text-muted hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Pharmacy Details</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" class="info-tab-btn py-3.5 border-b-2 border-transparent text-text-muted hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Documents</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" class="info-tab-btn py-3.5 border-b-2 border-transparent text-text-muted hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Orders</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" class="info-tab-btn py-3.5 border-b-2 border-transparent text-text-muted hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Inventory</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 5. Pharmacy Information (Two-column cards) -->
+        <section aria-label="Owner and Pharmacy Information" class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-stretch">
+
+          <!-- LEFT CARD: Owner Information -->
+          <article class="bg-surface rounded-md border border-outline card-shadow flex flex-col h-full">
+            <div class="px-gutter-lg py-gutter-md border-b border-outline flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <i data-lucide="user-check" class="w-4 h-4 text-primary" aria-hidden="true"></i>
+                <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Owner Information</h3>
+              </div>
+              <button type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-outline text-primary hover:bg-primary-tint font-label text-label-md transition-colors duration-state-change">
+                <i data-lucide="pencil" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                <span data-design-text-token="label-md">Edit</span>
+              </button>
+            </div>
+            <div class="p-gutter-lg grid grid-cols-1 sm:grid-cols-2 gap-x-gutter-lg gap-y-gutter-md">
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-label-md text-text-muted" data-design-text-token="label-md">Full Name</span>
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Mohammed Shafi</span>
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-label-md text-text-muted" data-design-text-token="label-md">Phone Number</span>
+                <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">+91 98472 51094</span>
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-label-md text-text-muted" data-design-text-token="label-md">Email Address</span>
+                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">shafi.citycare@gmail.com</span>
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-label-md text-text-muted" data-design-text-token="label-md">Date of Birth</span>
+                <span class="font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">18 May 1984</span>
+              </div>
+              <div class="sm:col-span-2 flex flex-col gap-1.5 pt-1">
+                <span class="font-label text-label-md text-text-muted" data-design-text-token="label-md">Profile Photo</span>
+                <div class="flex items-center gap-3">
+                  <div class="w-11 h-11 rounded-full bg-primary-tint text-primary font-title text-title-md flex items-center justify-center border border-outline shrink-0">MS</div>
+                  <div class="flex flex-col">
+                    <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">owner_shafi_kyc.jpg</span>
+                    <span class="font-label text-label-md text-success" data-design-text-token="label-md">Verified profile photo</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- RIGHT CARD: Pharmacy Information -->
+          <article class="bg-surface rounded-md border border-outline card-shadow flex flex-col h-full">
+            <div class="px-gutter-lg py-gutter-md border-b border-outline flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <i data-lucide="building-2" class="w-4 h-4 text-primary" aria-hidden="true"></i>
+                <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Pharmacy Information</h3>
+              </div>
+              <button type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-outline text-primary hover:bg-primary-tint font-label text-label-md transition-colors duration-state-change">
+                <i data-lucide="pencil" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                <span data-design-text-token="label-md">Edit</span>
+              </button>
+            </div>
+            <div class="p-gutter-lg grid grid-cols-1 sm:grid-cols-2 gap-x-gutter-lg gap-y-gutter-md">
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-label-md text-text-muted" data-design-text-token="label-md">Pharmacy Name</span>
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">CityCare Pharmacy</span>
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-label-md text-text-muted" data-design-text-token="label-md">Pharmacy License Number</span>
+                <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">KL-KKD-409218</span>
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-label-md text-text-muted" data-design-text-token="label-md">GST Number</span>
+                <span class="font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">32AABCC4821F1Z5</span>
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-label-md text-text-muted" data-design-text-token="label-md">Pharmacy Contact Number</span>
+                <span class="font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">+91 495 272 4190</span>
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-label-md text-text-muted" data-design-text-token="label-md">Pharmacy Email</span>
+                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">contact@citycarekozhikode.in</span>
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-label-md text-text-muted" data-design-text-token="label-md">Registration Date</span>
+                <span class="font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">12 December 2026</span>
+              </div>
+              <div class="sm:col-span-2 flex flex-col gap-0.5">
+                <span class="font-label text-label-md text-text-muted" data-design-text-token="label-md">Pharmacy Type</span>
+                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Retail &amp; Prescription Pharmacy</span>
+              </div>
+            </div>
+          </article>
+
+        </section>
+
+        <!-- 6. Business Address & Location (Full-width card) -->
+        <section aria-label="Pharmacy Location" class="bg-surface rounded-md border border-outline card-shadow overflow-hidden">
+          <div class="px-gutter-lg py-gutter-md border-b border-outline flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <i data-lucide="map-pinned" class="w-4 h-4 text-primary" aria-hidden="true"></i>
+              <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Pharmacy Location</h3>
+            </div>
+            <span class="font-label text-label-md text-text-muted tabular-nums" data-design-text-token="label-md">11.2588° N, 75.7804° E</span>
+          </div>
+
+          <div class="p-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center">
+            <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-x-gutter-lg gap-y-gutter-md">
+              <div class="sm:col-span-2 flex flex-col gap-0.5">
+                <span class="font-label text-label-md text-text-muted" data-design-text-token="label-md">Address Line</span>
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Ground Floor, Mavoor Road, Near Focus Mall</span>
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-label-md text-text-muted" data-design-text-token="label-md">City</span>
+                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Kozhikode</span>
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-label-md text-text-muted" data-design-text-token="label-md">District</span>
+                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Kozhikode</span>
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-label-md text-text-muted" data-design-text-token="label-md">State</span>
+                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Kerala</span>
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-label-md text-text-muted" data-design-text-token="label-md">Pincode</span>
+                <span class="font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">673004</span>
+              </div>
+              <div class="sm:col-span-2 flex flex-col gap-0.5">
+                <span class="font-label text-label-md text-text-muted" data-design-text-token="label-md">Latitude / Longitude</span>
+                <span class="font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">11.2588° N, 75.7804° E</span>
+              </div>
+            </div>
+
+            <!-- Map-style Location Preview -->
+            <div class="lg:col-span-5">
+              <div class="relative rounded-md border border-outline bg-surface-subtle overflow-hidden h-52 flex items-center justify-center">
+                <svg viewBox="0 0 400 200" class="w-full h-full" role="img" aria-label="Map preview showing CityCare Pharmacy in Kozhikode">
+                  <rect width="400" height="200" fill="#EFF5F5"></rect>
+                  <!-- City blocks -->
+                  <rect x="24" y="20" width="90" height="55" rx="4" fill="#E1ECEB"></rect>
+                  <rect x="134" y="20" width="110" height="55" rx="4" fill="#E1ECEB"></rect>
+                  <rect x="264" y="20" width="112" height="55" rx="4" fill="#E1ECEB"></rect>
+                  <rect x="24" y="95" width="90" height="80" rx="4" fill="#E1ECEB"></rect>
+                  <rect x="134" y="95" width="110" height="80" rx="4" fill="#D5E7E5"></rect>
+                  <rect x="264" y="95" width="112" height="80" rx="4" fill="#E1ECEB"></rect>
+                  <!-- Roads -->
+                  <line x1="0" y1="85" x2="400" y2="85" stroke="#FFFFFF" stroke-width="8"></line>
+                  <line x1="124" y1="0" x2="124" y2="200" stroke="#FFFFFF" stroke-width="6"></line>
+                  <line x1="254" y1="0" x2="254" y2="200" stroke="#FFFFFF" stroke-width="6"></line>
+                  <!-- Road label -->
+                  <text x="155" y="88" font-family="Inter, sans-serif" font-size="9" fill="#576060" font-weight="500">Mavoor Road</text>
+                  <!-- Pin -->
+                  <circle cx="190" cy="128" r="22" fill="#36C9A5" fill-opacity="0.22"></circle>
+                  <path d="M190 96 C178 96 170 105 170 116 C170 129 190 144 190 144 C190 144 210 129 210 116 C210 105 202 96 190 96 Z" fill="#004D4D"></path>
+                  <circle cx="190" cy="116" r="6" fill="#36C9A5"></circle>
+                </svg>
+                <div class="absolute bottom-2.5 left-2.5 right-2.5 px-3 py-1.5 rounded bg-surface/95 border border-outline flex items-center justify-between gap-2">
+                  <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">CityCare Pharmacy · Mavoor Road</span>
+                  <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Kozhikode</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. Verification Documents -->
+        <section aria-label="Verification Documents" class="bg-surface rounded-md border border-outline card-shadow">
+          <div class="px-gutter-lg py-gutter-md border-b border-outline flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <i data-lucide="file-check-2" class="w-4 h-4 text-primary" aria-hidden="true"></i>
+              <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Verification Documents</h3>
+            </div>
+            <span class="font-label text-label-md text-success" data-design-text-token="label-md">All 3 required documents verified</span>
+          </div>
+
+          <div class="p-gutter-lg grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+
+            <!-- Document 1: Pharmacy License -->
+            <article class="rounded-md border border-outline bg-surface-subtle p-gutter-md flex flex-col justify-between gap-gutter-sm">
+              <div class="rounded border border-outline bg-surface h-32 p-3 flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                  <span class="px-1.5 py-0.5 rounded bg-primary-tint text-primary font-label text-label-sm" data-design-text-token="label-sm">FORM 20/21</span>
+                  <i data-lucide="file-text" class="w-4 h-4 text-primary" aria-hidden="true"></i>
+                </div>
+                <div class="space-y-1.5">
+                  <div class="h-2 w-3/4 rounded bg-surface-muted"></div>
+                  <div class="h-2 w-1/2 rounded bg-surface-muted"></div>
+                  <div class="h-2 w-2/3 rounded bg-surface-muted"></div>
+                </div>
+                <span class="font-label text-label-sm text-text-muted tabular-nums" data-design-text-token="label-sm">KL-KKD-409218</span>
+              </div>
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center justify-between gap-2">
+                  <h4 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Pharmacy License</h4>
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Verified</span>
+                </div>
+                <span class="font-label text-label-md text-text-muted tabular-nums" data-design-text-token="label-md">Uploaded: 12 Dec 2026</span>
+              </div>
+              <button type="button" class="w-full py-1.5 rounded border border-outline bg-surface text-primary hover:bg-primary-tint font-label text-label-md transition-colors duration-state-change">
+                <span data-design-text-token="label-md">View Document</span>
+              </button>
+            </article>
+
+            <!-- Document 2: Owner Identity Proof -->
+            <article class="rounded-md border border-outline bg-surface-subtle p-gutter-md flex flex-col justify-between gap-gutter-sm">
+              <div class="rounded border border-outline bg-surface h-32 p-3 flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                  <span class="px-1.5 py-0.5 rounded bg-primary-tint text-primary font-label text-label-sm" data-design-text-token="label-sm">GOVT ID</span>
+                  <i data-lucide="id-card" class="w-4 h-4 text-primary" aria-hidden="true"></i>
+                </div>
+                <div class="flex items-center gap-2.5">
+                  <div class="w-9 h-9 rounded bg-surface-muted shrink-0"></div>
+                  <div class="flex-1 space-y-1.5">
+                    <div class="h-2 w-full rounded bg-surface-muted"></div>
+                    <div class="h-2 w-2/3 rounded bg-surface-muted"></div>
+                  </div>
+                </div>
+                <span class="font-label text-label-sm text-text-muted tabular-nums" data-design-text-token="label-sm">XXXX-XXXX-4821</span>
+              </div>
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center justify-between gap-2">
+                  <h4 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Owner Identity Proof</h4>
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Verified</span>
+                </div>
+                <span class="font-label text-label-md text-text-muted tabular-nums" data-design-text-token="label-md">Uploaded: 12 Dec 2026</span>
+              </div>
+              <button type="button" class="w-full py-1.5 rounded border border-outline bg-surface text-primary hover:bg-primary-tint font-label text-label-md transition-colors duration-state-change">
+                <span data-design-text-token="label-md">View Document</span>
+              </button>
+            </article>
+
+            <!-- Document 3: Other Uploaded Documents -->
+            <article class="rounded-md border border-outline bg-surface-subtle p-gutter-md flex flex-col justify-between gap-gutter-sm">
+              <div class="rounded border border-outline bg-surface h-32 p-3 flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                  <span class="px-1.5 py-0.5 rounded bg-primary-tint text-primary font-label text-label-sm" data-design-text-token="label-sm">GST CERT</span>
+                  <i data-lucide="file-spreadsheet" class="w-4 h-4 text-primary" aria-hidden="true"></i>
+                </div>
+                <div class="space-y-1.5">
+                  <div class="h-2 w-5/6 rounded bg-surface-muted"></div>
+                  <div class="h-2 w-3/5 rounded bg-surface-muted"></div>
+                  <div class="h-2 w-2/3 rounded bg-surface-muted"></div>
+                </div>
+                <span class="font-label text-label-sm text-text-muted tabular-nums" data-design-text-token="label-sm">32AABCC4821F1Z5</span>
+              </div>
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center justify-between gap-2">
+                  <h4 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">GST &amp; Storefront Proof</h4>
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Verified</span>
+                </div>
+                <span class="font-label text-label-md text-text-muted tabular-nums" data-design-text-token="label-md">Uploaded: 13 Dec 2026</span>
+              </div>
+              <button type="button" class="w-full py-1.5 rounded border border-outline bg-surface text-primary hover:bg-primary-tint font-label text-label-md transition-colors duration-state-change">
+                <span data-design-text-token="label-md">View Document</span>
+              </button>
+            </article>
+
+          </div>
+        </section>
+
+        <!-- 8. Store Operations & 10. Recent Activity (Two-column section) -->
+        <section aria-label="Store Operations and Recent Activity" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+
+          <!-- 8. Store Operations -->
+          <article class="lg:col-span-5 bg-surface rounded-md border border-outline card-shadow flex flex-col justify-between h-full">
+            <div>
+              <div class="px-gutter-lg py-gutter-md border-b border-outline flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <i data-lucide="sliders-horizontal" class="w-4 h-4 text-primary" aria-hidden="true"></i>
+                  <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Store Operations</h3>
+                </div>
+                <span class="font-label text-label-sm text-text-muted" data-design-text-token="label-sm">Live Controls</span>
+              </div>
+
+              <div class="p-gutter-lg flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between py-2 border-b border-outline">
+                  <span class="font-label text-label-md text-text-muted" data-design-text-token="label-md">Store Availability</span>
+                  <span id="ops-store-status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-accent-tint text-secondary font-label text-label-md">
+                    <span class="w-2 h-2 rounded-full bg-success"></span>
+                    <span data-design-text-token="label-md">Open</span>
+                  </span>
+                </div>
+
+                <div class="flex items-center justify-between py-2 border-b border-outline">
+                  <span class="font-label text-label-md text-text-muted" data-design-text-token="label-md">Account Approval Status</span>
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md">
+                    <span class="w-2 h-2 rounded-full bg-success"></span>
+                    <span data-design-text-token="label-md">Active · Approved</span>
+                  </span>
+                </div>
+
+                <div class="flex items-center justify-between py-2 border-b border-outline">
+                  <span class="font-label text-label-md text-text-muted" data-design-text-token="label-md">Store Opening Hours</span>
+                  <span class="font-body text-body-sm text-on-surface tabular-nums" data-design-text-token="body-sm">08:00 AM – 10:30 PM</span>
+                </div>
+
+                <div class="flex items-center justify-between py-2">
+                  <span class="font-label text-label-md text-text-muted" data-design-text-token="label-md">Delivery Availability</span>
+                  <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Express &amp; Standard (5 km)</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="px-gutter-lg py-gutter-md bg-surface-subtle border-t border-outline flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Administrative Override</span>
+                <span class="font-label text-label-md text-text-muted" data-design-text-token="label-md">Force store open or closed immediately</span>
+              </div>
+              <button id="force-store-btn" type="button" class="px-3 py-1.5 rounded border border-outline bg-surface text-on-surface hover:bg-surface-muted font-label text-label-md whitespace-nowrap transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Force Close Store</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- 10. Recent Activity (Vertical Timeline) -->
+          <article class="lg:col-span-7 bg-surface rounded-md border border-outline card-shadow flex flex-col h-full">
+            <div class="px-gutter-lg py-gutter-md border-b border-outline flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <i data-lucide="history" class="w-4 h-4 text-primary" aria-hidden="true"></i>
+                <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Recent Activity</h3>
+              </div>
+              <span class="font-label text-label-md text-text-muted" data-design-text-token="label-md">Audit Timeline</span>
+            </div>
+
+            <div class="p-gutter-lg">
+              <ol class="relative border-l border-outline ml-3 flex flex-col gap-gutter-md">
+
+                <li class="pl-6 relative">
+                  <span class="absolute -left-3 top-0.5 w-6 h-6 rounded-full bg-accent-tint text-secondary flex items-center justify-center border border-outline">
+                    <i data-lucide="shopping-bag" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                  </span>
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Latest order received (#SPD-10284)</span>
+                    <span class="font-label text-label-md text-text-muted tabular-nums" data-design-text-token="label-md">28 Dec 2026 · 10:42 AM</span>
+                  </div>
+                  <p class="font-body text-body-sm text-text-muted mt-0.5" data-design-text-token="body-sm">Prescription order for ₹1,480 assigned to pharmacy queue.</p>
+                </li>
+
+                <li class="pl-6 relative">
+                  <span class="absolute -left-3 top-0.5 w-6 h-6 rounded-full bg-success-container text-success flex items-center justify-center border border-outline">
+                    <i data-lucide="power" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                  </span>
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Store activated</span>
+                    <span class="font-label text-label-md text-text-muted tabular-nums" data-design-text-token="label-md">14 Dec 2026 · 09:15 AM</span>
+                  </div>
+                  <p class="font-body text-body-sm text-text-muted mt-0.5" data-design-text-token="body-sm">Storefront went live for Kozhikode delivery zones.</p>
+                </li>
+
+                <li class="pl-6 relative">
+                  <span class="absolute -left-3 top-0.5 w-6 h-6 rounded-full bg-success-container text-success flex items-center justify-center border border-outline">
+                    <i data-lucide="badge-check" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                  </span>
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Pharmacy verified</span>
+                    <span class="font-label text-label-md text-text-muted tabular-nums" data-design-text-token="label-md">13 Dec 2026 · 04:30 PM</span>
+                  </div>
+                  <p class="font-body text-body-sm text-text-muted mt-0.5" data-design-text-token="body-sm">Approved by Super Admin after drug license verification.</p>
+                </li>
+
+                <li class="pl-6 relative">
+                  <span class="absolute -left-3 top-0.5 w-6 h-6 rounded-full bg-primary-tint text-primary flex items-center justify-center border border-outline">
+                    <i data-lucide="file-up" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                  </span>
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Documents submitted</span>
+                    <span class="font-label text-label-md text-text-muted tabular-nums" data-design-text-token="label-md">12 Dec 2026 · 02:18 PM</span>
+                  </div>
+                  <p class="font-body text-body-sm text-text-muted mt-0.5" data-design-text-token="body-sm">Form 20/21 license, owner ID, and GST certificate uploaded.</p>
+                </li>
+
+                <li class="pl-6 relative">
+                  <span class="absolute -left-3 top-0.5 w-6 h-6 rounded-full bg-surface-muted text-text-muted flex items-center justify-center border border-outline">
+                    <i data-lucide="store" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                  </span>
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Pharmacy registered</span>
+                    <span class="font-label text-label-md text-text-muted tabular-nums" data-design-text-token="label-md">12 Dec 2026 · 11:05 AM</span>
+                  </div>
+                  <p class="font-body text-body-sm text-text-muted mt-0.5" data-design-text-token="body-sm">Partner onboarding initiated by Mohammed Shafi.</p>
+                </li>
+
+              </ol>
+            </div>
+          </article>
+
+        </section>
+
+        <!-- 9. Recent Orders (Compact Table, Latest 5) -->
+        <section aria-label="Recent Orders" class="bg-surface rounded-md border border-outline card-shadow overflow-hidden">
+          <div class="px-gutter-lg py-gutter-md border-b border-outline flex items-center justify-between gap-2">
+            <div>
+              <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Recent Orders</h3>
+              <p class="font-body text-body-sm text-text-muted mt-0.5" data-design-text-token="body-sm">Latest 5 medicine orders fulfilled or in progress at CityCare Pharmacy.</p>
+            </div>
+            <a href="../medicine-orders/MedicineOrders.html" class="inline-flex items-center gap-1 font-label text-label-md text-primary hover:underline">
+              <span data-design-text-token="label-md">View All Orders</span>
+              <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+            </a>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-surface-subtle border-b border-outline">
+                  <th scope="col" class="pl-gutter-lg pr-3 py-3 font-label text-label-md text-text-muted whitespace-nowrap"><span data-design-text-token="label-md">Order ID</span></th>
+                  <th scope="col" class="px-3 py-3 font-label text-label-md text-text-muted whitespace-nowrap"><span data-design-text-token="label-md">Customer</span></th>
+                  <th scope="col" class="px-3 py-3 font-label text-label-md text-text-muted whitespace-nowrap"><span data-design-text-token="label-md">Order Date</span></th>
+                  <th scope="col" class="px-3 py-3 font-label text-label-md text-text-muted whitespace-nowrap"><span data-design-text-token="label-md">Amount</span></th>
+                  <th scope="col" class="px-3 py-3 font-label text-label-md text-text-muted whitespace-nowrap"><span data-design-text-token="label-md">Payment Status</span></th>
+                  <th scope="col" class="pl-3 pr-gutter-lg py-3 font-label text-label-md text-text-muted whitespace-nowrap"><span data-design-text-token="label-md">Order Status</span></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline">
+                <tr class="hover:bg-surface-subtle transition-colors duration-state-change">
+                  <td class="pl-gutter-lg pr-3 py-3 font-title text-title-md text-primary tabular-nums whitespace-nowrap"><span data-design-text-token="title-md">#SPD-10284</span></td>
+                  <td class="px-3 py-3 font-body text-body-sm text-on-surface whitespace-nowrap"><span data-design-text-token="body-sm">Rahul Menon</span></td>
+                  <td class="px-3 py-3 font-body text-body-sm text-text-muted tabular-nums whitespace-nowrap"><span data-design-text-token="body-sm">28 Dec 2026, 10:42 AM</span></td>
+                  <td class="px-3 py-3 font-title text-title-md text-on-surface tabular-nums whitespace-nowrap"><span data-design-text-token="title-md">₹1,480</span></td>
+                  <td class="px-3 py-3 whitespace-nowrap"><span class="font-label text-label-md text-success" data-design-text-token="label-md">Paid (UPI)</span></td>
+                  <td class="pl-3 pr-gutter-lg py-3 whitespace-nowrap">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-info-container text-on-info-container font-label text-label-md whitespace-nowrap"><span data-design-text-token="label-md">Placed</span></span>
+                  </td>
+                </tr>
+                <tr class="hover:bg-surface-subtle transition-colors duration-state-change">
+                  <td class="pl-gutter-lg pr-3 py-3 font-title text-title-md text-primary tabular-nums whitespace-nowrap"><span data-design-text-token="title-md">#SPD-10279</span></td>
+                  <td class="px-3 py-3 font-body text-body-sm text-on-surface whitespace-nowrap"><span data-design-text-token="body-sm">Fathima Shirin</span></td>
+                  <td class="px-3 py-3 font-body text-body-sm text-text-muted tabular-nums whitespace-nowrap"><span data-design-text-token="body-sm">28 Dec 2026, 09:40 AM</span></td>
+                  <td class="px-3 py-3 font-title text-title-md text-on-surface tabular-nums whitespace-nowrap"><span data-design-text-token="title-md">₹1,120</span></td>
+                  <td class="px-3 py-3 whitespace-nowrap"><span class="font-label text-label-md text-success" data-design-text-token="label-md">Paid (COD)</span></td>
+                  <td class="pl-3 pr-gutter-lg py-3 whitespace-nowrap">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md whitespace-nowrap"><span data-design-text-token="label-md">Delivered</span></span>
+                  </td>
+                </tr>
+                <tr class="hover:bg-surface-subtle transition-colors duration-state-change">
+                  <td class="pl-gutter-lg pr-3 py-3 font-title text-title-md text-primary tabular-nums whitespace-nowrap"><span data-design-text-token="title-md">#SPD-10271</span></td>
+                  <td class="px-3 py-3 font-body text-body-sm text-on-surface whitespace-nowrap"><span data-design-text-token="body-sm">Sneha Thomas</span></td>
+                  <td class="px-3 py-3 font-body text-body-sm text-text-muted tabular-nums whitespace-nowrap"><span data-design-text-token="body-sm">27 Dec 2026, 07:15 PM</span></td>
+                  <td class="px-3 py-3 font-title text-title-md text-on-surface tabular-nums whitespace-nowrap"><span data-design-text-token="title-md">₹860</span></td>
+                  <td class="px-3 py-3 whitespace-nowrap"><span class="font-label text-label-md text-success" data-design-text-token="label-md">Paid (UPI)</span></td>
+                  <td class="pl-3 pr-gutter-lg py-3 whitespace-nowrap">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md whitespace-nowrap"><span data-design-text-token="label-md">Delivered</span></span>
+                  </td>
+                </tr>
+                <tr class="hover:bg-surface-subtle transition-colors duration-state-change">
+                  <td class="pl-gutter-lg pr-3 py-3 font-title text-title-md text-primary tabular-nums whitespace-nowrap"><span data-design-text-token="title-md">#SPD-10265</span></td>
+                  <td class="px-3 py-3 font-body text-body-sm text-on-surface whitespace-nowrap"><span data-design-text-token="body-sm">Anjali Nair</span></td>
+                  <td class="px-3 py-3 font-body text-body-sm text-text-muted tabular-nums whitespace-nowrap"><span data-design-text-token="body-sm">27 Dec 2026, 04:50 PM</span></td>
+                  <td class="px-3 py-3 font-title text-title-md text-on-surface tabular-nums whitespace-nowrap"><span data-design-text-token="title-md">₹640</span></td>
+                  <td class="px-3 py-3 whitespace-nowrap"><span class="font-label text-label-md text-success" data-design-text-token="label-md">Paid (UPI)</span></td>
+                  <td class="pl-3 pr-gutter-lg py-3 whitespace-nowrap">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md whitespace-nowrap"><span data-design-text-token="label-md">Delivered</span></span>
+                  </td>
+                </tr>
+                <tr class="hover:bg-surface-subtle transition-colors duration-state-change">
+                  <td class="pl-gutter-lg pr-3 py-3 font-title text-title-md text-primary tabular-nums whitespace-nowrap"><span data-design-text-token="title-md">#SPD-10258</span></td>
+                  <td class="px-3 py-3 font-body text-body-sm text-on-surface whitespace-nowrap"><span data-design-text-token="body-sm">Arjun Kumar</span></td>
+                  <td class="px-3 py-3 font-body text-body-sm text-text-muted tabular-nums whitespace-nowrap"><span data-design-text-token="body-sm">27 Dec 2026, 01:22 PM</span></td>
+                  <td class="px-3 py-3 font-title text-title-md text-on-surface tabular-nums whitespace-nowrap"><span data-design-text-token="title-md">₹420</span></td>
+                  <td class="px-3 py-3 whitespace-nowrap"><span class="font-label text-label-md text-danger" data-design-text-token="label-md">Failed</span></td>
+                  <td class="pl-3 pr-gutter-lg py-3 whitespace-nowrap">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-danger-container text-on-danger-container font-label text-label-md whitespace-nowrap"><span data-design-text-token="label-md">Cancelled</span></span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+  </div>
+
+  <!-- Store Override Confirmation Modal -->
+  <div id="store-override-modal" hidden role="dialog" aria-modal="true" aria-labelledby="override-modal-title" class="fixed inset-0 z-50 bg-on-surface/40 flex items-center justify-center p-gutter-md">
+    <div class="bg-surface rounded-md border border-outline card-shadow max-w-md w-full p-gutter-lg">
+      <div class="flex items-start gap-gutter-sm">
+        <div class="w-10 h-10 rounded-full bg-warning-container text-warning flex items-center justify-center shrink-0">
+          <i data-lucide="alert-circle" class="w-5 h-5" aria-hidden="true"></i>
+        </div>
+        <div>
+          <h3 id="override-modal-title" class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Confirm store availability override?</h3>
+          <p id="override-modal-desc" class="font-body text-body-sm text-text-muted mt-1" data-design-text-token="body-sm">Forcing the store closed will immediately pause incoming orders for CityCare Pharmacy.</p>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-gutter-sm mt-gutter-lg">
+        <button id="override-cancel-btn" type="button" class="px-gutter-md py-2 rounded border border-outline bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md">
+          <span data-design-text-token="label-md">Cancel</span>
+        </button>
+        <button id="override-confirm-btn" type="button" class="px-gutter-md py-2 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md">
+          <span data-design-text-token="label-md">Confirm Override</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dangerous Action Confirmation Modal -->
+  <div id="danger-action-modal" hidden role="dialog" aria-modal="true" aria-labelledby="danger-modal-title" class="fixed inset-0 z-50 bg-on-surface/40 flex items-center justify-center p-gutter-md">
+    <div class="bg-surface rounded-md border border-outline card-shadow max-w-md w-full p-gutter-lg">
+      <div class="flex items-start gap-gutter-sm">
+        <div class="w-10 h-10 rounded-full bg-danger-container text-danger flex items-center justify-center shrink-0">
+          <i data-lucide="alert-triangle" class="w-5 h-5" aria-hidden="true"></i>
+        </div>
+        <div>
+          <h3 id="danger-modal-title" class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Confirm action?</h3>
+          <p id="danger-modal-desc" class="font-body text-body-sm text-text-muted mt-1" data-design-text-token="body-sm">This will restrict CityCare Pharmacy from receiving new orders until re-enabled by an administrator.</p>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-gutter-sm mt-gutter-lg">
+        <button id="danger-cancel-btn" type="button" class="px-gutter-md py-2 rounded border border-outline bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-md">
+          <span data-design-text-token="label-md">Keep Active</span>
+        </button>
+        <button id="danger-confirm-btn" type="button" class="px-gutter-md py-2 rounded bg-danger text-on-primary hover:opacity-90 font-label text-label-md">
+          <span data-design-text-token="label-md">Confirm</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+
+      // More Actions Dropdown
+      var moreBtn = document.getElementById('more-actions-btn');
+      var moreMenu = document.getElementById('more-actions-menu');
+      if (moreBtn && moreMenu) {
+        moreBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var isHidden = moreMenu.hidden;
+          moreMenu.hidden = !isHidden;
+          moreBtn.setAttribute('aria-expanded', String(isHidden));
+        });
+        document.addEventListener('click', function () {
+          moreMenu.hidden = true;
+          moreBtn.setAttribute('aria-expanded', 'false');
+        });
+      }
+
+      // Store Availability Toggle & Override Modal
+      var isOpen = true;
+      var profileToggle = document.getElementById('profile-store-toggle');
+      var profileKnob = document.getElementById('profile-store-knob');
+      var profileLabel = document.getElementById('profile-store-label');
+      var headerBadge = document.getElementById('header-store-badge');
+      var opsStatus = document.getElementById('ops-store-status');
+      var forceBtn = document.getElementById('force-store-btn');
+      var overrideModal = document.getElementById('store-override-modal');
+      var overrideTitle = document.getElementById('override-modal-title');
+      var overrideDesc = document.getElementById('override-modal-desc');
+
+      function applyStoreState() {
+        profileToggle.setAttribute('aria-checked', String(isOpen));
+        if (isOpen) {
+          profileToggle.classList.add('bg-primary');
+          profileToggle.classList.remove('bg-outline-strong');
+          profileKnob.classList.add('translate-x-5');
+          profileKnob.classList.remove('translate-x-0');
+          profileLabel.textContent = 'Open';
+          profileLabel.className = 'font-title text-title-md text-success';
+          headerBadge.innerHTML = '<span class="w-2 h-2 rounded-full bg-success"></span><span data-design-text-token="label-md">Open</span>';
+          headerBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-accent-tint text-secondary font-label text-label-md whitespace-nowrap';
+          opsStatus.innerHTML = '<span class="w-2 h-2 rounded-full bg-success"></span><span data-design-text-token="label-md">Open</span>';
+          opsStatus.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-accent-tint text-secondary font-label text-label-md';
+          forceBtn.innerHTML = '<span data-design-text-token="label-md">Force Close Store</span>';
+        } else {
+          profileToggle.classList.remove('bg-primary');
+          profileToggle.classList.add('bg-outline-strong');
+          profileKnob.classList.remove('translate-x-5');
+          profileKnob.classList.add('translate-x-0');
+          profileLabel.textContent = 'Closed';
+          profileLabel.className = 'font-title text-title-md text-text-muted';
+          headerBadge.innerHTML = '<span class="w-2 h-2 rounded-full bg-outline-strong"></span><span data-design-text-token="label-md">Closed</span>';
+          headerBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-surface-muted text-text-muted font-label text-label-md whitespace-nowrap';
+          opsStatus.innerHTML = '<span class="w-2 h-2 rounded-full bg-outline-strong"></span><span data-design-text-token="label-md">Closed</span>';
+          opsStatus.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-surface-muted text-text-muted font-label text-label-md';
+          forceBtn.innerHTML = '<span data-design-text-token="label-md">Force Open Store</span>';
+        }
+      }
+
+      function openOverrideModal() {
+        overrideTitle.textContent = isOpen ? 'Force close CityCare Pharmacy?' : 'Force open CityCare Pharmacy?';
+        overrideDesc.textContent = isOpen
+          ? 'Forcing the store closed will immediately pause incoming orders for CityCare Pharmacy.'
+          : 'Forcing the store open will allow CityCare Pharmacy to immediately receive new orders.';
+        overrideModal.hidden = false;
+      }
+
+      profileToggle.addEventListener('click', openOverrideModal);
+      forceBtn.addEventListener('click', openOverrideModal);
+      document.getElementById('override-cancel-btn').addEventListener('click', function () { overrideModal.hidden = true; });
+      document.getElementById('override-confirm-btn').addEventListener('click', function () {
+        isOpen = !isOpen;
+        applyStoreState();
+        overrideModal.hidden = true;
+      });
+
+      // Dangerous Action Modal
+      var dangerModal = document.getElementById('danger-action-modal');
+      var dangerTitle = document.getElementById('danger-modal-title');
+      document.querySelectorAll('.danger-action-trigger').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          dangerTitle.textContent = btn.getAttribute('data-danger-action') + '?';
+          dangerModal.hidden = false;
+        });
+      });
+      document.getElementById('danger-cancel-btn').addEventListener('click', function () { dangerModal.hidden = true; });
+      document.getElementById('danger-confirm-btn').addEventListener('click', function () { dangerModal.hidden = true; });
+
+      // Information Tabs
+      var infoTabs = document.querySelectorAll('.info-tab-btn');
+      infoTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          infoTabs.forEach(function (t) {
+            t.setAttribute('aria-selected', 'false');
+            t.classList.remove('border-primary', 'text-primary');
+            t.classList.add('border-transparent', 'text-text-muted');
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.classList.add('border-primary', 'text-primary');
+          tab.classList.remove('border-transparent', 'text-text-muted');
+        });
+      });
+    });
+  </script>
+
+
+</body></html>
