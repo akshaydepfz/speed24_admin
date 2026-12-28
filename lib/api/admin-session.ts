@@ -1,3 +1,5 @@
+import "server-only";
+
 import {
   ADMIN_SESSION_COOKIE,
   ADMIN_TOKEN_COOKIE,

@@ -1,4 +1,8 @@
-import { getApiBaseUrl } from "@/lib/api/config";
+import {
+  buildApiV1Url,
+  isDevelopmentApi,
+  resolveApiBaseUrl,
+} from "@/lib/api/config";
 
 export type SuperAdmin = {
   id: string;
@@ -30,16 +34,36 @@ type ErrorEnvelope = {
   };
 };
 
+function unreachableApiMessage(baseUrl: string): string {
+  if (isDevelopmentApi()) {
+    return `Cannot reach the API at ${baseUrl}. Start speed247_backend and check SPEED24_API_URL.`;
+  }
+  return "Unable to reach the authentication service. Try again later or contact support.";
+}
+
 export async function loginSuperAdmin(
   email: string,
   password: string,
 ): Promise<
   { ok: true; data: AdminLoginSuccess } | { ok: false; error: AdminLoginFailure }
 > {
-  const base = getApiBaseUrl();
+  const resolved = resolveApiBaseUrl();
+  if (!resolved.ok) {
+    return {
+      ok: false,
+      error: {
+        message: isDevelopmentApi()
+          ? resolved.message
+          : "Sign-in is temporarily unavailable. Contact your administrator.",
+      },
+    };
+  }
+
+  const loginUrl = buildApiV1Url("/api/v1/admin/auth/login");
+
   let res: Response;
   try {
-    res = await fetch(`${base}/api/v1/admin/auth/login`, {
+    res = await fetch(loginUrl, {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify({ email, password }),
@@ -48,9 +72,7 @@ export async function loginSuperAdmin(
   } catch {
     return {
       ok: false,
-      error: {
-        message: `Cannot reach the API at ${base}. Start speed247_backend and check SPEED24_API_URL.`,
-      },
+      error: { message: unreachableApiMessage(resolved.baseUrl) },
     };
   }
 
