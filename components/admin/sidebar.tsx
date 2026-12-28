@@ -1,5 +1,6 @@
 "use client";
 
+import { signOutAdmin } from "@/app/login/actions";
 import {
   BarChart3,
   Bike,
@@ -201,13 +202,15 @@ export function AdminSidebar() {
             </span>
           </div>
         </div>
-        <button
-          type="button"
-          aria-label="Log out"
-          className="p-1.5 rounded text-sidebar-text hover:text-on-primary hover:bg-secondary/60 transition-colors duration-state-change shrink-0"
-        >
-          <LogOut className="w-4 h-4" aria-hidden />
-        </button>
+        <form action={signOutAdmin}>
+          <button
+            type="submit"
+            aria-label="Log out"
+            className="p-1.5 rounded text-sidebar-text hover:text-on-primary hover:bg-secondary/60 transition-colors duration-state-change shrink-0"
+          >
+            <LogOut className="w-4 h-4" aria-hidden />
+          </button>
+        </form>
       </div>
     </aside>
   );
