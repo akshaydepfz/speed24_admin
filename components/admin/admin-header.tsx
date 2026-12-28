@@ -55,6 +55,12 @@ export const adminHeaders = {
     title: "Appointments",
     searchAriaLabel: "Global search",
   },
+  verificationCenter: {
+    breadcrumbParent: "Operations",
+    breadcrumbCurrent: "Verification Center",
+    title: "Verification Center",
+    searchAriaLabel: "Global search",
+  },
   pharmacies: {
     breadcrumbParent: "Management",
     breadcrumbCurrent: "Pharmacies",

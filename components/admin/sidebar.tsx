@@ -146,18 +146,16 @@ export function AdminSidebar() {
             <span className="px-gutter-sm pb-1 font-label text-label-sm text-sidebar-text uppercase tracking-wider">
               OPERATIONS
             </span>
-            <a
-              href="#verification-center"
-              className={`${navLinkClass} justify-between`}
-            >
-              <span className="flex items-center gap-gutter-sm">
-                <ShieldCheck className="w-4 h-4 shrink-0" aria-hidden />
-                <span>Verification Center</span>
-              </span>
-              <span className="px-1.5 py-0.5 rounded-full bg-accent text-on-accent font-label text-label-sm tabular-nums">
-                23
-              </span>
-            </a>
+            <NavLink
+              href="/verification-center"
+              icon={<ShieldCheck className="w-4 h-4 shrink-0" aria-hidden />}
+              label="Verification Center"
+              badge={
+                <span className="px-1.5 py-0.5 rounded-full bg-accent text-on-accent font-label text-label-sm tabular-nums">
+                  32
+                </span>
+              }
+            />
             <a
               href="#support-tickets"
               className={`${navLinkClass} justify-between`}
