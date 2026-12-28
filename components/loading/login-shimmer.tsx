@@ -9,7 +9,7 @@ export function LoginShimmer() {
       aria-label="Loading sign in"
     >
       <span className="sr-only">Loading sign in…</span>
-      <Shimmer className="h-10 w-48 mx-auto" />
+      <Shimmer className="h-10 w-10 rounded-md mx-auto" />
       <Shimmer className="h-4 w-full" />
       <div className="bg-surface rounded-md border border-outline p-gutter-lg card-shadow flex flex-col gap-4">
         <Shimmer className="h-4 w-16" />

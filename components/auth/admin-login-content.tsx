@@ -6,7 +6,6 @@ import {
   ArrowRight,
   Eye,
   EyeOff,
-  HeartPulse,
   Info,
   Lock,
   Mail,
@@ -15,6 +14,7 @@ import {
   Stethoscope,
   Store,
 } from "lucide-react";
+import { Speed24BrandLockup } from "@/components/brand/speed24-brand";
 import { useSearchParams } from "next/navigation";
 import { useActionState, useState } from "react";
 
@@ -58,8 +58,8 @@ export function AdminLoginContent() {
 
       <main className="min-h-dvh bg-surface flex flex-col justify-center items-center p-6 sm:p-10 lg:p-12 overflow-y-auto">
         <div className="w-full max-w-md flex flex-col gap-8">
-          <div className="flex md:hidden items-center gap-gutter-sm pb-4 border-b border-outline">
-            <BrandMark variant="mobile" />
+          <div className="flex md:hidden pb-4 border-b border-outline">
+            <Speed24BrandLockup variant="on-surface" />
           </div>
 
           <div className="flex flex-col gap-3">
@@ -224,38 +224,13 @@ function PasswordField({
   );
 }
 
-function BrandMark({ variant }: { variant: "desktop" | "mobile" }) {
-  const onPrimary = variant === "desktop";
-  return (
-    <div className="flex items-center gap-gutter-sm">
-      <div
-        className={`${variant === "desktop" ? "w-10 h-10" : "w-9 h-9"} rounded ${onPrimary ? "bg-secondary" : "bg-primary"} flex items-center justify-center text-accent shrink-0`}
-      >
-        <HeartPulse className="w-5 h-5" aria-hidden />
-      </div>
-      <div className="flex flex-col">
-        <span
-          className={`font-headline text-headline-md leading-none tracking-tight ${onPrimary ? "text-on-primary" : "text-primary"}`}
-        >
-          Speed24
-        </span>
-        <span
-          className={`font-label text-label-sm uppercase tracking-widest mt-1 ${onPrimary ? "text-sidebar-text" : "text-text-muted"}`}
-        >
-          ADMIN PANEL
-        </span>
-      </div>
-    </div>
-  );
-}
-
 function LoginBrandAside() {
   return (
     <aside
       aria-label="Speed24 brand showcase"
       className="hidden md:flex min-h-dvh bg-primary text-on-primary p-8 lg:p-12 flex-col justify-between gap-8 border-r border-primary-hover"
     >
-      <BrandMark variant="desktop" />
+      <Speed24BrandLockup variant="on-primary" />
 
       <div className="flex flex-col gap-6 max-w-xl my-auto">
         <div className="flex flex-col gap-3">

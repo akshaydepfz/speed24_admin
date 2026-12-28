@@ -5,7 +5,6 @@ import {
   BarChart3,
   Bike,
   CalendarCheck,
-  HeartPulse,
   Headset,
   LayoutDashboard,
   LogOut,
@@ -17,6 +16,7 @@ import {
   UserCog,
   Users,
 } from "lucide-react";
+import { Speed24BrandLockup } from "@/components/brand/speed24-brand";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -66,18 +66,8 @@ export function AdminSidebar() {
   return (
     <aside className="w-sidebar shrink-0 h-full bg-primary text-on-primary flex flex-col justify-between border-r border-primary-hover overflow-hidden">
       <div className="min-h-0 flex-1 overflow-y-auto">
-        <div className="px-gutter-lg py-gutter-lg border-b border-secondary/50 flex items-center gap-gutter-sm">
-          <div className="w-9 h-9 rounded bg-secondary flex items-center justify-center text-accent shrink-0">
-            <HeartPulse className="w-5 h-5" aria-hidden />
-          </div>
-          <div className="flex flex-col">
-            <span className="font-headline text-headline-md text-on-primary leading-none tracking-tight">
-              Speed24
-            </span>
-            <span className="font-label text-label-sm text-sidebar-text uppercase tracking-widest mt-1">
-              ADMIN PANEL
-            </span>
-          </div>
+        <div className="px-gutter-lg py-gutter-lg border-b border-secondary/50">
+          <Speed24BrandLockup variant="sidebar" linkHome />
         </div>
 
         <nav
